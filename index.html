@@ -35,23 +35,35 @@ header p{margin:4px 0 0;color:#dbe6ff}
 .av svg{padding:4px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;max-width:1320px;margin:0 auto;align-items:start}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;width:100%;max-width:820px;margin-inline:auto}
 .board{aspect-ratio:1;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:4px;padding:7px;background:#0d2f7a;border-radius:20px;box-shadow:0 18px 0 -6px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.15);width:100%;max-width:820px;margin-inline:auto}
 .cell{position:relative;background:var(--cell);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16% 2px 3px;border:0;color:inherit;font:inherit;cursor:pointer}
 .cell::before{content:"";position:absolute;inset:0 0 auto;height:16%;background:var(--rc,#cfd7e6)}
 .cell .nm{font-family:Jua,sans-serif;font-size:clamp(12px,2.2vw,20px);line-height:1.05;word-break:keep-all}
+.cell.ct{background:var(--fl) center/cover no-repeat,var(--cell);justify-content:flex-end;padding:4px}
+.cell.ct::before{height:9%;z-index:1}
+.cell.ct::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.28))}
+.lab{position:relative;z-index:1;background:light-dark(rgba(255,255,255,.93),rgba(20,29,49,.9));border-radius:8px;padding:3px 6px 2px;box-shadow:0 2px 4px rgba(0,0,0,.2);max-width:100%;display:flex;flex-direction:column;align-items:center}
 .cell .pr{font-size:clamp(9px,1.4vw,13px);color:var(--mute);font-weight:700;margin-top:2px;white-space:nowrap}
 .cell.sp{background:light-dark(#fff4c7,#3a3215)}.cell.sp::before{display:none}
 .cell.key{background:light-dark(#ffe58a,#4a3a07)}
-.cell .stamp{position:absolute;right:3%;top:3%;width:32%;aspect-ratio:1;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:clamp(8px,1.3vw,12px)/1 Jua,sans-serif;rotate:-14deg;opacity:.9;background:light-dark(rgba(255,255,255,.8),rgba(20,29,49,.8))}
+.cell .stamp{position:absolute;z-index:2;right:3%;top:12%;width:32%;aspect-ratio:1;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:clamp(8px,1.3vw,12px)/1 Jua,sans-serif;rotate:-14deg;opacity:.9;background:light-dark(rgba(255,255,255,.8),rgba(20,29,49,.8))}
 .cell.here{outline:4px solid var(--sun);outline-offset:-4px}
-.token{position:absolute;left:4%;bottom:4%;width:38%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--sun),0 4px 6px rgba(0,0,0,.35);z-index:2;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+.token{position:absolute;left:4%;top:12%;width:36%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--sun),0 4px 6px rgba(0,0,0,.35);z-index:2;pointer-events:none;overflow:hidden;display:grid;place-items:center}
 .token img{width:100%;height:100%;object-fit:cover}.token svg{width:86%;height:86%}
-.center{grid-area:2/2/8/8;background:var(--sea2);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.4vw,14px);color:#fff;padding:8px;text-align:center;background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.12),transparent 55%)}
-.mile{font:clamp(26px,5vw,52px)/1 Jua,sans-serif;color:var(--sun)}
+.center{grid-area:2/2/8/8;position:relative;border-radius:14px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 45%,#16306e,#081633 70%)}
+.center::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 80% 12%,#fff8,transparent),radial-gradient(1.4px 1.4px at 66% 82%,#fff7,transparent),radial-gradient(1px 1px at 22% 74%,#fff8,transparent),radial-gradient(1.2px 1.2px at 90% 56%,#fff6,transparent),radial-gradient(1px 1px at 40% 8%,#fff7,transparent),radial-gradient(1px 1px at 6% 46%,#fff6,transparent)}
+#globe{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chip{position:absolute;left:12px;top:10px;text-align:left;z-index:2;pointer-events:none}
+.banner{position:absolute;left:50%;top:10px;translate:-50% 0;z-index:3;background:rgba(255,255,255,.95);color:#14213d;border-radius:99px;padding:6px 16px;font-weight:700;font-size:clamp(12px,1.7vw,15px);white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;pointer-events:none}
+.banner.on{opacity:1}.banner b{font-family:Jua,sans-serif;font-weight:400;color:var(--red)}
+.dock{position:absolute;right:calc(12.5% + 8px);bottom:calc(12.5% + 8px);z-index:4;width:min(260px,38%);background:rgba(6,16,48,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 12px 8px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+@media(max-width:700px){.dock{position:static;width:auto;margin-top:12px;background:#0d2f7a;flex-direction:row;flex-wrap:wrap;justify-content:center}.dock .msg{flex-basis:100%}.chip{top:44px}}
+.mile{font:clamp(22px,4vw,40px)/1 Jua,sans-serif;color:var(--sun)}
 .mile small{font-size:.42em;color:#dbe6ff;margin-left:6px}
 .who{font-size:14px;color:#dbe6ff;font-weight:700}
-.dice{display:flex;gap:clamp(14px,3vw,30px);padding:6px 0 10px}
-.die{--s:clamp(44px,8.6vw,78px);width:var(--s);height:var(--s);perspective:520px}
+.dice{display:flex;gap:clamp(14px,2.4vw,24px);padding:4px 0 8px}
+.die{--s:clamp(38px,5vw,56px);width:var(--s);height:var(--s);perspective:520px}
 .tilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(28deg)}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.18,.75,.25,1)}
 .face{position:absolute;inset:0;background:#fdfdfd;border-radius:14%;box-shadow:inset 0 0 0 2px #e2e6ef,inset -5px -7px 12px rgba(20,33,61,.12);backface-visibility:hidden}
@@ -63,7 +75,7 @@ header p{margin:4px 0 0;color:#dbe6ff}
 .roll:active{translate:0 3px;box-shadow:0 2px 0 #c99c00}
 .roll:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.msg{font-size:clamp(12px,1.8vw,16px);min-height:2.6em;max-width:32ch;color:#e8efff}
+.msg{font-size:clamp(12px,1.5vw,14px);min-height:2.5em;max-width:30ch;color:#e8efff;line-height:1.35}
 .small{font-size:13px;color:#cfdcff}
 .linkbtn{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:32px}
 .panel{background:var(--card);border-radius:18px;padding:clamp(16px,2.2vw,24px);box-shadow:0 18px 0 -6px rgba(0,0,0,.2)}
@@ -127,7 +139,7 @@ label.lb{display:block;font-weight:700;margin:14px 0 6px}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#14213d;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
-@media(max-width:560px){.cell .nm{word-break:break-all;font-size:11px}.cell .stamp{width:40%;font-size:0}.cell .pr{display:none}.cell{padding-top:18%}.dh,.db{padding-inline:16px}.who{display:none}}
+@media(max-width:560px){.cell.ct .lab{display:none}.cell.sp .nm{word-break:normal;overflow-wrap:normal;font-size:10px}.cell .stamp{width:40%;font-size:0}.cell .pr{display:none}.cell{padding-top:18%}.dh,.db{padding-inline:16px}.who{display:none}}
 @media(prefers-reduced-motion:reduce){.cube,.meter i{transition:none}}
 </style>
 </head>
@@ -141,10 +153,15 @@ footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
 </header>
 <main class="band">
   <div class="wrap">
-    <div class="board" id="board">
-      <div class="center">
-        <div class="who" id="who"></div>
-        <div class="mile" id="mile" aria-live="polite"></div>
+    <div class="stage">
+      <div class="board" id="board">
+        <div class="center">
+          <canvas id="globe" role="img"></canvas>
+          <div class="chip"><div class="who" id="who"></div><div class="mile" id="mile" aria-live="polite"></div></div>
+          <div class="banner" id="banner" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="dock">
         <div class="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div></div>
         <button class="roll" id="roll"></button>
         <div class="msg" id="msg" aria-live="polite"></div>
@@ -165,6 +182,8 @@ footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
 <input type="file" id="file" accept="image/*" hidden>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
 <script>
 {
 /* ---------- 데이터 ---------- */
@@ -238,6 +257,12 @@ AU:{r:'oce',p:120,q:['Sydney Opera House','Uluru','Great Barrier Reef'],
  ko:['호주','굿다이','미트파이·팀탐',[['시드니 오페라하우스','하버브리지와 함께 보는 조개 모양 건축'],['울루루','사막 한가운데 솟은 거대한 붉은 바위'],['그레이트 배리어 리프','세계 최대의 산호초 지대']]],
  en:['Australia','G\'day','Meat pie & Tim Tams',[['Sydney Opera House','A shell-shaped icon beside the Harbour Bridge'],['Uluru','A giant red rock in the middle of the desert'],['Great Barrier Reef','The world\'s largest coral reef system']]]}
 };
+/* 위치: [세계지도 id, 위도, 경도] — 수도 또는 대표 관문 도시. KR은 출발지(서울) */
+const GEO={KR:['410',37.57,126.98],JP:['392',35.68,139.69],VN:['704',21.03,105.85],TH:['764',13.75,100.5],IN:['356',28.61,77.21],MN:['496',47.89,106.91],
+TR:['792',41.01,28.98],EG:['818',30.04,31.24],MA:['504',33.57,-7.59],TZ:['834',-6.79,39.21],GR:['300',37.98,23.73],IT:['380',41.9,12.5],FR:['250',48.86,2.35],
+ES:['724',40.42,-3.7],CH:['756',47.37,8.54],IS:['352',64.15,-21.94],NO:['578',59.91,10.75],US:['840',40.71,-74.01],CA:['124',43.65,-79.38],MX:['484',19.43,-99.13],
+PE:['604',-12.05,-77.04],BR:['076',-23.55,-46.63],AU:['036',-33.87,151.21]};
+const HEX={asia:'#e5483b',afr:'#f08a24',eur:'#7b55d6',ame:'#14a39a',oce:'#e0a800'};
 /* 보드 팩: 나라 조합 선택 기능은 이 목록을 바꿔 끼우는 방식 */
 const PACKS={classic:{ko:'클래식 22개국',en:'Classic 22',tiles:['start','JP','VN','key','TH','IN','MN','island','TR','EG','MA','TZ','GR','IT','space','FR','ES','key','CH','IS','NO','flight','US','CA','MX','PE','BR','AU']}};
 const RULE={start:300,lap:200,ad:100,quizOk:60,quizNo:10,wheel:[20,40,60,80,120,150],adSec:5};
@@ -257,7 +282,7 @@ const TX={
 ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지로 여행 영상을 보고, 도장을 모아요.',mi:'마일',roll:'주사위 굴리기',moving:'이동 중…',pickBtn:'나라 고르기',restBtn:'무인도에서 쉬기',
  who:'{n}님의 여행',hello:'{n}님, 서울에서 출발! 주사위를 굴려 보세요.',sub:'한 바퀴 {l}회 · 컬렉션 {c}/{t}',reopen:'도착 카드 다시 보기',colTitle:'나의 컬렉션',newGame:'새로 시작',
  colSum:'여행지 {c}/{t}곳 ({p}%) · 도장 {s}/{n}개국 · 쓴 마일 {m}',colEmpty:'아직 모은 여행지가 없어요. 나라에 도착해 티켓을 사고 영상을 보면 여기에 쌓여요.',rewatch:'다시 보기',notyet:'미수집 여행지',
- foot:'영상은 YouTube에서 열립니다. 황금열쇠의 광고는 현재 자리만 잡아 둔 데모입니다. 여행지 정보는 참고용 요약입니다.',
+ foot:'비행시간은 직선거리로 계산한 추정치입니다. 영상은 YouTube에서 열립니다. 황금열쇠의 광고는 현재 자리만 잡아 둔 데모입니다. 여행지 정보는 참고용 요약입니다.',
  lap:'한 바퀴 보너스',restDone:'무인도에서 푹 쉬었어요. 다시 출발!',zero:'0 + 0 — 제자리!',moveN:'{a} + {b} = {s}칸 이동',arrive:'{c} 도착!',home:'서울 도착! 한 바퀴 완주',
  island:'무인도에 표류! 다음 한 번은 쉬어요.',space:'우주여행! 가고 싶은 나라를 골라요.',flight:'랜덤 항공권 당첨!',keyLand:'황금열쇠! 마일리지를 받는 방법을 골라요.',flew:'{c}(으)로 날아왔어요!',
  using:'여행 티켓 사용 중',usingD:'이번 방문 동안 세 곳 모두 볼 수 있어요.',toBuy:'이 칸에 도착하면 티켓을 살 수 있어요.',full:'컬렉션 완성!',fullD:'세 곳 모두 모았어요. 언제든 무료로 다시 볼 수 있어요.',
@@ -269,11 +294,12 @@ ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지�
  wTag:'황금열쇠 · 행운 룰렛',wH:'룰렛 결과',take:'받기',wSay:'행운 룰렛 +{n} 마일!',spTag:'우주여행',where:'어디로 갈까요?',
  resetH:'새로 시작할까요?',resetD:'마일리지와 컬렉션이 모두 초기화되고 {m} 마일로 다시 시작해요. 내 말은 그대로예요.',cancel:'취소',fresh:'새 여행 시작! {m} 마일이 지급됐어요.',close:'닫기',
  setupTag:'여행자 등록',setupH:'누가 떠나나요?',setupD:'이름과 말을 고르면 출발해요. 사진을 말로 쓸 수도 있어요.',nameL:'이름',namePh:'예: 솔',tokL:'내 말',photoAdd:'사진 넣기',go:'여행 시작',save:'저장',traveler:'여행자',photoErr:'사진을 불러오지 못했어요.',
+ fromSeoul:'서울에서',home2:'서울',km:'{n} km',hm:'약 {h}시간 {m}분',h0:'약 {h}시간',m0:'약 {m}분',globe:'천천히 돌아가는 지구본',
  sp:{start:['출발','서울 +{l}'],island:['무인도','한 번 쉬기'],space:['우주여행','원하는 나라로'],flight:['랜덤 항공권','어디로 갈까'],key:['황금열쇠','마일리지 받기']}},
 en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel videos, collect stamps.',mi:'miles',roll:'Roll the dice',moving:'Moving…',pickBtn:'Pick a country',restBtn:'Rest on the island',
  who:'{n}\'s trip',hello:'{n}, you\'re leaving Seoul! Roll the dice.',sub:'Laps {l} · Collection {c}/{t}',reopen:'Open arrival card',colTitle:'My collection',newGame:'New game',
  colSum:'Places {c}/{t} ({p}%) · Stamps {s}/{n} countries · Miles spent {m}',colEmpty:'No places yet. Land on a country, buy a ticket and watch a video to start your collection.',rewatch:'Watch again',notyet:'Not collected yet',
- foot:'Videos open on YouTube. The golden key ad is a placeholder demo for now. Place notes are short summaries for reference.',
+ foot:'Flight times are estimates from straight-line distance. Videos open on YouTube. The golden key ad is a placeholder demo for now. Place notes are short summaries for reference.',
  lap:'Lap bonus',restDone:'Well rested on the island. Off you go!',zero:'0 + 0 — stay put!',moveN:'{a} + {b} = move {s}',arrive:'Arrived in {c}!',home:'Back in Seoul! Lap complete',
  island:'Stranded on a desert island! Skip your next roll.',space:'Space trip! Pick any country.',flight:'Random flight ticket!',keyLand:'Golden key! Choose how to earn miles.',flew:'You flew to {c}!',
  using:'Ticket active',usingD:'Watch all three places during this visit.',toBuy:'Land on this tile to buy a ticket.',full:'Collection complete!',fullD:'All three places collected. Watch them again for free anytime.',
@@ -285,6 +311,7 @@ en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel vide
  wTag:'Golden key · Lucky wheel',wH:'Wheel result',take:'Collect',wSay:'Lucky wheel +{n} miles!',spTag:'Space trip',where:'Where to?',
  resetH:'Start over?',resetD:'Miles and collection reset, and you start again with {m} miles. Your token stays.',cancel:'Cancel',fresh:'New trip! You received {m} miles.',close:'Close',
  setupTag:'Traveler setup',setupH:'Who\'s traveling?',setupD:'Enter a name and pick a token to begin. You can use a photo as your token.',nameL:'Name',namePh:'e.g. Sol',tokL:'My token',photoAdd:'Add photo',go:'Start the trip',save:'Save',traveler:'Traveler',photoErr:'Could not load that photo.',
+ fromSeoul:'From Seoul',home2:'Seoul',km:'{n} km',hm:'about {h}h {m}m',h0:'about {h}h',m0:'about {m} min',globe:'A slowly spinning globe',
  sp:{start:['Start','Seoul +{l}'],island:['Desert island','Skip a turn'],space:['Space trip','Pick any country'],flight:['Random flight','Where to?'],key:['Golden key','Earn miles']}}
 };
 
@@ -295,7 +322,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,30):ms));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const fresh=()=>({pos:0,mile:RULE.start,laps:0,rolls:0,col:{},ticket:null,rest:false,pick:false,spent:0,earned:0});
+const fresh=()=>({loc:'KR',pos:0,mile:RULE.start,laps:0,rolls:0,col:{},ticket:null,rest:false,pick:false,spent:0,earned:0});
 let S=fresh(),P=null,lang=(navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en';
 try{const v=JSON.parse(localStorage.getItem('dicetrip-v2'));if(v&&typeof v.mile==='number')S={...S,...v}}catch(e){}
 try{P=JSON.parse(localStorage.getItem('dicetrip-player'))||null;const l=localStorage.getItem('dicetrip-lang');if(l==='ko'||l==='en')lang=l}catch(e){}
@@ -317,8 +344,8 @@ function pos(i){if(i<=7)return[8,8-i];if(i<=14)return[8-(i-7),1];if(i<=21)return
 function drawBoard(){
   const b=$('board');b.querySelectorAll('.cell').forEach(e=>e.remove());
   T.forEach((tt,i)=>{const [r,c]=pos(i);const el=document.createElement('button');el.id='c'+i;el.dataset.i=i;el.style.gridArea=r+'/'+c;
-    if(C[tt]){const g=got(tt);el.className='cell';el.style.setProperty('--rc',rc(tt));el.setAttribute('aria-label',nm(tt)+', '+C[tt].p+' '+t('mi')+', '+g+'/3');
-      el.innerHTML='<span class="nm">'+nm(tt)+'</span><span class="pr">'+C[tt].p+' '+t('mi')+'</span>'+(g?'<span class="stamp">'+g+'/3</span>':'')}
+    if(C[tt]){const g=got(tt);el.className='cell ct';el.style.setProperty('--rc',rc(tt));el.style.setProperty('--fl','url(flags/'+tt.toLowerCase()+'.svg)');el.setAttribute('aria-label',nm(tt)+', '+C[tt].p+' '+t('mi')+', '+g+'/3');
+      el.innerHTML='<span class="lab"><span class="nm">'+nm(tt)+'</span><span class="pr">'+C[tt].p+' '+t('mi')+'</span></span>'+(g?'<span class="stamp">'+g+'/3</span>':'')}
     else{const sp=TX[lang].sp[tt];el.className='cell sp'+(tt==='key'?' key':'');el.innerHTML='<span class="nm">'+sp[0]+'</span><span class="pr">'+sp[1].replace('{l}',RULE.lap)+'</span>'}
     b.appendChild(el)});
   placeToken();
@@ -393,14 +420,14 @@ async function move(n){
 }
 async function land(){
   const tt=T[S.pos];
-  if(C[tt]){say(t('arrive',{c:nm(tt)}));openCountry(tt);return}
+  if(C[tt]){await flight(tt);say(t('arrive',{c:nm(tt)}));openCountry(tt);return}
   if(tt==='start'){say(t('home'));return}
   if(tt==='island'){S.rest=true;say(t('island'));return}
   if(tt==='space'){S.pick=true;say(t('space'));save();openPick();return}
   if(tt==='flight'){say(t('flight'));await sleep(500);return fly()}
   if(tt==='key'){say(t('keyLand'));openKey()}
 }
-function fly(){const left=IDS.filter(id=>got(id)<3),id=pick(left.length?left:IDS);S.pos=T.indexOf(id);placeToken();say(t('flew',{c:nm(id)}));save();hud();openCountry(id)}
+async function fly(){const left=IDS.filter(id=>got(id)<3),id=pick(left.length?left:IDS);S.pos=T.indexOf(id);placeToken();await flight(id);say(t('flew',{c:nm(id)}));save();hud();openCountry(id)}
 function show(view,html,rcv){const g=$('dlg');g.dataset.view=view;g.style.setProperty('--rc',rcv||'var(--bg)');g.innerHTML=html;if(!g.open)g.showModal()}
 const head=(tag,h,sub,closable)=>'<div class="dh"><span class="tag">'+tag+'</span><h2>'+h+'</h2>'+(sub?'<span class="en">'+sub+'</span>':'')+(closable?'<button class="x" data-close aria-label="'+t('close')+'">×</button>':'')+'</div>';
 
@@ -412,7 +439,7 @@ function openCountry(id){
   else if(got(id)===3)buy='<div><b>'+t('full')+'</b><div class="mute">'+t('fullD')+'</div></div>';
   else buy='<div><b>'+t('ticket',{p:price})+'</b><div class="mute">'+t('have',{m:S.mile})+(S.mile<price?' · '+t('short',{n:price-S.mile}):'')+'</div></div><button class="roll" data-buy="'+id+'"'+(S.mile<price?' disabled':'')+'>'+t('buy')+'</button>';
   show('c:'+id,head(R[C[id].r][lang],name,other,true)+
-  '<div class="db"><ul class="facts"><li><b>'+t('hi')+'</b>'+hi+'</li><li><b>'+t('food')+'</b>'+food+'</li><li><b>'+t('col')+'</b>'+got(id)+'/3</li></ul><div class="buy">'+buy+'</div><div class="spots">'+
+  '<div class="db"><ul class="facts"><li><b>'+t('hi')+'</b>'+hi+'</li><li><b>'+t('food')+'</b>'+food+'</li><li><b>'+t('col')+'</b>'+got(id)+'/3</li><li><b>'+t('fromSeoul')+'</b>'+trip('KR',id)+'</li></ul><div class="buy">'+buy+'</div><div class="spots">'+
   spots.map(([n,dsc],k)=>{const has=S.col[id+'-'+k],open=has||tk;
     return '<div class="spot'+(has?' got':'')+'"><h3>'+n+'</h3><p>'+dsc+'</p>'+(has?'<span class="seal">'+t('seal')+'</span>':'')+'<div class="links">'+
     (open?'<a class="yt" data-watch="'+id+'-'+k+'" href="'+yt(id,k)+'" target="_blank" rel="noopener">'+t('video')+'</a><a data-watch="'+id+'-'+k+'" href="'+yt(id,k,1)+'" target="_blank" rel="noopener">'+t('shorts')+'</a>':'<span>'+t('video')+'</span><span>'+t('shorts')+'</span>')+
@@ -472,6 +499,54 @@ function loadPhoto(file){
   fr.onerror=()=>toast(t('photoErr'));fr.readAsDataURL(file);
 }
 
+/* ---------- 거리 · 비행시간 ---------- */
+function km(a,b){const R2=6371,[,la1,lo1]=GEO[a],[,la2,lo2]=GEO[b],r=Math.PI/180,dl=(la2-la1)*r,dn=(lo2-lo1)*r,h=Math.sin(dl/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dn/2)**2;return 2*R2*Math.asin(Math.sqrt(h))}
+function dur(k){let m=Math.round((k/800*60+30)/10)*10;const h=Math.floor(m/60);m%=60;return h?(m?t('hm',{h,m}):t('h0',{h})):t('m0',{m})}
+const place=id=>id==='KR'?t('home2'):nm(id);
+const trip=(a,b)=>{const k=Math.round(km(a,b));return t('km',{n:k.toLocaleString(lang==='ko'?'ko-KR':'en-US')})+' · '+dur(k)};
+
+/* ---------- 지구본 (d3 정사영, 캔버스) ---------- */
+const G={rot:[-127,-30,0],feats:null,target:null,arc:null,plane:null,spin:!reduce,ok:!!(window.d3&&window.topojson)};
+const cv=$('globe'),cx=cv.getContext('2d');
+function sizeGlobe(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);cx.setTransform(dpr,0,0,dpr,0,0);drawGlobe()}
+const globeRO=new ResizeObserver(sizeGlobe);globeRO.observe(cv);
+if(G.ok)fetch('lib/countries-110m.json').then(r=>r.json()).then(j=>{G.feats=topojson.feature(j,j.objects.countries).features;drawGlobe()}).catch(()=>{});
+const NUM={};for(const k in GEO)NUM[GEO[k][0]]=k;
+function drawGlobe(){
+  if(!G.ok)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  const R0=Math.min(W,H)*0.42,pr=d3.geoOrthographic().translate([W/2,H/2]).scale(R0).rotate(G.rot).clipAngle(90),pa=d3.geoPath(pr,cx);
+  cx.clearRect(0,0,W,H);
+  let g=cx.createRadialGradient(W/2,H/2,R0*.9,W/2,H/2,R0*1.18);g.addColorStop(0,'rgba(110,170,255,.45)');g.addColorStop(1,'rgba(110,170,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(W/2,H/2,R0*1.18,0,7);cx.fill();
+  g=cx.createRadialGradient(W/2-R0*.35,H/2-R0*.4,R0*.1,W/2,H/2,R0);g.addColorStop(0,'#5aa2ff');g.addColorStop(1,'#1b4fb8');cx.fillStyle=g;cx.beginPath();pa({type:'Sphere'});cx.fill();
+  cx.beginPath();pa(d3.geoGraticule10());cx.strokeStyle='rgba(255,255,255,.13)';cx.lineWidth=.7;cx.stroke();
+  if(G.feats)for(const f of G.feats){const id=NUM[f.id];cx.beginPath();pa(f);
+    cx.fillStyle=f.id===G.target?'#ffd23f':id==='KR'?'#ffb3a8':(id&&C[id]&&got(id))?HEX[C[id].r]:'#f4ecd6';cx.fill();cx.strokeStyle='rgba(40,60,100,.35)';cx.lineWidth=.5;cx.stroke()}
+  const hp=[GEO.KR[2],GEO.KR[1]];if(d3.geoDistance(hp,[-G.rot[0],-G.rot[1]])<1.5){const h=pr(hp);cx.fillStyle='#e5352b';cx.beginPath();cx.arc(h[0],h[1],4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke()}
+  if(G.arc){cx.beginPath();pa({type:'LineString',coordinates:[G.arc.a,G.arc.b]});cx.setLineDash([6,5]);cx.strokeStyle='#fff';cx.lineWidth=2.4;cx.stroke();cx.setLineDash([])}
+  if(G.plane){const p=pr(G.plane.p),q=pr(G.plane.n);if(p&&q){const ang=Math.atan2(q[1]-p[1],q[0]-p[0])||-Math.PI/2;cx.save();cx.translate(p[0],p[1]);cx.rotate(ang);const s=Math.max(14,R0*.09);cx.scale(s/20,s/20);
+    cx.fillStyle='#fff';cx.strokeStyle='#14213d';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(18,0);cx.lineTo(6,-2);cx.lineTo(-2,-14);cx.lineTo(-6,-14);cx.lineTo(-1,-2);cx.lineTo(-11,-2);cx.lineTo(-15,-7);cx.lineTo(-18,-7);cx.lineTo(-15,0);cx.lineTo(-18,7);cx.lineTo(-15,7);cx.lineTo(-11,2);cx.lineTo(-1,2);cx.lineTo(-6,14);cx.lineTo(-2,14);cx.lineTo(6,2);cx.closePath();cx.fill();cx.stroke();cx.restore()}}
+  g=cx.createRadialGradient(W/2-R0*.4,H/2-R0*.45,0,W/2-R0*.4,H/2-R0*.45,R0*1.3);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,30,.25)');cx.fillStyle=g;cx.beginPath();pa({type:'Sphere'});cx.fill();
+}
+(function loop(){if(G.spin&&!document.hidden){G.rot[0]+=.12;drawGlobe()}requestAnimationFrame(loop)})();
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+async function turnTo(lon,lat,ms){const r0=G.rot.slice(),dl=((-lon-r0[0])%360+540)%360-180,t0=performance.now();
+  for(;;){const k=Math.min(1,(performance.now()-t0)/ms),e=ease(k);G.rot=[r0[0]+dl*e,r0[1]+(-lat*.8-r0[1])*e,0];drawGlobe();if(k>=1)break;await frame()}}
+async function flight(to){
+  const from=S.loc&&GEO[S.loc]?S.loc:'KR',b=$('banner');
+  b.innerHTML=esc(place(from))+' → <b>'+esc(nm(to))+'</b> · '+esc(trip(from,to));b.classList.add('on');
+  if(!G.ok||reduce||from===to){G.target=GEO[to][0];if(G.ok){G.rot=[-GEO[to][2],-GEO[to][1]*.8,0];drawGlobe()}await sleep(900);b.classList.remove('on');S.loc=to;return}
+  G.spin=false;G.target=null;clearTimeout(flight.h1);clearTimeout(flight.h2);
+  const A=[GEO[from][2],GEO[from][1]],B=[GEO[to][2],GEO[to][1]];
+  await turnTo(A[0],A[1],600);
+  const ip=d3.geoInterpolate(A,B),ms=1600+Math.min(1800,km(from,to)/12000*1800),t0=performance.now();
+  for(;;){const k=Math.min(1,(performance.now()-t0)/ms),e=ease(k),p=ip(e);G.arc={a:A,b:p};G.plane={p,n:ip(Math.min(1,e+.02))};G.rot=[-p[0],-p[1]*.8,0];drawGlobe();if(k>=1)break;await frame()}
+  G.plane=null;G.target=GEO[to][0];drawGlobe();S.loc=to;
+  flight.h1=setTimeout(()=>{G.arc=null;b.classList.remove('on');drawGlobe()},2200);
+  flight.h2=setTimeout(()=>{G.spin=!reduce},5000);
+  await sleep(350);
+}
+
 /* ---------- 이벤트 ---------- */
 $('dlg').addEventListener('click',e=>{
   const x=e.target;
@@ -482,7 +557,7 @@ $('dlg').addEventListener('click',e=>{
     $('dlg').querySelectorAll('[data-qa]').forEach(b=>{if(b.dataset.qa===b.dataset.ans)b.classList.add('ok')});if(!ok)q.classList.add('no');
     addMile(ok?RULE.quizOk:RULE.quizNo,ok?t('right'):t('wrong'));save();say(ok?t('qOk',{n:RULE.quizOk}):t('qNo',{c:nm(q.dataset.ans),n:RULE.quizNo}));
     $('dlg').querySelector('.db').insertAdjacentHTML('beforeend','<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="roll" data-close>'+t('cont')+'</button></div>');return}
-  const go=x.closest('[data-go]');if(go){const id=go.dataset.go;S.pick=false;S.pos=T.indexOf(id);placeToken();save();hud();say(t('arrive',{c:nm(id)}));openCountry(id);return}
+  const go=x.closest('[data-go]');if(go){const id=go.dataset.go;S.pick=false;S.pos=T.indexOf(id);placeToken();$('dlg').close();busy=true;hud();flight(id).then(()=>{busy=false;save();hud();say(t('arrive',{c:nm(id)}));openCountry(id)});return}
   const lg=x.closest('[data-lang]');if(lg){if(draft&&$('pname'))draft.name=$('pname').value;setLang(lg.dataset.lang);return}
   const tk=x.closest('[data-tok]');if(tk){draft.name=$('pname').value;if(tk.dataset.tok==='photo'&&(!draft.photo||draft.tok==='photo')){$('file').click();return}draft.tok=tk.dataset.tok;openSetup(true);return}
   if(x.closest('[data-start]')){P={name:$('pname').value.trim().slice(0,12),tok:draft.tok,photo:draft.tok==='photo'?draft.photo:''};saveP();draft=null;$('dlg').close();staticText();placeToken();hud();say(t('hello',{n:P.name||t('traveler')}));return}
@@ -499,7 +574,7 @@ $('roll').addEventListener('click',roll);
 $('reopen').addEventListener('click',()=>{const tt=T[S.pos];if(C[tt])openCountry(tt)});
 $('reset').addEventListener('click',confirmReset);
 
-buildDie('d1');buildDie('d2');staticText();drawBoard();hud();
+buildDie('d1');buildDie('d2');staticText();drawBoard();hud();cv.setAttribute('aria-label',t('globe'));if(S.loc&&GEO[S.loc]&&S.loc!=='KR'){G.rot=[-GEO[S.loc][2],-GEO[S.loc][1]*.8,0];G.target=GEO[S.loc][0]}
 if(P)say(t('hello',{n:P.name||t('traveler')}));else openSetup();
 window.__game={S:()=>S,P:()=>P,T,C,RULE,TX,dieState};
 }
