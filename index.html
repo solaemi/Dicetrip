@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DICE TRIP</title>
+<meta name="description" content="주사위를 굴려 50개국으로 떠나는 방구석 세계일주 보드게임">
+<meta property="og:title" content="DICE TRIP — 방구석 세계일주">
+<meta property="og:description" content="주사위를 굴려 50개국으로, 여행 영상 보고 도장 모으기">
+<meta property="og:image" content="icons/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f56c9">
 <meta name="mobile-web-app-capable" content="yes">
@@ -441,7 +447,7 @@ ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지�
  adTag:'황금열쇠 · 광고',adH:'잠시 광고',adSlot:'광고 자리 (출시 때 실제 광고 연결)',adR:'광고 보상',adSay:'광고 보상 +{n} 마일!',adNo:'광고를 끝까지 보지 않아 보상이 없어요.',
  qTag:'황금열쇠 · 여행 퀴즈',qH:'어느 나라일까요?',qHi:'"{v}"는 어느 나라 인사말일까요?',qFood:'"{v}"는 어느 나라 대표 음식일까요?',right:'정답!',wrong:'아쉬워요',qOk:'퀴즈 정답! +{n} 마일',qNo:'정답은 {c}. +{n} 마일',cont:'계속',
  wTag:'황금열쇠 · 행운 룰렛',wH:'룰렛 결과',take:'받기',wSay:'행운 룰렛 +{n} 마일!',spTag:'우주여행',where:'어디로 갈까요?',
- resetH:'새로 시작할까요?',resetD:'마일리지와 컬렉션이 모두 초기화되고 {m} 마일로 다시 시작해요. 내 말은 그대로예요.',cancel:'취소',fresh:'새 여행 시작! {m} 마일이 지급됐어요.',close:'닫기',
+ resetH:'새로 시작할까요?',resetD:'완전히 처음 상태로 돌아가요. 마일리지·컬렉션·여행 코스와 이름·말·출발 나라까지 모두 지워지고, 여행자 등록부터 다시 시작해요.',cancel:'취소',fresh:'새 여행 시작! {m} 마일이 지급됐어요.',close:'닫기',
  setupTag:'여행자 등록',setupH:'누가 떠나나요?',setupD:'이름과 말을 고르면 출발해요. 사진을 말로 쓸 수도 있어요.',nameL:'이름',namePh:'예: 솔',tokL:'내 말',photoAdd:'사진 넣기',go:'여행 시작',save:'저장',traveler:'여행자',photoErr:'사진을 불러오지 못했어요.',
  fromC:'{c}에서 {d}까지',domestic:'우리나라 여행이에요. 기차나 국내선으로 떠나 볼까요?',est:'직선거리로 계산한 비행시간 추정치예요. 실제 노선·경유는 다를 수 있어요.',homeL:'출발 나라',homeD:'거리와 비행시간을 이 나라에서 출발하는 기준으로 계산해요.',km:'{n} km',hm:'약 {h}시간 {m}분',h0:'약 {h}시간',m0:'약 {m}분',globe:'천천히 돌아가는 지구본',
  boardL:'여행 코스',boardD:'어떤 나라들로 보드를 짤지 골라요. 코스를 바꾸면 말은 출발칸으로 돌아가고, 마일리지와 컬렉션은 그대로예요.',boardBtn:'코스 바꾸기',
@@ -462,7 +468,7 @@ en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel vide
  adTag:'Golden key · Ad',adH:'Short ad break',adSlot:'Ad slot (real ads connect at launch)',adR:'Ad reward',adSay:'Ad reward +{n} miles!',adNo:'You closed the ad early, so no reward.',
  qTag:'Golden key · Travel quiz',qH:'Which country?',qHi:'Where do people say "{v}"?',qFood:'Which country is famous for "{v}"?',right:'Correct!',wrong:'So close',qOk:'Quiz correct! +{n} miles',qNo:'It was {c}. +{n} miles',cont:'Continue',
  wTag:'Golden key · Lucky wheel',wH:'Wheel result',take:'Collect',wSay:'Lucky wheel +{n} miles!',spTag:'Space trip',where:'Where to?',
- resetH:'Start over?',resetD:'Miles and collection reset, and you start again with {m} miles. Your token stays.',cancel:'Cancel',fresh:'New trip! You received {m} miles.',close:'Close',
+ resetH:'Start over?',resetD:'Everything goes back to the very beginning: miles, collection, route, plus your name, token and home country. You will start again from traveler setup.',cancel:'Cancel',fresh:'New trip! You received {m} miles.',close:'Close',
  setupTag:'Traveler setup',setupH:'Who\'s traveling?',setupD:'Enter a name and pick a token to begin. You can use a photo as your token.',nameL:'Name',namePh:'e.g. Sol',tokL:'My token',photoAdd:'Add photo',go:'Start the trip',save:'Save',traveler:'Traveler',photoErr:'Could not load that photo.',
  fromC:'{c} to {d}',domestic:'This is your home country. Maybe a train or a domestic flight?',est:'Flight time estimated from straight-line distance. Real routes and layovers vary.',homeL:'Home country',homeD:'Distances and flight times are calculated from this country.',km:'{n} km',hm:'about {h}h {m}m',h0:'about {h}h',m0:'about {m} min',globe:'A slowly spinning globe',
  boardL:'Route',boardD:'Choose which countries make up the board. Changing the route sends your token back to Start; miles and collection stay.',boardBtn:'Change route',
@@ -823,7 +829,12 @@ $('dlg').addEventListener('click',e=>{
       if(tiles.join()!==T.join()){S.tiles=tiles;S.pos=0;S.ticket=null;S.pick=false;S.rest=false;S.loc='HOME';applyBoard(tiles);moved=true}save()}
     $('dlg').close();staticText();drawBoard();hud();if(hc||moved||!S.loc||S.loc==='HOME')homeView();
     say(t('hello',{n:P.name||t('traveler'),c:homeCity()}));if(moved){G.target=null;if(window.Music)Music.region('travel');toast(t('newBoard',{p:TX[lang].pk[pack][0],n:IDS.length}))}return}
-  if(x.closest('[data-reset]')){S={...fresh(),pack:S.pack,picks:S.picks,tiles:S.tiles};if(window.Music)Music.region('travel');save();$('dlg').close();drawBoard();hud();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say(t('fresh',{m:RULE.start}));return}
+  if(x.closest('[data-reset]')){
+    /* 완전 초기화: 진행·컬렉션·코스·여행자 정보 모두 삭제 후 여행자 등록부터 (언어 설정만 유지) */
+    try{localStorage.removeItem('dicetrip-v2');localStorage.removeItem('dicetrip-player')}catch(e){}
+    S=fresh();P=null;draft=null;S.pack='classic';S.tiles=layout(PACKS.classic.ids);applyBoard(S.tiles);
+    G.target=null;G.arc=null;G.plane=null;G.spin=!reduce;if(window.Music)Music.region('travel');
+    $('dlg').close();staticText();drawBoard();hud();homeView();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say('');openSetup();return}
   if(x.closest('[data-close]'))$('dlg').close();
 });
 $('dlg').addEventListener('cancel',e=>{if($('dlg').dataset.view==='setup'&&!(P&&P.home))e.preventDefault()});

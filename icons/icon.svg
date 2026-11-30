@@ -1,13 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" fill="#1f56c9"/>
-<circle cx="70" cy="90" r="3" fill="#fff" opacity=".7"/><circle cx="440" cy="70" r="2.5" fill="#fff" opacity=".6"/><circle cx="460" cy="430" r="3" fill="#fff" opacity=".6"/><circle cx="50" cy="420" r="2" fill="#fff" opacity=".6"/>
-<g transform="rotate(-10 256 256)">
-<rect x="116" y="116" width="280" height="280" rx="62" fill="#14327f" transform="translate(10 16)"/>
-<rect x="116" y="116" width="280" height="280" rx="62" fill="#ffd23f"/>
-<circle cx="256" cy="256" r="88" fill="#dbe8ff" stroke="#1f56c9" stroke-width="16"/>
-<ellipse cx="256" cy="256" rx="36" ry="88" fill="none" stroke="#1f56c9" stroke-width="13"/>
-<path d="M168 256h176M182 212h148M182 300h148" stroke="#1f56c9" stroke-width="13" fill="none"/>
-<circle cx="168" cy="168" r="16" fill="#14213d"/><circle cx="344" cy="344" r="16" fill="#14213d"/>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63d6"/><stop offset="1" stop-color="#173f9e"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="80" cy="96" r="3.5" fill="#fff" opacity=".7"/><circle cx="430" cy="80" r="3" fill="#fff" opacity=".6"/><circle cx="452" cy="300" r="2.5" fill="#fff" opacity=".5"/><circle cx="64" cy="330" r="2.5" fill="#fff" opacity=".5"/>
+<!-- 흰 주사위 (눈 5) -->
+<g transform="translate(14 36) rotate(14 330 300)">
+<rect x="226" y="200" width="200" height="200" rx="44" fill="#0f2b70" transform="translate(8 12)"/>
+<rect x="226" y="200" width="200" height="200" rx="44" fill="#fdfdfd"/>
+<circle cx="276" cy="250" r="19" fill="#14213d"/><circle cx="376" cy="250" r="19" fill="#14213d"/><circle cx="326" cy="300" r="19" fill="#e5352b"/><circle cx="276" cy="350" r="19" fill="#14213d"/><circle cx="376" cy="350" r="19" fill="#14213d"/>
 </g>
-<path d="M356 92l40 22-40 10-14 22-10-6 8-18-20-6 6-10 22 4z" fill="#fff"/>
+<!-- 노란 주사위 (지구본 면 = 0) -->
+<g transform="translate(-6 10) rotate(-12 196 210)">
+<rect x="86" y="100" width="220" height="220" rx="48" fill="#0f2b70" transform="translate(8 12)"/>
+<rect x="86" y="100" width="220" height="220" rx="48" fill="#ffd23f"/>
+<circle cx="196" cy="210" r="70" fill="#dbe8ff" stroke="#1f56c9" stroke-width="13"/>
+<ellipse cx="196" cy="210" rx="28" ry="70" fill="none" stroke="#1f56c9" stroke-width="10"/>
+<path d="M126 210h140M138 175h116M138 245h116" stroke="#1f56c9" stroke-width="10" fill="none"/>
+</g>
 </svg>
