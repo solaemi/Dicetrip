@@ -160,6 +160,7 @@ footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
   <div><h1>DICE TRIP</h1><p id="tagline"></p></div>
   <div class="tools">
     <div class="seg" id="hseg" role="group" aria-label="Language"><button data-lang="ko">KO</button><button data-lang="en">EN</button></div>
+    <button class="me" id="mus" aria-pressed="true"><span class="av" id="musIc"></span><span id="musL"></span></button>
     <button class="me" id="me"><span class="av" id="meAv"></span><span id="meName"></span></button>
   </div>
 </header>
@@ -196,6 +197,7 @@ footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
 <script src="lib/dice3d.js"></script>
+<script src="music.js"></script>
 <script>
 {
 /* ---------- 데이터 ---------- */
@@ -310,7 +312,7 @@ ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지�
  island:'무인도에 표류! 다음 한 번은 쉬어요.',space:'우주여행! 가고 싶은 나라를 골라요.',flight:'랜덤 항공권 당첨!',keyLand:'황금열쇠! 마일리지를 받는 방법을 골라요.',flew:'{c}(으)로 날아왔어요!',
  using:'여행 티켓 사용 중',usingD:'이번 방문 동안 세 곳 모두 볼 수 있어요.',toBuy:'이 칸에 도착하면 티켓을 살 수 있어요.',full:'컬렉션 완성!',fullD:'세 곳 모두 모았어요. 언제든 무료로 다시 볼 수 있어요.',
  ticket:'여행 티켓 {p} 마일',have:'보유 {m} 마일',short:'{n} 마일 부족',buy:'티켓 사고 여행하기',video:'여행 영상',shorts:'숏츠',map:'지도',pass:'티켓 없이 닫으면 구경만 하고 지나가요.',
- hi:'인사말',cap:'수도',food:'대표 음식',col:'컬렉션',seal:'도장',added:'컬렉션 추가: {s}',done:' · {c} 완성!',tkToast:'{c} 여행 티켓',
+ music:'음악 켜짐',musicOff:'음악 꺼짐',hi:'인사말',cap:'수도',food:'대표 음식',col:'컬렉션',seal:'도장',added:'컬렉션 추가: {s}',done:' · {c} 완성!',tkToast:'{c} 여행 티켓',
  keyTag:'황금열쇠',keyT:'마일리지 찬스',keyD:'하나를 골라 마일리지를 받으세요',adT:'광고 보기',adD:'{s}초 광고를 끝까지 보면',quizT:'여행 퀴즈',quizD:'맞히면 +{a}, 틀려도 +{b}',wheelT:'행운 룰렛',wheelD:'{a}~{b} 마일 중 하나',
  adTag:'황금열쇠 · 광고',adH:'잠시 광고',adSlot:'광고 자리 (출시 때 실제 광고 연결)',adR:'광고 보상',adSay:'광고 보상 +{n} 마일!',adNo:'광고를 끝까지 보지 않아 보상이 없어요.',
  qTag:'황금열쇠 · 여행 퀴즈',qH:'어느 나라일까요?',qHi:'"{v}"는 어느 나라 인사말일까요?',qFood:'"{v}"는 어느 나라 대표 음식일까요?',right:'정답!',wrong:'아쉬워요',qOk:'퀴즈 정답! +{n} 마일',qNo:'정답은 {c}. +{n} 마일',cont:'계속',
@@ -327,7 +329,7 @@ en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel vide
  island:'Stranded on a desert island! Skip your next roll.',space:'Space trip! Pick any country.',flight:'Random flight ticket!',keyLand:'Golden key! Choose how to earn miles.',flew:'You flew to {c}!',
  using:'Ticket active',usingD:'Watch all three places during this visit.',toBuy:'Land on this tile to buy a ticket.',full:'Collection complete!',fullD:'All three places collected. Watch them again for free anytime.',
  ticket:'Ticket {p} miles',have:'You have {m} miles',short:'{n} miles short',buy:'Buy ticket & travel',video:'Travel video',shorts:'Shorts',map:'Map',pass:'Close without a ticket to just pass through.',
- hi:'Greeting',cap:'Capital',food:'Famous food',col:'Collection',seal:'Stamp',added:'Collected: {s}',done:' · {c} complete!',tkToast:'{c} ticket',
+ music:'Music on',musicOff:'Music off',hi:'Greeting',cap:'Capital',food:'Famous food',col:'Collection',seal:'Stamp',added:'Collected: {s}',done:' · {c} complete!',tkToast:'{c} ticket',
  keyTag:'Golden key',keyT:'Mileage chance',keyD:'Pick one way to earn miles',adT:'Watch an ad',adD:'Watch a {s}-second ad to the end',quizT:'Travel quiz',quizD:'+{a} if right, +{b} if wrong',wheelT:'Lucky wheel',wheelD:'Anything from {a} to {b} miles',
  adTag:'Golden key · Ad',adH:'Short ad break',adSlot:'Ad slot (real ads connect at launch)',adR:'Ad reward',adSay:'Ad reward +{n} miles!',adNo:'You closed the ad early, so no reward.',
  qTag:'Golden key · Travel quiz',qH:'Which country?',qHi:'Where do people say "{v}"?',qFood:'Which country is famous for "{v}"?',right:'Correct!',wrong:'So close',qOk:'Quiz correct! +{n} miles',qNo:'It was {c}. +{n} miles',cont:'Continue',
@@ -407,6 +409,7 @@ function staticText(){
   document.documentElement.lang=lang;document.title='DICE TRIP — '+(lang==='ko'?'방구석 세계일주':'Armchair World Tour');
   $('tagline').innerHTML=t('tag');$('colTitle').textContent=t('colTitle');$('reset').textContent=t('newGame');$('foot').textContent=t('foot');
   document.querySelectorAll('#hseg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  const mOn=!window.Music||Music.isOn();$('mus').setAttribute('aria-pressed',mOn);$('musL').textContent=t(mOn?'music':'musicOff');$('musIc').innerHTML='<svg viewBox="0 0 40 40"><path d="M15 28V10l16-4v18" fill="none" stroke="#1f56c9" stroke-width="3" stroke-linejoin="round"/><circle cx="11" cy="28" r="5" fill="#1f56c9"/><circle cx="27" cy="24" r="5" fill="#1f56c9"/>'+(mOn?'':'<path d="M6 6l28 28" stroke="#e5352b" stroke-width="3.5" stroke-linecap="round"/>')+'</svg>';
   $('meAv').innerHTML=tokHTML();$('meName').textContent=P&&P.name?P.name:t('traveler');
 }
 function hud(){
@@ -616,7 +619,7 @@ const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
 async function turnTo(lon,lat,ms){const r0=G.rot.slice(),dl=((-lon-r0[0])%360+540)%360-180,t0=performance.now();
   for(;;){const k=Math.min(1,(performance.now()-t0)/ms),e=ease(k);G.rot=[r0[0]+dl*e,r0[1]+(-lat*.8-r0[1])*e,0];drawGlobe();if(k>=1)break;await frame()}}
 async function flight(to){
-  const from=S.loc&&GEO[S.loc]?S.loc:'HOME',b=$('banner');
+  const from=S.loc&&GEO[S.loc]?S.loc:'HOME',b=$('banner');if(window.Music){Music.chime();Music.region(C[to].r)}
   b.innerHTML=esc(place(from))+' → <b>'+esc(place(to))+'</b> ('+esc(nm(to))+') · '+esc(trip(from,to));b.classList.add('on');
   if(!G.ok||reduce||from===to||(from==='HOME'&&HOME()===to)){G.target=GEO[to][0];if(G.ok){G.rot=[-GEO[to][2],-GEO[to][1]*.8,0];drawGlobe()}await sleep(900);b.classList.remove('on');S.loc=to;return}
   G.spin=false;G.target=null;clearTimeout(flight.h1);clearTimeout(flight.h2);
@@ -644,7 +647,7 @@ $('dlg').addEventListener('click',e=>{
   const lg=x.closest('[data-lang]');if(lg){if(draft&&$('pname')){draft.name=$('pname').value;draft.home=$('phome').value}setLang(lg.dataset.lang);return}
   const tk=x.closest('[data-tok]');if(tk){draft.name=$('pname').value;draft.home=$('phome').value;if(tk.dataset.tok==='photo'&&(!draft.photo||draft.tok==='photo')){$('file').click();return}draft.tok=tk.dataset.tok;openSetup(true);return}
   if(x.closest('[data-start]')){const hc=P&&P.home!==$('phome').value;P={name:$('pname').value.trim().slice(0,12),tok:draft.tok,photo:draft.tok==='photo'?draft.photo:'',home:$('phome').value};saveP();draft=null;$('dlg').close();staticText();drawBoard();hud();if(hc||!S.loc||S.loc==='HOME')homeView();say(t('hello',{n:P.name||t('traveler'),c:homeCity()}));return}
-  if(x.closest('[data-reset]')){S=fresh();save();$('dlg').close();drawBoard();hud();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say(t('fresh',{m:RULE.start}));return}
+  if(x.closest('[data-reset]')){S=fresh();if(window.Music)Music.region('travel');save();$('dlg').close();drawBoard();hud();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say(t('fresh',{m:RULE.start}));return}
   if(x.closest('[data-close]'))$('dlg').close();
 });
 $('dlg').addEventListener('cancel',e=>{if($('dlg').dataset.view==='setup'&&!(P&&P.home))e.preventDefault()});
@@ -653,6 +656,8 @@ $('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadPhoto
 $('board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&C[T[c.dataset.i]])openCountry(T[c.dataset.i])});
 $('hseg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 $('me').addEventListener('click',()=>openSetup());
+$('mus').addEventListener('click',()=>{if(window.Music){Music.toggle();staticText()}});
+if(window.Music){const go=()=>Music.start();document.addEventListener('pointerdown',go,{once:true});document.addEventListener('keydown',go,{once:true});if(S.loc&&C[S.loc])Music.region(C[S.loc].r)}
 $('roll').addEventListener('click',roll);
 $('reset').addEventListener('click',confirmReset);
 
