@@ -37,7 +37,7 @@ header p{margin:4px 0 0;color:#dbe6ff}
 .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;max-width:1320px;margin:0 auto;align-items:start}
 @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;width:100%;max-width:820px;margin-inline:auto}
-.board{aspect-ratio:1;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:4px;padding:7px;background:#0d2f7a;border-radius:20px;box-shadow:0 18px 0 -6px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.15);width:100%;max-width:820px;margin-inline:auto}
+.board{--n:8;aspect-ratio:1;display:grid;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));gap:4px;padding:7px;background:#0d2f7a;border-radius:20px;box-shadow:0 18px 0 -6px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.15);width:100%;max-width:820px;margin-inline:auto}
 .cell{position:relative;background:var(--cell);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16% 2px 3px;border:0;color:inherit;font:inherit;cursor:pointer}
 .cell::before{content:"";position:absolute;inset:0 0 auto;height:16%;background:var(--rc,#cfd7e6)}
 .cell .nm{font-family:Jua,sans-serif;font-size:clamp(12px,2.2vw,20px);line-height:1.05;word-break:keep-all}
@@ -55,13 +55,13 @@ header p{margin:4px 0 0;color:#dbe6ff}
 .cell.here{outline:4px solid var(--sun);outline-offset:-4px}
 .token{position:absolute;left:5%;top:24%;width:34%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--sun),0 4px 6px rgba(0,0,0,.35);z-index:2;pointer-events:none;overflow:hidden;display:grid;place-items:center}
 .token img{width:100%;height:100%;object-fit:cover}.token svg{width:86%;height:86%}
-.center{grid-area:2/2/8/8;position:relative;border-radius:14px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 45%,#16306e,#081633 70%)}
+.center{grid-area:2/2/var(--n)/var(--n);position:relative;border-radius:14px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 45%,#16306e,#081633 70%)}
 .center::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 80% 12%,#fff8,transparent),radial-gradient(1.4px 1.4px at 66% 82%,#fff7,transparent),radial-gradient(1px 1px at 22% 74%,#fff8,transparent),radial-gradient(1.2px 1.2px at 90% 56%,#fff6,transparent),radial-gradient(1px 1px at 40% 8%,#fff7,transparent),radial-gradient(1px 1px at 6% 46%,#fff6,transparent)}
 #globe{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chip{position:absolute;left:12px;top:10px;text-align:left;z-index:2;pointer-events:none}
 .banner{position:absolute;left:50%;top:10px;translate:-50% 0;z-index:3;background:rgba(255,255,255,.95);color:#14213d;border-radius:99px;padding:6px 16px;font-weight:700;font-size:clamp(12px,1.7vw,15px);white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;pointer-events:none}
 .banner.on{opacity:1}.banner b{font-family:Jua,sans-serif;font-weight:400;color:var(--red)}
-.dock{position:absolute;right:calc(12.5% + 8px);bottom:calc(12.5% + 8px);z-index:4;width:min(230px,32%);background:rgba(6,16,48,.22);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:4px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dock{position:absolute;right:calc(100% / var(--n,8) + 8px);bottom:calc(100% / var(--n,8) + 8px);z-index:4;width:min(230px,32%);background:rgba(6,16,48,.22);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:4px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .dice3{width:100%;aspect-ratio:2/1}
 .dock .roll{font-size:clamp(15px,1.8vw,19px);min-height:42px;padding:4px 22px}
 .note{position:absolute;left:14px;bottom:12px;z-index:2;max-width:46%;font-size:clamp(12px,1.5vw,14px);line-height:1.35;color:#eaf1ff;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
@@ -148,6 +148,21 @@ label.lb{display:block;font-weight:700;margin:14px 0 6px}
 .tk[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff8da,#3a3215);box-shadow:0 4px 0 #c99c00}
 .tk.ph{border-style:dashed}
 .dseg{background:var(--soft)}.dseg button{color:var(--ink)}.dseg button[aria-pressed=true]{background:var(--bg);color:#fff}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pk{text-align:left;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);padding:9px 12px;cursor:pointer;font:inherit;min-height:64px}
+.pk b{display:block;font:19px Jua,sans-serif;font-weight:400}.pk span{display:block;font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
+.pk[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff8da,#3a3215);box-shadow:0 3px 0 #c99c00}
+.pv{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pv img{width:30px;height:22.5px;border-radius:3px;box-shadow:0 0 0 1px var(--line);object-fit:cover}
+.rg{border-left:5px solid var(--rc);padding:2px 0 4px 10px;margin-top:10px}
+.rgh{border:0;background:none;color:var(--ink);font:19px Jua,sans-serif;cursor:pointer;min-height:40px;padding:0 4px 0 0}
+.rgh span{font:500 13px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:6px}
+.cps{display:flex;flex-wrap:wrap;gap:6px}
+.cp{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 11px 0 7px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--mute);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.cp img{width:22px;height:16.5px;border-radius:2px;object-fit:cover;filter:grayscale(1);opacity:.55}
+.cp[aria-pressed=true]{color:var(--ink);border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent)}
+.cp[aria-pressed=true] img{filter:none;opacity:1}
+.sum{font-weight:700;margin:12px 0 0}.sum.low{color:var(--red)}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#14213d;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
@@ -182,7 +197,7 @@ footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
       </div>
     </div>
     <aside class="panel">
-      <div class="row"><h2 id="colTitle"></h2><button class="ghost" id="reset"></button></div>
+      <div class="row"><h2 id="colTitle"></h2><div class="row" style="gap:8px"><button class="ghost" id="route"></button><button class="ghost" id="reset"></button></div></div>
       <div class="meter" aria-hidden="true"><i id="bar"></i></div>
       <p class="mute" id="colSum"></p>
       <div class="album" id="album"></div>
@@ -269,16 +284,110 @@ BR:{r:'ame',p:120,q:['Christ the Redeemer Rio','Iguazu Falls','Lencois Maranhens
  en:['Brazil','Bom dia','Churrasco & feijoada',[['Christ the Redeemer, Rio','The statue atop Corcovado hill'],['Iguaçu Falls','About 270 falls meeting at the Devil\'s Throat'],['Lençóis Maranhenses','Blue lagoons among the dunes after the rains']]]},
 AU:{r:'oce',p:120,q:['Sydney Opera House','Uluru','Great Barrier Reef'],
  ko:['호주','굿다이','미트파이·팀탐',[['시드니 오페라하우스','하버브리지와 함께 보는 조개 모양 건축'],['울루루','사막 한가운데 솟은 거대한 붉은 바위'],['그레이트 배리어 리프','세계 최대의 산호초 지대']]],
- en:['Australia','G\'day','Meat pie & Tim Tams',[['Sydney Opera House','A shell-shaped icon beside the Harbour Bridge'],['Uluru','A giant red rock in the middle of the desert'],['Great Barrier Reef','The world\'s largest coral reef system']]]}
+ en:['Australia','G\'day','Meat pie & Tim Tams',[['Sydney Opera House','A shell-shaped icon beside the Harbour Bridge'],['Uluru','A giant red rock in the middle of the desert'],['Great Barrier Reef','The world\'s largest coral reef system']]]},
+/* ---- 확장 나라 (보드 조합용) ---- */
+TW:{r:'asia',p:40,q:['Taipei 101','Jiufen Old Street','Taroko Gorge'],
+ ko:['대만','니하오','우육면·샤오롱바오',[['타이베이 101','높이 508m 초고층 빌딩과 타이베이 야경'],['지우펀','산비탈을 따라 홍등이 켜지는 찻집 골목'],['타이루거 협곡','대리석 절벽 사이로 깊게 패인 협곡']]],
+ en:['Taiwan','Nǐ hǎo','Beef noodles & xiaolongbao',[['Taipei 101','A 508 m skyscraper and the Taipei night view'],['Jiufen','Hillside teahouse lanes lit by red lanterns'],['Taroko Gorge','A deep gorge cut between marble cliffs']]]},
+CN:{r:'asia',p:40,q:['Great Wall Mutianyu','The Bund Shanghai','Zhangjiajie'],
+ ko:['중국','니하오','베이징덕·훠궈',[['만리장성 무톈위','산 능선을 따라 끝없이 이어지는 성벽'],['상하이 와이탄','강 건너 푸둥 마천루가 빛나는 강변 산책로'],['장자제','수천 개의 돌기둥 봉우리가 솟은 국립공원']]],
+ en:['China','Nǐ hǎo','Peking duck & hot pot',[['Great Wall at Mutianyu','The wall winding endlessly along the ridges'],['The Bund, Shanghai','Riverside promenade facing the Pudong skyline'],['Zhangjiajie','A park of thousands of sandstone pillars']]]},
+PH:{r:'asia',p:40,q:['White Beach Boracay','El Nido Palawan','Chocolate Hills Bohol'],
+ ko:['필리핀','마부하이','아도보·할로할로',[['보라카이 화이트비치','고운 흰 모래가 약 4km 이어지는 해변'],['팔라완 엘니도','석회암 섬과 라군 사이를 도는 호핑 투어'],['보홀 초콜릿 힐','건기에 갈색으로 변하는 1,000개 넘는 언덕']]],
+ en:['Philippines','Mabuhay','Adobo & halo-halo',[['White Beach, Boracay','About 4 km of powder-white sand'],['El Nido, Palawan','Island hopping among limestone isles and lagoons'],['Chocolate Hills, Bohol','Over 1,000 hills that turn brown in the dry season']]]},
+SG:{r:'asia',p:60,q:['Marina Bay Sands','Gardens by the Bay Supertree','Sentosa Island'],
+ ko:['싱가포르','헬로·니하오','칠리크랩·치킨라이스',[['마리나 베이 샌즈','세 개의 타워 위에 수영장을 얹은 호텔'],['가든스 바이 더 베이','밤마다 빛 쇼가 열리는 거대한 슈퍼트리'],['센토사섬','해변과 테마파크가 모인 휴양 섬']]],
+ en:['Singapore','Hello / Nǐ hǎo','Chili crab & chicken rice',[['Marina Bay Sands','A pool perched on top of three towers'],['Gardens by the Bay','Giant Supertrees with a nightly light show'],['Sentosa Island','A resort island of beaches and theme parks']]]},
+ID:{r:'asia',p:60,q:['Ubud Bali rice terraces','Borobudur','Komodo National Park'],
+ ko:['인도네시아','슬라맛 빠기','나시고렝·사테',[['발리 우붓','계단식 논과 원숭이 숲이 있는 예술 마을'],['보로부두르','세계 최대 규모의 불교 사원'],['코모도 국립공원','코모도왕도마뱀과 분홍빛 해변']]],
+ en:['Indonesia','Selamat pagi','Nasi goreng & satay',[['Ubud, Bali','An arts village of rice terraces and a monkey forest'],['Borobudur','The world\'s largest Buddhist temple'],['Komodo National Park','Komodo dragons and a pink-sand beach']]]},
+MY:{r:'asia',p:50,q:['Petronas Twin Towers','Kota Kinabalu sunset','George Town Penang street art'],
+ ko:['말레이시아','슬라맛 다탕','나시르막·락사',[['페트로나스 트윈 타워','스카이브리지로 이어진 452m 쌍둥이 빌딩'],['코타키나발루','붉은 노을로 유명한 보르네오섬 바닷가 도시'],['페낭 조지타운','벽화 골목과 노점 음식의 세계유산 도시']]],
+ en:['Malaysia','Selamat datang','Nasi lemak & laksa',[['Petronas Twin Towers','452 m twin towers linked by a skybridge'],['Kota Kinabalu','A Borneo seaside city famous for red sunsets'],['George Town, Penang','A heritage city of street art and hawker food']]]},
+NP:{r:'asia',p:60,q:['Everest Base Camp trek','Pokhara Phewa Lake','Boudhanath Kathmandu'],
+ ko:['네팔','나마스떼','달밧·모모',[['에베레스트 베이스캠프','세계 최고봉 아래 해발 약 5,364m까지 걷는 트레킹'],['포카라 페와 호수','안나푸르나 설산이 비치는 호수'],['카트만두 보우다나트','거대한 흰 불탑을 도는 순례길']]],
+ en:['Nepal','Namaste','Dal bhat & momo',[['Everest Base Camp','A trek to about 5,364 m below the highest peak'],['Phewa Lake, Pokhara','A lake reflecting the Annapurna range'],['Boudhanath, Kathmandu','Pilgrims circling a giant white stupa']]]},
+KH:{r:'asia',p:40,q:['Angkor Wat sunrise','Bayon Temple','Ta Prohm'],
+ ko:['캄보디아','쑤어쓰데이','아목·록락',[['앙코르와트','연못에 비친 일출로 유명한 크메르 사원'],['앙코르톰 바이욘','미소 짓는 거대한 얼굴 탑의 사원'],['따프롬','거대한 나무뿌리가 감싸 안은 사원']]],
+ en:['Cambodia','Suosdei','Amok & lok lak',[['Angkor Wat','Khmer temple famous for sunrise over the pond'],['Bayon, Angkor Thom','A temple of giant smiling stone faces'],['Ta Prohm','A temple wrapped in giant tree roots']]]},
+MV:{r:'asia',p:90,q:['Maldives water villa','Hanifaru Bay manta','Male Maldives'],
+ ko:['몰디브','키히네','가루디야·마스후니',[['수상 빌라','청록빛 바다 위에 지은 리조트 객실'],['바 환초 하니파루 베이','쥐가오리 떼가 모이는 생물권보전지역'],['말레','섬 하나를 꽉 채운 작은 수도']]],
+ en:['Maldives','Kihineh','Garudhiya & mas huni',[['Overwater villas','Resort rooms built over turquoise water'],['Hanifaru Bay, Baa Atoll','A biosphere reserve where manta rays gather'],['Malé','A tiny capital filling a whole island']]]},
+AE:{r:'afr',p:80,q:['Burj Khalifa','Sheikh Zayed Grand Mosque','Dubai desert safari'],
+ ko:['아랍에미리트','마르하바','마크부스·루카이마트',[['두바이 부르즈 할리파','높이 828m 세계 최고층 빌딩'],['아부다비 셰이크 자이드 모스크','흰 대리석과 수십 개의 돔이 빛나는 모스크'],['두바이 사막 사파리','사륜구동차로 붉은 모래언덕 넘기']]],
+ en:['UAE','Marhaba','Machboos & luqaimat',[['Burj Khalifa, Dubai','The world\'s tallest building at 828 m'],['Sheikh Zayed Mosque, Abu Dhabi','White marble crowned by dozens of domes'],['Dubai desert safari','Dune bashing over red sand in a 4x4']]]},
+JO:{r:'afr',p:80,q:['Petra Treasury','Wadi Rum','Dead Sea floating'],
+ ko:['요르단','아흘란','만사프',[['페트라','붉은 사암 절벽을 깎아 만든 고대 도시'],['와디 럼','화성 같은 붉은 사막 계곡'],['사해','해발 약 -430m, 몸이 둥둥 뜨는 소금 호수']]],
+ en:['Jordan','Ahlan','Mansaf',[['Petra','An ancient city carved into rose-red cliffs'],['Wadi Rum','A red desert valley that looks like Mars'],['The Dead Sea','A salt lake about 430 m below sea level where you float']]]},
+ZA:{r:'afr',p:120,q:['Table Mountain Cape Town','Cape of Good Hope','Kruger National Park safari'],
+ ko:['남아공','사우보나','브라이·보보티',[['케이프타운 테이블 마운틴','도시 뒤에 탁자처럼 평평하게 솟은 산'],['희망봉','대서양을 마주한 아프리카 남서쪽 끝 곶'],['크루거 국립공원','빅5를 만날 수 있는 사파리']]],
+ en:['South Africa','Sawubona','Braai & bobotie',[['Table Mountain, Cape Town','A flat-topped mountain behind the city'],['Cape of Good Hope','The rocky southwestern tip facing the Atlantic'],['Kruger National Park','A safari where you can spot the Big Five']]]},
+KE:{r:'afr',p:110,q:['Maasai Mara migration','Amboseli elephants Kilimanjaro','Giraffe Centre Nairobi'],
+ ko:['케냐','하바리','냐마 초마',[['마사이마라','누 떼가 마라강을 건너는 사파리'],['암보셀리 국립공원','킬리만자로를 배경으로 걷는 코끼리 떼'],['나이로비 기린센터','기린에게 직접 먹이 주기']]],
+ en:['Kenya','Habari','Nyama choma',[['Maasai Mara','Wildebeest crossing the Mara River'],['Amboseli National Park','Elephant herds with Kilimanjaro behind'],['Giraffe Centre, Nairobi','Feed a giraffe by hand']]]},
+GB:{r:'eur',p:110,q:['Big Ben London','Stonehenge','Edinburgh Castle'],
+ ko:['영국','하우 두 유 두','피시 앤 칩스·애프터눈 티',[['런던 빅벤','템스강 옆 국회의사당 시계탑'],['스톤헨지','약 5,000년 전 세운 거대한 돌기둥'],['에든버러 성','바위산 위에 선 스코틀랜드의 성']]],
+ en:['UK','How do you do','Fish & chips, afternoon tea',[['Big Ben, London','The clock tower of Parliament by the Thames'],['Stonehenge','Giant standing stones raised about 5,000 years ago'],['Edinburgh Castle','A Scottish castle atop a volcanic rock']]]},
+DE:{r:'eur',p:100,q:['Neuschwanstein Castle','Brandenburg Gate Berlin','Cologne Cathedral'],
+ ko:['독일','구텐 탁','소시지·프레첼',[['노이슈반슈타인 성','동화 속 성의 모델로 알려진 산 위의 성'],['베를린 브란덴부르크 문','독일 통일의 상징이 된 관문'],['쾰른 대성당','157m 쌍둥이 첨탑의 고딕 성당']]],
+ en:['Germany','Guten Tag','Sausages & pretzels',[['Neuschwanstein Castle','The hilltop castle said to inspire fairy tales'],['Brandenburg Gate, Berlin','The gate that became a symbol of reunification'],['Cologne Cathedral','A Gothic cathedral with 157 m twin spires']]]},
+PT:{r:'eur',p:100,q:['Lisbon Tram 28 Alfama','Porto Ribeira Douro','Pena Palace Sintra'],
+ ko:['포르투갈','보아 타르드','에그타르트·바칼랴우',[['리스본 28번 트램','언덕 골목을 오르내리는 노란 트램'],['포르투','도우루강 변 와인 저장고와 알록달록한 집'],['신트라 페나 궁전','숲속 언덕 위 알록달록한 궁전']]],
+ en:['Portugal','Boa tarde','Pastel de nata & bacalhau',[['Tram 28, Lisbon','A yellow tram climbing hillside lanes'],['Porto','Port cellars and colorful houses on the Douro'],['Pena Palace, Sintra','A colorful palace on a forested hill']]]},
+HR:{r:'eur',p:90,q:['Dubrovnik city walls','Plitvice Lakes','Split Diocletian Palace'],
+ ko:['크로아티아','보크','페카·해산물 리소토',[['두브로브니크 성벽','아드리아해를 품은 붉은 지붕 성곽 도시'],['플리트비체 호수','폭포로 이어진 16개의 계단식 호수'],['스플리트','로마 황제의 궁전 안에 사람이 사는 구시가지']]],
+ en:['Croatia','Bok','Peka & seafood risotto',[['Dubrovnik City Walls','A red-roofed walled town on the Adriatic'],['Plitvice Lakes','Sixteen terraced lakes linked by waterfalls'],['Split','An old town living inside a Roman emperor\'s palace']]]},
+CZ:{r:'eur',p:80,q:['Charles Bridge Prague','Prague Astronomical Clock','Cesky Krumlov'],
+ ko:['체코','아호이','굴라시·꼴레뇨',[['프라하 카를교','성인 조각상 30개가 늘어선 돌다리'],['프라하 천문시계','1410년부터 움직여 온 구시가지 시계'],['체스키크룸로프','강이 S자로 휘감은 중세 마을']]],
+ en:['Czechia','Ahoj','Goulash & pork knuckle',[['Charles Bridge, Prague','A stone bridge lined with 30 statues of saints'],['Prague Astronomical Clock','Ticking in the Old Town since 1410'],['Český Krumlov','A medieval town inside a bend of the river']]]},
+AT:{r:'eur',p:100,q:['Schonbrunn Palace Vienna','Hallstatt','Salzburg old town'],
+ ko:['오스트리아','그뤼스 고트','슈니첼·자허토르테',[['빈 쇤브룬 궁전','합스부르크 왕가의 여름 궁전'],['할슈타트','호숫가에 엽서처럼 앉은 작은 마을'],['잘츠부르크','모차르트가 태어난 음악의 도시']]],
+ en:['Austria','Grüß Gott','Schnitzel & Sachertorte',[['Schönbrunn Palace, Vienna','Summer palace of the Habsburgs'],['Hallstatt','A postcard village on the lakeshore'],['Salzburg','Mozart\'s birthplace and a city of music']]]},
+NL:{r:'eur',p:100,q:['Amsterdam canals','Zaanse Schans windmills','Keukenhof tulips'],
+ ko:['네덜란드','후더 다흐','하링·스트룹와플',[['암스테르담 운하','17세기 운하를 따라 늘어선 좁은 집들'],['잔세스칸스','옛 풍차가 줄지어 선 마을'],['큐켄호프','봄에만 문을 여는 튤립 정원']]],
+ en:['Netherlands','Goedendag','Herring & stroopwafel',[['Amsterdam canals','Narrow houses along 17th-century canals'],['Zaanse Schans','A village of historic windmills'],['Keukenhof','A tulip garden open only in spring']]]},
+GE:{r:'eur',p:70,q:['Tbilisi old town','Gergeti Trinity Church Kazbegi','Sighnaghi Kakheti'],
+ ko:['조지아','가마르조바','하차푸리·힌칼리',[['트빌리시 구시가지','유황 온천과 나무 발코니 집이 있는 수도'],['카즈베기 게르게티 교회','설산 아래 언덕 위에 선 교회'],['시그나기','와인 산지 카헤티의 언덕 마을']]],
+ en:['Georgia','Gamarjoba','Khachapuri & khinkali',[['Old Tbilisi','Sulfur baths and wooden-balcony houses'],['Gergeti Trinity Church','A hilltop church beneath snowy peaks'],['Sighnaghi','A hill town in the Kakheti wine region']]]},
+CU:{r:'ame',p:90,q:['Old Havana classic cars','Varadero beach','Vinales Valley'],
+ ko:['쿠바','올라','로파 비에하',[['아바나 구시가지','올드카가 달리는 파스텔빛 거리'],['바라데로','카리브해를 따라 길게 뻗은 백사장'],['비냘레스 계곡','담배 농장과 석회암 봉우리가 있는 계곡']]],
+ en:['Cuba','Hola','Ropa vieja',[['Old Havana','Classic cars on pastel-colored streets'],['Varadero','A long white beach on the Caribbean'],['Viñales Valley','Tobacco farms among limestone hills']]]},
+AR:{r:'ame',p:120,q:['Perito Moreno Glacier','La Boca Buenos Aires tango','Mount Fitz Roy'],
+ ko:['아르헨티나','체','아사도·엠파나다',[['페리토 모레노 빙하','얼음 벽이 무너져 내리는 거대한 빙하'],['부에노스아이레스 라보카','알록달록한 거리와 탱고'],['피츠로이','파타고니아의 뾰족한 화강암 봉우리']]],
+ en:['Argentina','Che','Asado & empanadas',[['Perito Moreno Glacier','A giant glacier with calving ice walls'],['La Boca, Buenos Aires','Colorful streets and tango'],['Mount Fitz Roy','Jagged granite spires of Patagonia']]]},
+CL:{r:'ame',p:120,q:['Torres del Paine','Atacama Desert stargazing','Easter Island Moai'],
+ ko:['칠레','부에나스','파스텔 데 초클로',[['토레스 델 파이네','세 개의 화강암 탑과 빙하 호수'],['아타카마 사막','세계에서 가장 건조한 사막의 별하늘'],['이스터섬 모아이','태평양 외딴섬의 거대한 석상']]],
+ en:['Chile','Buenas','Pastel de choclo',[['Torres del Paine','Three granite towers and glacial lakes'],['Atacama Desert','Starry skies over the driest desert on Earth'],['Easter Island Moai','Giant stone heads on a remote Pacific island']]]},
+BO:{r:'ame',p:110,q:['Salar de Uyuni mirror','Mi Teleferico La Paz','Lake Titicaca Isla del Sol'],
+ ko:['볼리비아','카미사라키','살테냐',[['우유니 소금사막','우기에 하늘이 그대로 비치는 거울 사막'],['라파스 케이블카','해발 약 3,600m 도시 위를 나는 케이블카'],['티티카카 호수','해발 약 3,800m 호수와 태양의 섬']]],
+ en:['Bolivia','Kamisaraki','Salteñas',[['Salar de Uyuni','A salt flat that mirrors the sky in the rainy season'],['Mi Teleférico, La Paz','Cable cars over a city at about 3,600 m'],['Lake Titicaca','A lake at about 3,800 m and the Isla del Sol']]]},
+NZ:{r:'oce',p:120,q:['Milford Sound','Queenstown bungy','Lake Tekapo stars'],
+ ko:['뉴질랜드','키아 오라','항이·파블로바',[['밀포드 사운드','절벽에서 폭포가 쏟아지는 피오르'],['퀸스타운','번지점프로 유명한 호숫가 액티비티 도시'],['테카포 호수','별빛 보호구역과 호숫가 작은 교회']]],
+ en:['New Zealand','Kia ora','Hāngī & pavlova',[['Milford Sound','A fiord with waterfalls pouring off the cliffs'],['Queenstown','A lakeside adventure town famous for bungy'],['Lake Tekapo','A dark-sky reserve and a little lakeside church']]]},
+FJ:{r:'oce',p:100,q:['Mamanuca Islands','Cloud 9 Fiji','Sigatoka Sand Dunes'],
+ ko:['피지','불라','코코다',[['마마누카 제도','영화 〈캐스트 어웨이〉 촬영지가 있는 섬들'],['클라우드 9','바다 한가운데 떠 있는 2층 플랫폼'],['시가토카 모래언덕','태평양 해안을 따라 펼쳐진 모래언덕 국립공원']]],
+ en:['Fiji','Bula','Kokoda',[['Mamanuca Islands','Islands where Cast Away was filmed'],['Cloud 9','A two-story platform floating in the open sea'],['Sigatoka Sand Dunes','A national park of dunes on the Pacific coast']]]},
+GU:{r:'oce',p:60,q:['Tumon Bay Guam','Two Lovers Point Guam','Ritidian Beach'],
+ ko:['괌','하파 아다이','켈라구엔·레드라이스',[['투몬 비치','리조트가 늘어선 산호초 해변'],['사랑의 절벽','전설이 깃든 바다 절벽 전망대'],['리티디안 비치','야생 보호구역 안의 한적한 해변']]],
+ en:['Guam','Håfa adai','Kelaguen & red rice',[['Tumon Bay','A coral-reef beach lined with resorts'],['Two Lovers Point','A cliff lookout with a famous legend'],['Ritidian Beach','A quiet beach inside a wildlife refuge']]]}
 };
 /* 위치: [세계지도 id, 위도, 경도] — 수도 또는 대표 관문 도시. KR은 출발지(서울) */
 const GEO={KR:['410',37.57,126.98],JP:['392',35.68,139.69],VN:['704',21.03,105.85],TH:['764',13.75,100.5],IN:['356',28.61,77.21],MN:['496',47.89,106.91],
 TR:['792',41.01,28.98],EG:['818',30.04,31.24],MA:['504',33.57,-7.59],TZ:['834',-6.79,39.21],GR:['300',37.98,23.73],IT:['380',41.9,12.5],FR:['250',48.86,2.35],
 ES:['724',40.42,-3.7],CH:['756',47.37,8.54],IS:['352',64.15,-21.94],NO:['578',59.91,10.75],US:['840',40.71,-74.01],CA:['124',43.65,-79.38],MX:['484',19.43,-99.13],
-PE:['604',-12.05,-77.04],BR:['076',-23.55,-46.63],AU:['036',-33.87,151.21]};
+PE:['604',-12.05,-77.04],BR:['076',-23.55,-46.63],AU:['036',-33.87,151.21],
+TW:['158',25.03,121.57],CN:['156',39.9,116.41],PH:['608',14.6,120.98],SG:['702',1.35,103.82],ID:['360',-8.65,115.22],MY:['458',3.14,101.69],NP:['524',27.72,85.32],KH:['116',13.36,103.86],MV:['462',4.18,73.51],
+AE:['784',25.2,55.27],JO:['400',31.95,35.93],ZA:['710',-33.92,18.42],KE:['404',-1.29,36.82],GB:['826',51.51,-.13],DE:['276',50.11,8.68],PT:['620',38.72,-9.14],HR:['191',42.65,18.09],CZ:['203',50.08,14.44],
+AT:['040',48.21,16.37],NL:['528',52.37,4.9],GE:['268',41.72,44.79],CU:['192',23.11,-82.37],AR:['032',-34.6,-58.38],CL:['152',-33.45,-70.67],BO:['068',-16.5,-68.15],NZ:['554',-36.85,174.76],FJ:['242',-17.78,177.44],GU:['316',13.47,144.75]};
 /* 수도 / 비행 도착 도시(관문 도시) [ko, en] */
-const CAP={JP:['도쿄','Tokyo'],VN:['하노이','Hanoi'],TH:['방콕','Bangkok'],IN:['뉴델리','New Delhi'],MN:['울란바토르','Ulaanbaatar'],TR:['앙카라','Ankara'],EG:['카이로','Cairo'],MA:['라바트','Rabat'],TZ:['도도마','Dodoma'],GR:['아테네','Athens'],IT:['로마','Rome'],FR:['파리','Paris'],ES:['마드리드','Madrid'],CH:['베른','Bern'],IS:['레이캬비크','Reykjavík'],NO:['오슬로','Oslo'],US:['워싱턴 D.C.','Washington, D.C.'],CA:['오타와','Ottawa'],MX:['멕시코시티','Mexico City'],PE:['리마','Lima'],BR:['브라질리아','Brasília'],AU:['캔버라','Canberra']};
-const CITY={JP:['도쿄','Tokyo'],VN:['하노이','Hanoi'],TH:['방콕','Bangkok'],IN:['뉴델리','New Delhi'],MN:['울란바토르','Ulaanbaatar'],TR:['이스탄불','Istanbul'],EG:['카이로','Cairo'],MA:['카사블랑카','Casablanca'],TZ:['다르에스살람','Dar es Salaam'],GR:['아테네','Athens'],IT:['로마','Rome'],FR:['파리','Paris'],ES:['마드리드','Madrid'],CH:['취리히','Zurich'],IS:['레이캬비크','Reykjavík'],NO:['오슬로','Oslo'],US:['뉴욕','New York'],CA:['토론토','Toronto'],MX:['멕시코시티','Mexico City'],PE:['리마','Lima'],BR:['상파울루','São Paulo'],AU:['시드니','Sydney']};
+const CAP={JP:['도쿄','Tokyo'],VN:['하노이','Hanoi'],TH:['방콕','Bangkok'],IN:['뉴델리','New Delhi'],MN:['울란바토르','Ulaanbaatar'],TR:['앙카라','Ankara'],EG:['카이로','Cairo'],MA:['라바트','Rabat'],TZ:['도도마','Dodoma'],GR:['아테네','Athens'],IT:['로마','Rome'],FR:['파리','Paris'],ES:['마드리드','Madrid'],CH:['베른','Bern'],IS:['레이캬비크','Reykjavík'],NO:['오슬로','Oslo'],US:['워싱턴 D.C.','Washington, D.C.'],CA:['오타와','Ottawa'],MX:['멕시코시티','Mexico City'],PE:['리마','Lima'],BR:['브라질리아','Brasília'],AU:['캔버라','Canberra'],
+TW:['타이베이','Taipei'],CN:['베이징','Beijing'],PH:['마닐라','Manila'],SG:['싱가포르','Singapore'],ID:['자카르타','Jakarta'],MY:['쿠알라룸푸르','Kuala Lumpur'],NP:['카트만두','Kathmandu'],KH:['프놈펜','Phnom Penh'],MV:['말레','Malé'],
+AE:['아부다비','Abu Dhabi'],JO:['암만','Amman'],ZA:['프리토리아(행정)','Pretoria (executive)'],KE:['나이로비','Nairobi'],GB:['런던','London'],DE:['베를린','Berlin'],PT:['리스본','Lisbon'],HR:['자그레브','Zagreb'],CZ:['프라하','Prague'],
+AT:['빈','Vienna'],NL:['암스테르담','Amsterdam'],GE:['트빌리시','Tbilisi'],CU:['아바나','Havana'],AR:['부에노스아이레스','Buenos Aires'],CL:['산티아고','Santiago'],BO:['수크레','Sucre'],NZ:['웰링턴','Wellington'],FJ:['수바','Suva'],GU:['하갓냐','Hagåtña']};
+const CITY={JP:['도쿄','Tokyo'],VN:['하노이','Hanoi'],TH:['방콕','Bangkok'],IN:['뉴델리','New Delhi'],MN:['울란바토르','Ulaanbaatar'],TR:['이스탄불','Istanbul'],EG:['카이로','Cairo'],MA:['카사블랑카','Casablanca'],TZ:['다르에스살람','Dar es Salaam'],GR:['아테네','Athens'],IT:['로마','Rome'],FR:['파리','Paris'],ES:['마드리드','Madrid'],CH:['취리히','Zurich'],IS:['레이캬비크','Reykjavík'],NO:['오슬로','Oslo'],US:['뉴욕','New York'],CA:['토론토','Toronto'],MX:['멕시코시티','Mexico City'],PE:['리마','Lima'],BR:['상파울루','São Paulo'],AU:['시드니','Sydney'],
+TW:['타이베이','Taipei'],CN:['베이징','Beijing'],PH:['마닐라','Manila'],SG:['싱가포르','Singapore'],ID:['발리','Bali'],MY:['쿠알라룸푸르','Kuala Lumpur'],NP:['카트만두','Kathmandu'],KH:['시엠레아프','Siem Reap'],MV:['말레','Malé'],
+AE:['두바이','Dubai'],JO:['암만','Amman'],ZA:['케이프타운','Cape Town'],KE:['나이로비','Nairobi'],GB:['런던','London'],DE:['프랑크푸르트','Frankfurt'],PT:['리스본','Lisbon'],HR:['두브로브니크','Dubrovnik'],CZ:['프라하','Prague'],
+AT:['빈','Vienna'],NL:['암스테르담','Amsterdam'],GE:['트빌리시','Tbilisi'],CU:['아바나','Havana'],AR:['부에노스아이레스','Buenos Aires'],CL:['산티아고','Santiago'],BO:['라파스','La Paz'],NZ:['오클랜드','Auckland'],FJ:['나디','Nadi'],GU:['하갓냐','Hagåtña']};
 /* 출발 나라: [세계지도 id, 위도, 경도, 나라 ko, 도시 ko, 나라 en, 도시 en] */
 const HOMES={KR:['410',37.57,126.98,'대한민국','서울','South Korea','Seoul'],JP:['392',35.68,139.69,'일본','도쿄','Japan','Tokyo'],CN:['156',39.9,116.41,'중국','베이징','China','Beijing'],TW:['158',25.03,121.57,'대만','타이베이','Taiwan','Taipei'],
 VN:['704',21.03,105.85,'베트남','하노이','Vietnam','Hanoi'],TH:['764',13.75,100.5,'태국','방콕','Thailand','Bangkok'],PH:['608',14.6,120.98,'필리핀','마닐라','Philippines','Manila'],SG:['702',1.35,103.82,'싱가포르','싱가포르','Singapore','Singapore'],
@@ -288,8 +397,16 @@ NL:['528',52.37,4.9,'네덜란드','암스테르담','Netherlands','Amsterdam'],
 CA:['124',43.65,-79.38,'캐나다','토론토','Canada','Toronto'],MX:['484',19.43,-99.13,'멕시코','멕시코시티','Mexico','Mexico City'],BR:['076',-23.55,-46.63,'브라질','상파울루','Brazil','São Paulo'],AU:['036',-33.87,151.21,'호주','시드니','Australia','Sydney'],
 NZ:['554',-36.85,174.76,'뉴질랜드','오클랜드','New Zealand','Auckland']};
 const HEX={asia:'#e5483b',afr:'#f08a24',eur:'#7b55d6',ame:'#14a39a',oce:'#e0a800'};
-/* 보드 팩: 나라 조합 선택 기능은 이 목록을 바꿔 끼우는 방식 */
-const PACKS={classic:{ko:'클래식 22개국',en:'Classic 22',tiles:['start','JP','VN','key','TH','IN','MN','island','TR','EG','MA','TZ','GR','IT','space','FR','ES','key','CH','IS','NO','flight','US','CA','MX','PE','BR','AU']}};
+/* 보드 팩: 나라 수에 따라 보드 크기가 바뀜 — 10개국 5x5, 14개국 6x6, 18개국 7x7, 22개국 8x8 (특수칸 6개는 항상 같음) */
+const RORD=['asia','afr','eur','ame','oce'],SIZES=[22,18,14,10];
+const PACKS={
+classic:{ids:['JP','VN','TH','IN','MN','TR','EG','MA','TZ','GR','IT','FR','ES','CH','IS','NO','US','CA','MX','PE','BR','AU'],fixed:true},
+trend:{ids:['JP','VN','TW','CN','TH','ID','PH','MN','SG','AE','EG','TR','GE','IT','ES','CH','GU','AU']},
+near:{near:14},
+sea:{ids:['VN','TH','PH','ID','MV','TZ','GR','HR','PT','CU','MX','GU','FJ','AU']},
+nature:{ids:['MN','NP','KE','ZA','IS','NO','CH','CA','US','PE','BO','AR','CL','NZ']},
+history:{ids:['CN','IN','KH','EG','JO','TR','GR','IT','ES','CZ','AT','GB','MX','PE']},
+custom:{}};
 const RULE={start:300,lap:200,ad:100,quizOk:60,quizNo:10,wheel:[20,40,60,80,120,150],adSec:5};
 
 /* ---------- 말 ---------- */
@@ -320,6 +437,10 @@ ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지�
  resetH:'새로 시작할까요?',resetD:'마일리지와 컬렉션이 모두 초기화되고 {m} 마일로 다시 시작해요. 내 말은 그대로예요.',cancel:'취소',fresh:'새 여행 시작! {m} 마일이 지급됐어요.',close:'닫기',
  setupTag:'여행자 등록',setupH:'누가 떠나나요?',setupD:'이름과 말을 고르면 출발해요. 사진을 말로 쓸 수도 있어요.',nameL:'이름',namePh:'예: 솔',tokL:'내 말',photoAdd:'사진 넣기',go:'여행 시작',save:'저장',traveler:'여행자',photoErr:'사진을 불러오지 못했어요.',
  fromC:'{c}에서 {d}까지',domestic:'우리나라 여행이에요. 기차나 국내선으로 떠나 볼까요?',est:'직선거리로 계산한 비행시간 추정치예요. 실제 노선·경유는 다를 수 있어요.',homeL:'출발 나라',homeD:'거리와 비행시간을 이 나라에서 출발하는 기준으로 계산해요.',km:'{n} km',hm:'약 {h}시간 {m}분',h0:'약 {h}시간',m0:'약 {m}분',globe:'천천히 돌아가는 지구본',
+ boardL:'여행 코스',boardD:'어떤 나라들로 보드를 짤지 골라요. 코스를 바꾸면 말은 출발칸으로 돌아가고, 마일리지와 컬렉션은 그대로예요.',boardBtn:'코스 바꾸기',
+ pk:{classic:['클래식','대륙별 대표 22개국'],trend:['요즘 인기','2026 한국인 인기 여행지 18개국'],near:['가까운 나라','출발 나라에서 가까운 14개국'],sea:['바다·휴양','해변과 섬 14개국'],nature:['대자연','산·빙하·사막 14개국'],history:['역사·유적','고대 유적과 옛 도시 14개국'],custom:['직접 조합','대륙과 나라를 골라 만들기']},
+ regL:'대륙을 누르면 그 대륙 나라를 한 번에 넣고 빼요.',cnt:'{n}개국',all:'전체',none:'비우기',
+ sumOk:'{n}개국 선택 → {b}개국 보드 ({s}×{s})',sumCut:' · {x}개국은 무작위로 빠져요',sumLow:'최소 10개국을 골라 주세요 (지금 {n}개국)',newBoard:'새 코스: {p} · {n}개국',
  sp:{start:['출발','{c} +{l}'],island:['무인도','한 번 쉬기'],space:['우주여행','원하는 나라로'],flight:['랜덤 항공권','어디로 갈까'],key:['황금열쇠','마일리지 받기']}},
 en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel videos, collect stamps.',mi:'miles',roll:'Roll the dice',moving:'Moving…',pickBtn:'Pick a country',restBtn:'Rest on the island',
  who:'{n}\'s trip',hello:'{n}, you\'re leaving {c}! Roll the dice.',sub:'Laps {l}',reopen:'Open arrival card',colTitle:'My collection',newGame:'New game',
@@ -337,11 +458,15 @@ en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel vide
  resetH:'Start over?',resetD:'Miles and collection reset, and you start again with {m} miles. Your token stays.',cancel:'Cancel',fresh:'New trip! You received {m} miles.',close:'Close',
  setupTag:'Traveler setup',setupH:'Who\'s traveling?',setupD:'Enter a name and pick a token to begin. You can use a photo as your token.',nameL:'Name',namePh:'e.g. Sol',tokL:'My token',photoAdd:'Add photo',go:'Start the trip',save:'Save',traveler:'Traveler',photoErr:'Could not load that photo.',
  fromC:'{c} to {d}',domestic:'This is your home country. Maybe a train or a domestic flight?',est:'Flight time estimated from straight-line distance. Real routes and layovers vary.',homeL:'Home country',homeD:'Distances and flight times are calculated from this country.',km:'{n} km',hm:'about {h}h {m}m',h0:'about {h}h',m0:'about {m} min',globe:'A slowly spinning globe',
+ boardL:'Route',boardD:'Choose which countries make up the board. Changing the route sends your token back to Start; miles and collection stay.',boardBtn:'Change route',
+ pk:{classic:['Classic','22 countries across every continent'],trend:['Trending now','18 destinations popular with Korean travelers in 2026'],near:['Close to home','14 countries nearest your home'],sea:['Beach & islands','14 beach and island countries'],nature:['Wild nature','14 countries of peaks, glaciers and deserts'],history:['History','14 countries of ruins and old towns'],custom:['Build your own','Pick continents and countries']},
+ regL:'Tap a continent to add or remove all of its countries.',cnt:'{n}',all:'All',none:'Clear',
+ sumOk:'{n} picked → {b}-country board ({s}×{s})',sumCut:' · {x} left out at random',sumLow:'Pick at least 10 countries (now {n})',newBoard:'New route: {p} · {n} countries',
  sp:{start:['Start','{c} +{l}'],island:['Desert island','Skip a turn'],space:['Space trip','Pick any country'],flight:['Random flight','Where to?'],key:['Golden key','Earn miles']}}
 };
 
 /* ---------- 상태 ---------- */
-const T=PACKS.classic.tiles,N=T.length,IDS=T.filter(t=>C[t]),TOTAL=IDS.length*3;
+let T=[],N=0,IDS=[],TOTAL=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -370,7 +495,24 @@ const tokHTML=()=>P&&P.tok==='photo'&&P.photo?'<img alt="" src="'+P.photo+'">':T
 let busy=false;
 
 /* ---------- 보드 ---------- */
-function pos(i){if(i<=7)return[8,8-i];if(i<=14)return[8-(i-7),1];if(i<=21)return[1,1+(i-14)];return[1+(i-21),8]}
+function pos(i){const s=N/4+1,e=s-1;if(i<=e)return[s,s-i];if(i<=2*e)return[s-(i-e),1];if(i<=3*e)return[1,1+(i-2*e)];return[1+(i-3*e),s]}
+/* 나라 목록 -> 보드 칸 배열. 모서리 4칸(출발·무인도·우주여행·랜덤 항공권)과 황금열쇠 2칸은 고정, 나머지를 나라로 채움 */
+const SPECIAL=['start','island','space','flight','key'];
+const fitN=n=>SIZES.find(x=>x<=n)||0;
+function layout(ids){const s=ids.length/4+2.5,e=s-1,h=Math.floor(e/2),sp={0:'start',[e]:'island',[2*e]:'space',[3*e]:'flight',[h]:'key',[2*e+h]:'key'};let k=0;return Array.from({length:4*e},(_,i)=>sp[i]||ids[k++])}
+function distFrom(h,id){const a=HOMES[h]||HOMES.KR,b=GEO[id],r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[2]-a[2])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* 팩 -> 나라 목록 (대륙 순서, 대륙 안에서는 출발지에서 가까운 순) */
+function packIds(pack,picks,home){
+  const pk=PACKS[pack]||PACKS.classic;if(pk.fixed)return pk.ids.slice();
+  let ids;
+  if(pk.near)ids=Object.keys(C).filter(id=>id!==home).sort((a,b)=>distFrom(home,a)-distFrom(home,b)).slice(0,pk.near);
+  else if(pack==='custom'){const v=(picks||[]).filter(id=>C[id]),n=fitN(v.length);if(!n)return PACKS.classic.ids.slice();ids=shuffle(v).slice(0,n)}
+  else ids=pk.ids.slice();
+  return ids.sort((a,b)=>RORD.indexOf(C[a].r)-RORD.indexOf(C[b].r)||distFrom(home,a)-distFrom(home,b));
+}
+const validTiles=a=>Array.isArray(a)&&[16,20,24,28].includes(a.length)&&a.every(x=>C[x]||SPECIAL.includes(x))&&a[0]==='start';
+function applyBoard(tiles){T=tiles;N=T.length;IDS=T.filter(x=>C[x]);TOTAL=IDS.length*3;$('board').style.setProperty('--n',N/4+1);document.querySelector('.stage').style.setProperty('--n',N/4+1);if(S.pos>=N)S.pos=0}
 function drawBoard(){
   const b=$('board');b.querySelectorAll('.cell').forEach(e=>e.remove());
   T.forEach((tt,i)=>{const [r,c]=pos(i);const el=document.createElement('button');el.id='c'+i;el.dataset.i=i;el.style.gridArea=r+'/'+c;
@@ -407,7 +549,7 @@ const d=()=>Math.floor(Math.random()*6);
 function addMile(n,why){S.mile+=n;if(n>0)S.earned+=n;else S.spent-=n;hud();if(why)toast(why+' '+(n>0?'+':'')+n+' '+t('mi'))}
 function staticText(){
   document.documentElement.lang=lang;document.title='DICE TRIP — '+(lang==='ko'?'방구석 세계일주':'Armchair World Tour');
-  $('tagline').innerHTML=t('tag');$('colTitle').textContent=t('colTitle');$('reset').textContent=t('newGame');$('foot').textContent=t('foot');
+  $('tagline').innerHTML=t('tag');$('colTitle').textContent=t('colTitle');$('reset').textContent=t('newGame');$('route').textContent=t('boardBtn');$('foot').textContent=t('foot');
   document.querySelectorAll('#hseg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   const mOn=!window.Music||Music.isOn();$('mus').setAttribute('aria-pressed',mOn);$('musL').textContent=t(mOn?'music':'musicOff');$('musIc').innerHTML='<svg viewBox="0 0 40 40"><path d="M15 28V10l16-4v18" fill="none" stroke="#1f56c9" stroke-width="3" stroke-linejoin="round"/><circle cx="11" cy="28" r="5" fill="#1f56c9"/><circle cx="27" cy="24" r="5" fill="#1f56c9"/>'+(mOn?'':'<path d="M6 6l28 28" stroke="#e5352b" stroke-width="3.5" stroke-linecap="round"/>')+'</svg>';
   $('meAv').innerHTML=tokHTML();$('meName').textContent=P&&P.name?P.name:t('traveler');
@@ -415,12 +557,12 @@ function staticText(){
 function hud(){
   $('mile').innerHTML=S.mile+'<small>'+t('mi')+'</small>';
   $('who').innerHTML=t('who',{n:pname()});
-  const n=Object.keys(S.col).length,cs=IDS.filter(got).length;
+  const n=Object.keys(S.col).filter(k=>IDS.includes(k.split('-')[0])).length,cs=IDS.filter(got).length;
   $('sub').textContent=t('sub',{l:S.laps,c:n,t:TOTAL});
   const b=$('roll');b.disabled=busy;b.textContent=busy?t('moving'):S.pick?t('pickBtn'):S.rest?t('restBtn'):t('roll');
   $('bar').style.width=(n/TOTAL*100)+'%';
   $('colSum').textContent=t('colSum',{c:n,t:TOTAL,p:Math.round(n/TOTAL*100),s:cs,n:IDS.length,m:S.spent});
-  const has=IDS.filter(got);
+  const has=[...IDS,...Object.keys(C).filter(id=>!IDS.includes(id))].filter(got);
   $('album').innerHTML=has.length?has.map(id=>'<div class="alb" style="--rc:'+rc(id)+'"><h3>'+nm(id)+'<span>'+got(id)+'/3</span></h3><ul>'+L(id)[3].map(([s],k)=>S.col[id+'-'+k]?'<li>'+s+' <a href="'+yt(id,k)+'" target="_blank" rel="noopener">'+t('rewatch')+'</a></li>':'<li class="off">'+t('notyet')+'</li>').join('')+'</ul></div>').join(''):'<p class="mute">'+t('colEmpty')+'</p>';
 }
 function setLang(l){
@@ -513,15 +655,30 @@ function confirmReset(){show('reset',head('',t('resetH'))+'<div class="db"><p cl
 /* ---------- 여행자 등록 (말 선택 · 사진 · 이름) ---------- */
 let draft=null;
 function openSetup(keep){
-  if(!keep||!draft)draft={name:P?P.name:'',tok:P?P.tok:'pin',photo:P?P.photo:'',home:P&&P.home?P.home:guessHome()};
+  if(!keep||!draft)draft={name:P?P.name:'',tok:P?P.tok:'pin',photo:P?P.photo:'',home:P&&P.home?P.home:guessHome(),pack:S.pack||'classic',picks:(S.pack==='custom'&&S.picks?S.picks:[]).slice()};
   const tiles=Object.keys(TOK).map(k=>'<button class="tk" data-tok="'+k+'" aria-pressed="'+(draft.tok===k)+'" aria-label="'+TOKN[lang][k]+'" title="'+TOKN[lang][k]+'">'+TOK[k]+'</button>').join('')+
     '<button class="tk ph" data-tok="photo" aria-pressed="'+(draft.tok==='photo')+'" aria-label="'+TOKN[lang].photo+'">'+(draft.photo?'<img alt="" src="'+draft.photo+'">':'<span>'+t('photoAdd')+'</span>')+'</button>';
   show('setup',head(t('setupTag'),t('setupH'),t('setupD'),!!(P&&P.home))+'<div class="db"><div class="seg dseg" role="group" aria-label="Language"><button data-lang="ko" aria-pressed="'+(lang==='ko')+'">한국어</button><button data-lang="en" aria-pressed="'+(lang==='en')+'">English</button></div>'+
   '<label class="lb" for="pname">'+t('nameL')+'</label><input class="inp" id="pname" maxlength="12" autocomplete="off" placeholder="'+t('namePh')+'" value="'+esc(draft.name)+'">'+
   '<label class="lb" for="phome">'+t('homeL')+'</label><select class="inp" id="phome">'+Object.keys(HOMES).sort((a,b)=>homeName(a).localeCompare(homeName(b),lang)).map(k=>'<option value="'+k+'"'+(draft.home===k?' selected':'')+'>'+esc(homeName(k))+' · '+esc(lang==='ko'?HOMES[k][4]:HOMES[k][6])+'</option>').join('')+'</select><p class="mute" style="font-size:13px;margin-top:4px">'+t('homeD')+'</p>'+
-  '<label class="lb">'+t('tokL')+'</label><div class="toks">'+tiles+'</div>'+
-  '<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="roll" data-start>'+(P?t('save'):t('go'))+'</button></div></div>');
+  '<label class="lb">'+t('tokL')+'</label><div class="toks">'+tiles+'</div>'+routeHTML()+
+  '<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="roll" data-start'+(draft.pack==='custom'&&!fitN(draft.picks.length)?' disabled':'')+'>'+(P?t('save'):t('go'))+'</button></div></div>');
 }
+/* 여행 코스: 프리셋 팩 또는 대륙·나라 직접 조합 */
+function routeHTML(){
+  const P2=TX[lang].pk;
+  let h='<label class="lb" id="routeL">'+t('boardL')+'</label><p class="mute" style="font-size:13px;margin:0 0 8px">'+t('boardD')+'</p><div class="packs" role="group" aria-labelledby="routeL">'+
+    Object.keys(PACKS).map(k=>'<button class="pk" data-pack="'+k+'" aria-pressed="'+(draft.pack===k)+'"><b>'+P2[k][0]+'</b><span>'+P2[k][1]+'</span></button>').join('')+'</div>';
+  if(draft.pack!=='custom'){const ids=packIds(draft.pack,null,draft.home),s=ids.length/4+2.5;
+    return h+'<div class="pv" aria-hidden="true">'+ids.map(id=>'<img alt="" title="'+esc(nm(id))+'" src="flags/'+id.toLowerCase()+'.svg">').join('')+'</div><p class="sum">'+t('sumOk',{n:ids.length,b:ids.length,s})+'</p>'}
+  h+='<p class="mute" style="font-size:13px;margin:12px 0 0">'+t('regL')+'</p>'+RORD.map(r=>{
+    const ids=Object.keys(C).filter(id=>C[id].r===r).sort((a,b)=>nm(a).localeCompare(nm(b),lang)),on=ids.filter(id=>draft.picks.includes(id)).length;
+    return '<div class="rg" style="--rc:'+R[r].c+'"><button class="rgh" data-reg="'+r+'" aria-pressed="'+(on===ids.length)+'">'+R[r][lang]+'<span>'+on+' / '+ids.length+' · '+(on===ids.length?t('none'):t('all'))+'</span></button><div class="cps">'+
+      ids.map(id=>'<button class="cp" data-cp="'+id+'" aria-pressed="'+draft.picks.includes(id)+'"><img alt="" src="flags/'+id.toLowerCase()+'.svg">'+esc(nm(id))+'</button>').join('')+'</div></div>'}).join('');
+  const n=draft.picks.length,b=fitN(n);
+  return h+'<p class="sum'+(b?'':' low')+'" aria-live="polite">'+(b?t('sumOk',{n,b,s:b/4+2.5})+(n>b?t('sumCut',{x:n-b}):''):t('sumLow',{n}))+'</p>';
+}
+function reSetup(){const g=$('dlg'),y=g.scrollTop;draft.name=$('pname').value;draft.home=$('phome').value;openSetup(true);g.scrollTop=y}
 function loadPhoto(file){
   const fr=new FileReader();
   fr.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const s=Math.min(img.width,img.height);
@@ -562,7 +719,7 @@ AU:c=>{lR(c,-.48,-.1,.96,.1,'#d9d2c3');for(const [x,r] of[[-.28,.26],[-.02,.36],
 };
 function drawLandmarks(W,H,R0){
   const rf=d3.geoRotation(G.rot),items=[],now=performance.now();
-  for(const id in LM){const [lm,ph]=rf([GEO[id][2],GEO[id][1]]).map(d=>d*Math.PI/180),z=Math.cos(ph)*Math.cos(lm);if(z<.1)continue;items.push({id,x:Math.cos(ph)*Math.sin(lm),y:-Math.sin(ph),z})}
+  for(const id in LM){if(!IDS.includes(id))continue;const [lm,ph]=rf([GEO[id][2],GEO[id][1]]).map(d=>d*Math.PI/180),z=Math.cos(ph)*Math.cos(lm);if(z<.1)continue;items.push({id,x:Math.cos(ph)*Math.sin(lm),y:-Math.sin(ph),z})}
   items.sort((a,b)=>a.z-b.z);
   for(const it of items){
     const sx=W/2+it.x*R0,sy=H/2+it.y*R0;let dx=it.x,dy=it.y-.75;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
@@ -646,8 +803,20 @@ $('dlg').addEventListener('click',e=>{
   const go=x.closest('[data-go]');if(go){const id=go.dataset.go;S.pick=false;S.pos=T.indexOf(id);placeToken();$('dlg').close();busy=true;hud();flight(id).then(()=>{busy=false;save();hud();say(t('arrive',{c:nm(id)}));openCountry(id)});return}
   const lg=x.closest('[data-lang]');if(lg){if(draft&&$('pname')){draft.name=$('pname').value;draft.home=$('phome').value}setLang(lg.dataset.lang);return}
   const tk=x.closest('[data-tok]');if(tk){draft.name=$('pname').value;draft.home=$('phome').value;if(tk.dataset.tok==='photo'&&(!draft.photo||draft.tok==='photo')){$('file').click();return}draft.tok=tk.dataset.tok;openSetup(true);return}
-  if(x.closest('[data-start]')){const hc=P&&P.home!==$('phome').value;P={name:$('pname').value.trim().slice(0,12),tok:draft.tok,photo:draft.tok==='photo'?draft.photo:'',home:$('phome').value};saveP();draft=null;$('dlg').close();staticText();drawBoard();hud();if(hc||!S.loc||S.loc==='HOME')homeView();say(t('hello',{n:P.name||t('traveler'),c:homeCity()}));return}
-  if(x.closest('[data-reset]')){S=fresh();if(window.Music)Music.region('travel');save();$('dlg').close();drawBoard();hud();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say(t('fresh',{m:RULE.start}));return}
+  const pk=x.closest('[data-pack]');if(pk){draft.pack=pk.dataset.pack;reSetup();return}
+  const rg=x.closest('[data-reg]');if(rg){const ids=Object.keys(C).filter(id=>C[id].r===rg.dataset.reg),all=ids.every(id=>draft.picks.includes(id));draft.picks=all?draft.picks.filter(id=>!ids.includes(id)):[...new Set([...draft.picks,...ids])];reSetup();return}
+  const cp=x.closest('[data-cp]');if(cp){const id=cp.dataset.cp;draft.picks=draft.picks.includes(id)?draft.picks.filter(v=>v!==id):[...draft.picks,id];reSetup();return}
+  if(x.closest('[data-start]')){
+    const home=$('phome').value,hc=P&&P.home!==home,pack=draft.pack,picks=draft.picks.slice();
+    if(pack==='custom'&&!fitN(picks.length))return;
+    P={name:$('pname').value.trim().slice(0,12),tok:draft.tok,photo:draft.tok==='photo'?draft.photo:'',home};saveP();draft=null;
+    let moved=false;
+    const same=pack===S.pack&&(pack!=='custom'||(picks.length===(S.picks||[]).length&&picks.every(id=>S.picks.includes(id))))&&!(pack==='near'&&hc);
+    if(!same){const tiles=layout(packIds(pack,picks,home));S.pack=pack;S.picks=picks;
+      if(tiles.join()!==T.join()){S.tiles=tiles;S.pos=0;S.ticket=null;S.pick=false;S.rest=false;S.loc='HOME';applyBoard(tiles);moved=true}save()}
+    $('dlg').close();staticText();drawBoard();hud();if(hc||moved||!S.loc||S.loc==='HOME')homeView();
+    say(t('hello',{n:P.name||t('traveler'),c:homeCity()}));if(moved){G.target=null;if(window.Music)Music.region('travel');toast(t('newBoard',{p:TX[lang].pk[pack][0],n:IDS.length}))}return}
+  if(x.closest('[data-reset]')){S={...fresh(),pack:S.pack,picks:S.picks,tiles:S.tiles};if(window.Music)Music.region('travel');save();$('dlg').close();drawBoard();hud();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say(t('fresh',{m:RULE.start}));return}
   if(x.closest('[data-close]'))$('dlg').close();
 });
 $('dlg').addEventListener('cancel',e=>{if($('dlg').dataset.view==='setup'&&!(P&&P.home))e.preventDefault()});
@@ -656,14 +825,16 @@ $('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadPhoto
 $('board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&C[T[c.dataset.i]])openCountry(T[c.dataset.i])});
 $('hseg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 $('me').addEventListener('click',()=>openSetup());
+$('route').addEventListener('click',()=>{openSetup();const l=$('routeL');if(l)l.scrollIntoView({block:'start'})});
 $('mus').addEventListener('click',()=>{if(window.Music){Music.toggle();staticText()}});
 if(window.Music){const go=()=>Music.start();document.addEventListener('pointerdown',go,{once:true});document.addEventListener('keydown',go,{once:true});if(S.loc&&C[S.loc])Music.region(C[S.loc].r)}
 $('roll').addEventListener('click',roll);
 $('reset').addEventListener('click',confirmReset);
 
+if(!validTiles(S.tiles)){S.pack=S.pack&&PACKS[S.pack]?S.pack:'classic';S.tiles=layout(packIds(S.pack,S.picks,HOME()))}applyBoard(S.tiles);
 buildDie('d1');buildDie('d2');let D3=null;try{if(window.Dice3D)D3=Dice3D.mount($('dice3'))}catch(e){D3=null}if(!D3){$('dice3').hidden=true;$('cssdice').hidden=false}staticText();drawBoard();hud();cv.setAttribute('aria-label',t('globe'));if(S.loc&&GEO[S.loc]){G.rot=[-GEO[S.loc][2],-GEO[S.loc][1]*.8,0];G.target=GEO[S.loc][0]}else homeView()
 if(P&&P.home)say(t('hello',{n:P.name||t('traveler'),c:homeCity()}));else openSetup();
-window.__game={G,S:()=>S,P:()=>P,T,C,RULE,TX,dieState};
+window.__game={G,S:()=>S,P:()=>P,T:()=>T,C,RULE,TX,dieState};
 }
 </script>
 </body>
