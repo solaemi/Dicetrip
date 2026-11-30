@@ -19,6 +19,7 @@
 --sun:#ffd23f;--red:#e5352b;--asia:#e5483b;--afr:#f08a24;--eur:#7b55d6;--ame:#14a39a;--oce:#e0a800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
 .band{padding:clamp(14px,2.4vw,32px) max(3vw,10px)}
@@ -40,16 +41,18 @@ header p{margin:4px 0 0;color:#dbe6ff}
 .cell{position:relative;background:var(--cell);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16% 2px 3px;border:0;color:inherit;font:inherit;cursor:pointer}
 .cell::before{content:"";position:absolute;inset:0 0 auto;height:16%;background:var(--rc,#cfd7e6)}
 .cell .nm{font-family:Jua,sans-serif;font-size:clamp(12px,2.2vw,20px);line-height:1.05;word-break:keep-all}
-.cell.ct{background:var(--fl) center/cover no-repeat,var(--cell);justify-content:flex-end;padding:4px}
-.cell.ct::before{height:9%;z-index:1}
-.cell.ct::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.28))}
+.cell.ct{justify-content:space-between;gap:2px;padding:3px 4px}
+.cell.ct::before{display:none}
+.cell.ct .fl{flex:1;width:100%;min-height:0;background:var(--fl) center/cover no-repeat;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.15)}
+.cell.ct .nm{font-size:clamp(11px,1.75vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.15}
+.cell.ct .pr{margin:0;line-height:1.15}
 .lab{position:relative;z-index:1;background:light-dark(rgba(255,255,255,.93),rgba(20,29,49,.9));border-radius:8px;padding:3px 6px 2px;box-shadow:0 2px 4px rgba(0,0,0,.2);max-width:100%;display:flex;flex-direction:column;align-items:center}
 .cell .pr{font-size:clamp(9px,1.4vw,13px);color:var(--mute);font-weight:700;margin-top:2px;white-space:nowrap}
 .cell.sp{background:light-dark(#fff4c7,#3a3215)}.cell.sp::before{display:none}
 .cell.key{background:light-dark(#ffe58a,#4a3a07)}
-.cell .stamp{position:absolute;z-index:2;right:3%;top:12%;width:32%;aspect-ratio:1;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:clamp(8px,1.3vw,12px)/1 Jua,sans-serif;rotate:-14deg;opacity:.9;background:light-dark(rgba(255,255,255,.8),rgba(20,29,49,.8))}
+.cell .stamp{position:absolute;z-index:2;right:4%;top:24%;width:32%;aspect-ratio:1;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:clamp(8px,1.3vw,12px)/1 Jua,sans-serif;rotate:-14deg;opacity:.9;background:light-dark(rgba(255,255,255,.8),rgba(20,29,49,.8))}
 .cell.here{outline:4px solid var(--sun);outline-offset:-4px}
-.token{position:absolute;left:4%;top:12%;width:36%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--sun),0 4px 6px rgba(0,0,0,.35);z-index:2;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+.token{position:absolute;left:5%;top:24%;width:34%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--sun),0 4px 6px rgba(0,0,0,.35);z-index:2;pointer-events:none;overflow:hidden;display:grid;place-items:center}
 .token img{width:100%;height:100%;object-fit:cover}.token svg{width:86%;height:86%}
 .center{grid-area:2/2/8/8;position:relative;border-radius:14px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 45%,#16306e,#081633 70%)}
 .center::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 80% 12%,#fff8,transparent),radial-gradient(1.4px 1.4px at 66% 82%,#fff7,transparent),radial-gradient(1px 1px at 22% 74%,#fff8,transparent),radial-gradient(1.2px 1.2px at 90% 56%,#fff6,transparent),radial-gradient(1px 1px at 40% 8%,#fff7,transparent),radial-gradient(1px 1px at 6% 46%,#fff6,transparent)}
@@ -57,15 +60,18 @@ header p{margin:4px 0 0;color:#dbe6ff}
 .chip{position:absolute;left:12px;top:10px;text-align:left;z-index:2;pointer-events:none}
 .banner{position:absolute;left:50%;top:10px;translate:-50% 0;z-index:3;background:rgba(255,255,255,.95);color:#14213d;border-radius:99px;padding:6px 16px;font-weight:700;font-size:clamp(12px,1.7vw,15px);white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;pointer-events:none}
 .banner.on{opacity:1}.banner b{font-family:Jua,sans-serif;font-weight:400;color:var(--red)}
-.dock{position:absolute;right:calc(12.5% + 8px);bottom:calc(12.5% + 8px);z-index:4;width:min(260px,38%);background:rgba(6,16,48,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 12px 8px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-@media(max-width:700px){.dock{position:static;width:auto;margin-top:12px;background:#0d2f7a;flex-direction:row;flex-wrap:wrap;justify-content:center}.dock .msg{flex-basis:100%}.chip{top:44px}}
+.dock{position:absolute;right:calc(12.5% + 8px);bottom:calc(12.5% + 8px);z-index:4;width:min(230px,32%);background:rgba(6,16,48,.22);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:4px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dice3{width:100%;aspect-ratio:2/1}
+.dock .roll{font-size:clamp(15px,1.8vw,19px);min-height:42px;padding:4px 22px}
+.note{position:absolute;left:14px;bottom:12px;z-index:2;max-width:46%;font-size:clamp(12px,1.5vw,14px);line-height:1.35;color:#eaf1ff;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
+@media(max-width:700px){.dock{position:static;width:min(320px,100%);margin:10px auto 0;flex-direction:row;padding:4px 10px}.dice3{width:55%}.note{max-width:90%;bottom:8px}.chip{top:44px}}
 .mile{font:clamp(22px,4vw,40px)/1 Jua,sans-serif;color:var(--sun)}
 .mile small{font-size:.42em;color:#dbe6ff;margin-left:6px}
 .who{font-size:14px;color:#dbe6ff;font-weight:700}
 .dice{display:flex;gap:clamp(14px,2.4vw,24px);padding:4px 0 8px}
 .die{--s:clamp(38px,5vw,56px);width:var(--s);height:var(--s);perspective:520px}
 .tilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(28deg)}
-.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.18,.75,.25,1)}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 2s cubic-bezier(.12,.8,.2,1)}
 .face{position:absolute;inset:0;background:#fdfdfd;border-radius:14%;box-shadow:inset 0 0 0 2px #e2e6ef,inset -5px -7px 12px rgba(20,33,61,.12);backface-visibility:hidden}
 .face svg{width:100%;height:100%;display:block}
 .f0{transform:translateZ(calc(var(--s)/2))}.f1{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
@@ -139,7 +145,7 @@ label.lb{display:block;font-weight:700;margin:14px 0 6px}
 .toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#14213d;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
-@media(max-width:560px){.cell.ct .lab{display:none}.cell.sp .nm{word-break:normal;overflow-wrap:normal;font-size:10px}.cell .stamp{width:40%;font-size:0}.cell .pr{display:none}.cell{padding-top:18%}.dh,.db{padding-inline:16px}.who{display:none}}
+@media(max-width:560px){.cell.ct{padding:2px}.cell.ct .nm{font-size:8.5px}.cell.ct .pr{font-size:8px;display:block}.cell.sp .nm{word-break:keep-all;overflow-wrap:normal;font-size:10px}.cell .stamp{width:40%;font-size:0}.cell .pr{display:none}.cell{padding-top:18%}.dh,.db{padding-inline:16px}.who{display:none}}
 @media(prefers-reduced-motion:reduce){.cube,.meter i{transition:none}}
 </style>
 </head>
@@ -157,16 +163,15 @@ footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
       <div class="board" id="board">
         <div class="center">
           <canvas id="globe" role="img"></canvas>
-          <div class="chip"><div class="who" id="who"></div><div class="mile" id="mile" aria-live="polite"></div></div>
+          <div class="chip"><div class="who" id="who"></div><div class="mile" id="mile" aria-live="polite"></div><div class="small" id="sub"></div></div>
+          <div class="note" id="msg" aria-live="polite"></div>
           <div class="banner" id="banner" aria-live="polite"></div>
         </div>
       </div>
       <div class="dock">
-        <div class="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div></div>
+        <div class="dice3" id="dice3" role="img"></div>
+        <div class="dice" id="cssdice" hidden><div class="die" id="d1"></div><div class="die" id="d2"></div></div>
         <button class="roll" id="roll"></button>
-        <div class="msg" id="msg" aria-live="polite"></div>
-        <div class="small" id="sub"></div>
-        <button class="linkbtn" id="reopen" hidden></button>
       </div>
     </div>
     <aside class="panel">
@@ -184,6 +189,7 @@ footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
+<script src="lib/dice3d.js"></script>
 <script>
 {
 /* ---------- 데이터 ---------- */
@@ -280,7 +286,7 @@ const TOKN={ko:{pin:'핀',plane:'비행기',balloon:'열기구',ship:'배',van:'
 /* ---------- 문구 (한국어 / English) ---------- */
 const TX={
 ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지로 여행 영상을 보고, 도장을 모아요.',mi:'마일',roll:'주사위 굴리기',moving:'이동 중…',pickBtn:'나라 고르기',restBtn:'무인도에서 쉬기',
- who:'{n}님의 여행',hello:'{n}님, 서울에서 출발! 주사위를 굴려 보세요.',sub:'한 바퀴 {l}회 · 컬렉션 {c}/{t}',reopen:'도착 카드 다시 보기',colTitle:'나의 컬렉션',newGame:'새로 시작',
+ who:'{n}님의 여행',hello:'{n}님, 서울에서 출발! 주사위를 굴려 보세요.',sub:'한 바퀴 {l}회',reopen:'도착 카드 다시 보기',colTitle:'나의 컬렉션',newGame:'새로 시작',
  colSum:'여행지 {c}/{t}곳 ({p}%) · 도장 {s}/{n}개국 · 쓴 마일 {m}',colEmpty:'아직 모은 여행지가 없어요. 나라에 도착해 티켓을 사고 영상을 보면 여기에 쌓여요.',rewatch:'다시 보기',notyet:'미수집 여행지',
  foot:'비행시간은 직선거리로 계산한 추정치입니다. 영상은 YouTube에서 열립니다. 황금열쇠의 광고는 현재 자리만 잡아 둔 데모입니다. 여행지 정보는 참고용 요약입니다.',
  lap:'한 바퀴 보너스',restDone:'무인도에서 푹 쉬었어요. 다시 출발!',zero:'0 + 0 — 제자리!',moveN:'{a} + {b} = {s}칸 이동',arrive:'{c} 도착!',home:'서울 도착! 한 바퀴 완주',
@@ -297,7 +303,7 @@ ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지�
  fromSeoul:'서울에서',home2:'서울',km:'{n} km',hm:'약 {h}시간 {m}분',h0:'약 {h}시간',m0:'약 {m}분',globe:'천천히 돌아가는 지구본',
  sp:{start:['출발','서울 +{l}'],island:['무인도','한 번 쉬기'],space:['우주여행','원하는 나라로'],flight:['랜덤 항공권','어디로 갈까'],key:['황금열쇠','마일리지 받기']}},
 en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel videos, collect stamps.',mi:'miles',roll:'Roll the dice',moving:'Moving…',pickBtn:'Pick a country',restBtn:'Rest on the island',
- who:'{n}\'s trip',hello:'{n}, you\'re leaving Seoul! Roll the dice.',sub:'Laps {l} · Collection {c}/{t}',reopen:'Open arrival card',colTitle:'My collection',newGame:'New game',
+ who:'{n}\'s trip',hello:'{n}, you\'re leaving Seoul! Roll the dice.',sub:'Laps {l}',reopen:'Open arrival card',colTitle:'My collection',newGame:'New game',
  colSum:'Places {c}/{t} ({p}%) · Stamps {s}/{n} countries · Miles spent {m}',colEmpty:'No places yet. Land on a country, buy a ticket and watch a video to start your collection.',rewatch:'Watch again',notyet:'Not collected yet',
  foot:'Flight times are estimates from straight-line distance. Videos open on YouTube. The golden key ad is a placeholder demo for now. Place notes are short summaries for reference.',
  lap:'Lap bonus',restDone:'Well rested on the island. Off you go!',zero:'0 + 0 — stay put!',moveN:'{a} + {b} = move {s}',arrive:'Arrived in {c}!',home:'Back in Seoul! Lap complete',
@@ -344,8 +350,8 @@ function pos(i){if(i<=7)return[8,8-i];if(i<=14)return[8-(i-7),1];if(i<=21)return
 function drawBoard(){
   const b=$('board');b.querySelectorAll('.cell').forEach(e=>e.remove());
   T.forEach((tt,i)=>{const [r,c]=pos(i);const el=document.createElement('button');el.id='c'+i;el.dataset.i=i;el.style.gridArea=r+'/'+c;
-    if(C[tt]){const g=got(tt);el.className='cell ct';el.style.setProperty('--rc',rc(tt));el.style.setProperty('--fl','url(flags/'+tt.toLowerCase()+'.svg)');el.setAttribute('aria-label',nm(tt)+', '+C[tt].p+' '+t('mi')+', '+g+'/3');
-      el.innerHTML='<span class="lab"><span class="nm">'+nm(tt)+'</span><span class="pr">'+C[tt].p+' '+t('mi')+'</span></span>'+(g?'<span class="stamp">'+g+'/3</span>':'')}
+    if(C[tt]){const g=got(tt);el.className='cell ct';el.style.setProperty('--fl','url(flags/'+tt.toLowerCase()+'.svg)');el.setAttribute('aria-label',nm(tt)+', '+C[tt].p+' '+t('mi')+', '+g+'/3');
+      el.innerHTML='<span class="nm">'+nm(tt)+'</span><span class="fl"></span><span class="pr">'+C[tt].p+' '+t('mi')+'</span>'+(g?'<span class="stamp">'+g+'/3</span>':'')}
     else{const sp=TX[lang].sp[tt];el.className='cell sp'+(tt==='key'?' key':'');el.innerHTML='<span class="nm">'+sp[0]+'</span><span class="pr">'+sp[1].replace('{l}',RULE.lap)+'</span>'}
     b.appendChild(el)});
   placeToken();
@@ -377,7 +383,7 @@ const d=()=>Math.floor(Math.random()*6);
 function addMile(n,why){S.mile+=n;if(n>0)S.earned+=n;else S.spent-=n;hud();if(why)toast(why+' '+(n>0?'+':'')+n+' '+t('mi'))}
 function staticText(){
   document.documentElement.lang=lang;document.title='DICE TRIP — '+(lang==='ko'?'방구석 세계일주':'Armchair World Tour');
-  $('tagline').innerHTML=t('tag');$('colTitle').textContent=t('colTitle');$('reset').textContent=t('newGame');$('reopen').textContent=t('reopen');$('foot').textContent=t('foot');
+  $('tagline').innerHTML=t('tag');$('colTitle').textContent=t('colTitle');$('reset').textContent=t('newGame');$('foot').textContent=t('foot');
   document.querySelectorAll('#hseg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $('meAv').innerHTML=tokHTML();$('meName').textContent=P&&P.name?P.name:t('traveler');
 }
@@ -386,7 +392,6 @@ function hud(){
   $('who').innerHTML=t('who',{n:pname()});
   const n=Object.keys(S.col).length,cs=IDS.filter(got).length;
   $('sub').textContent=t('sub',{l:S.laps,c:n,t:TOTAL});
-  $('reopen').hidden=!C[T[S.pos]];
   const b=$('roll');b.disabled=busy;b.textContent=busy?t('moving'):S.pick?t('pickBtn'):S.rest?t('restBtn'):t('roll');
   $('bar').style.width=(n/TOTAL*100)+'%';
   $('colSum').textContent=t('colSum',{c:n,t:TOTAL,p:Math.round(n/TOTAL*100),s:cs,n:IDS.length,m:S.spent});
@@ -407,7 +412,7 @@ async function roll(){
   if(S.rest){S.rest=false;save();say(t('restDone'));hud();return}
   busy=true;S.ticket=null;hud();if($('dlg').open)$('dlg').close();
   const a=d(),b=d();
-  setDie('d1',a,2);setDie('d2',b,3);await sleep(1050);
+  if(D3){$('dice3').setAttribute('aria-label',a+' + '+b);await D3.roll(a,b,2000,reduce)}else{setDie('d1',a,4);setDie('d2',b,5);await sleep(2050)}
   S.rolls++;
   if(a+b===0){say(t('zero'));busy=false;save();hud();if(C[T[S.pos]])openCountry(T[S.pos]);return}
   say(t('moveN',{a,b,s:a+b}));
@@ -561,7 +566,7 @@ $('dlg').addEventListener('click',e=>{
   const lg=x.closest('[data-lang]');if(lg){if(draft&&$('pname'))draft.name=$('pname').value;setLang(lg.dataset.lang);return}
   const tk=x.closest('[data-tok]');if(tk){draft.name=$('pname').value;if(tk.dataset.tok==='photo'&&(!draft.photo||draft.tok==='photo')){$('file').click();return}draft.tok=tk.dataset.tok;openSetup(true);return}
   if(x.closest('[data-start]')){P={name:$('pname').value.trim().slice(0,12),tok:draft.tok,photo:draft.tok==='photo'?draft.photo:''};saveP();draft=null;$('dlg').close();staticText();placeToken();hud();say(t('hello',{n:P.name||t('traveler')}));return}
-  if(x.closest('[data-reset]')){S=fresh();save();$('dlg').close();drawBoard();hud();setDie('d1',1,1);setDie('d2',1,1);say(t('fresh',{m:RULE.start}));return}
+  if(x.closest('[data-reset]')){S=fresh();save();$('dlg').close();drawBoard();hud();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say(t('fresh',{m:RULE.start}));return}
   if(x.closest('[data-close]'))$('dlg').close();
 });
 $('dlg').addEventListener('cancel',e=>{if($('dlg').dataset.view==='setup'&&!P)e.preventDefault()});
@@ -571,10 +576,9 @@ $('board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&
 $('hseg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 $('me').addEventListener('click',()=>openSetup());
 $('roll').addEventListener('click',roll);
-$('reopen').addEventListener('click',()=>{const tt=T[S.pos];if(C[tt])openCountry(tt)});
 $('reset').addEventListener('click',confirmReset);
 
-buildDie('d1');buildDie('d2');staticText();drawBoard();hud();cv.setAttribute('aria-label',t('globe'));if(S.loc&&GEO[S.loc]&&S.loc!=='KR'){G.rot=[-GEO[S.loc][2],-GEO[S.loc][1]*.8,0];G.target=GEO[S.loc][0]}
+buildDie('d1');buildDie('d2');let D3=null;try{if(window.Dice3D)D3=Dice3D.mount($('dice3'))}catch(e){D3=null}if(!D3){$('dice3').hidden=true;$('cssdice').hidden=false}staticText();drawBoard();hud();cv.setAttribute('aria-label',t('globe'));if(S.loc&&GEO[S.loc]&&S.loc!=='KR'){G.rot=[-GEO[S.loc][2],-GEO[S.loc][1]*.8,0];G.target=GEO[S.loc][0]}
 if(P)say(t('hello',{n:P.name||t('traveler')}));else openSetup();
 window.__game={S:()=>S,P:()=>P,T,C,RULE,TX,dieState};
 }
