@@ -7,277 +7,321 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* VOICE: 가족이 거실에서 펼치는 보드게임 — 경쾌하고 큼직하게
-   IDEA: 바다색 상자에 담긴 세계일주 보드판 + 여권 도장
-   PICTURE: 8x8 둘레 보드판과 가운데 주사위가 첫 화면의 주인공
-   COLOUR and TYPE: 바다 코발트 바탕, 흰 칸, 대륙별 색 띠, 주사위 노랑 / Jua + Noto Sans KR
-   LAYOUT: 보드 왼쪽, 도착 카드 오른쪽, 아래 여권. 900px 미만은 세로로 */
+/* VOICE: 거실에서 혼자 펼치는 여행 보드게임 — 경쾌하고 큼직하게
+   IDEA: 바다색 상자 속 세계일주 보드판 + 여권 도장 컬렉션 앨범
+   PICTURE: 큰 8x8 둘레 보드, 가운데 주사위와 마일리지 / 옆에 컬렉션 앨범
+   COLOUR and TYPE: 코발트 바다, 흰 칸, 대륙별 색 띠, 주사위 노랑, 도장 빨강 / Jua + Noto Sans KR
+   LAYOUT: 보드(넓게) + 컬렉션(옆). 1000px 미만은 세로로 */
 :root{color-scheme:light dark;
 --bg:light-dark(#1f56c9,#0b2559);--sea2:light-dark(#2a63d6,#10306e);
 --cell:light-dark(#ffffff,#18233b);--ink:light-dark(#14213d,#eef2fb);--mute:light-dark(#5b6782,#a7b3cc);
---card:light-dark(#ffffff,#141d31);--line:light-dark(#dfe5f1,#2a3653);
---sun:#ffd23f;--asia:#e5483b;--afr:#f08a24;--eur:#7b55d6;--ame:#14a39a;--oce:#e0a800}
+--card:light-dark(#ffffff,#141d31);--line:light-dark(#dfe5f1,#2a3653);--soft:light-dark(#eef2fa,#1f2a44);
+--sun:#ffd23f;--red:#e5352b;--asia:#e5483b;--afr:#f08a24;--eur:#7b55d6;--ame:#14a39a;--oce:#e0a800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
-.band{padding:clamp(18px,3vw,40px) max(4vw,12px)}
-header.band{padding-bottom:0;color:#fff;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
-header h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
-header p{margin:4px 0 0;color:#dbe6ff;max-width:60ch}
-.wrap{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;align-items:start}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
-.board{aspect-ratio:1;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:3px;padding:6px;background:#0d2f7a;border-radius:18px;box-shadow:0 18px 0 -6px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.15);width:100%;max-width:640px;margin-inline:auto}
-.cell{position:relative;background:var(--cell);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12% 2px 2px;cursor:default;border:0;color:inherit;font:inherit}
-.cell::before{content:"";position:absolute;inset:0 0 auto;height:18%;background:var(--rc,#cfd7e6)}
-.cell .nm{font-weight:700;font-size:clamp(9px,1.7vw,13px);line-height:1.15;word-break:keep-all}
-.cell .cd{font-size:clamp(8px,1.3vw,11px);color:var(--mute);letter-spacing:.02em}
+.band{padding:clamp(14px,2.4vw,32px) max(3vw,10px)}
+header.band{padding-bottom:0;color:#fff;max-width:1320px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:4px 0 0;color:#dbe6ff}
+.wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;max-width:1320px;margin:0 auto;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.board{aspect-ratio:1;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:4px;padding:7px;background:#0d2f7a;border-radius:20px;box-shadow:0 18px 0 -6px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.15);width:100%;max-width:820px;margin-inline:auto}
+.cell{position:relative;background:var(--cell);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16% 2px 3px;border:0;color:inherit;font:inherit;cursor:pointer}
+.cell::before{content:"";position:absolute;inset:0 0 auto;height:16%;background:var(--rc,#cfd7e6)}
+.cell .nm{font-family:Jua,sans-serif;font-size:clamp(12px,2.3vw,21px);line-height:1.05;word-break:keep-all}
+.cell .pr{font-size:clamp(9px,1.4vw,13px);color:var(--mute);font-weight:700;margin-top:2px;white-space:nowrap}
 .cell.sp{background:light-dark(#fff4c7,#3a3215)}.cell.sp::before{display:none}
-.cell.sp .nm{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(10px,1.9vw,15px)}
 .cell.key{background:light-dark(#ffe58a,#4a3a07)}
-.cell .stamp{position:absolute;right:2px;bottom:2px;width:clamp(8px,1.6vw,13px);height:clamp(8px,1.6vw,13px);border-radius:50%;border:2px solid var(--asia);opacity:.85}
-.cell.here{outline:3px solid var(--sun);outline-offset:-3px}
-.token{position:absolute;left:22%;top:78%;width:30%;aspect-ratio:1;translate:-50% -50%;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--asia);box-shadow:0 3px 0 rgba(0,0,0,.3),inset -3px -3px 0 rgba(0,0,0,.15);z-index:2;pointer-events:none}
+.cell .stamp{position:absolute;right:3%;top:3%;width:32%;aspect-ratio:1;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font:clamp(8px,1.3vw,12px)/1 Jua,sans-serif;rotate:-14deg;opacity:.85;background:light-dark(rgba(255,255,255,.7),rgba(20,29,49,.7))}
+.cell.here{outline:4px solid var(--sun);outline-offset:-4px}
+.token{position:absolute;left:18%;top:72%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--red);box-shadow:0 3px 0 rgba(0,0,0,.3);z-index:2;pointer-events:none}
 .token::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#fff}
-.center{grid-area:2/2/8/8;background:var(--sea2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,14px);color:#fff;padding:8px;text-align:center;background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.12),transparent 55%)}
+.center{grid-area:2/2/8/8;background:var(--sea2);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.4vw,14px);color:#fff;padding:8px;text-align:center;background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.12),transparent 55%)}
+.mile{font:clamp(26px,5vw,52px)/1 Jua,sans-serif;color:var(--sun)}
+.mile small{font-size:.42em;color:#dbe6ff;margin-left:6px}
 .dice{display:flex;gap:clamp(8px,2vw,16px)}
-.die{width:clamp(48px,11vw,84px);aspect-ratio:1;background:#fff;border-radius:18%;box-shadow:0 6px 0 #c9cfdc,0 10px 14px rgba(0,0,0,.25)}
+.die{width:clamp(42px,9.5vw,84px);aspect-ratio:1;background:#fff;border-radius:18%;box-shadow:0 6px 0 #c9cfdc,0 10px 14px rgba(0,0,0,.25)}
 .die svg{width:100%;height:100%;display:block}
 .die.spin{animation:wob .12s linear infinite}
 @keyframes wob{50%{transform:rotate(12deg) translateY(-4px)}}
-.roll{font:clamp(17px,2.6vw,22px) Jua,sans-serif;background:var(--sun);color:#3a2a00;border:0;border-radius:999px;min-height:48px;padding:6px clamp(18px,4vw,34px);box-shadow:0 5px 0 #c99c00;cursor:pointer}
+.roll{font:clamp(16px,2.4vw,22px) Jua,sans-serif;background:var(--sun);color:#3a2a00;border:0;border-radius:999px;min-height:46px;padding:6px clamp(16px,4vw,34px);box-shadow:0 5px 0 #c99c00;cursor:pointer}
 .roll:active{translate:0 3px;box-shadow:0 2px 0 #c99c00}
-.roll:disabled{opacity:.6;cursor:wait}
+.roll:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.msg{font-size:clamp(13px,1.9vw,16px);min-height:2.6em;max-width:28ch;color:#e8efff}
-.meter{width:min(78%,260px);height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.msg{font-size:clamp(12px,1.8vw,16px);min-height:2.6em;max-width:30ch;color:#e8efff}
 .small{font-size:13px;color:#cfdcff}
-.panel{background:var(--card);border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 18px 0 -6px rgba(0,0,0,.2)}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--rc);border-radius:99px;padding:2px 10px}
-.panel h2{font-size:clamp(32px,4.4vw,46px);margin:8px 0 2px}
-.en{color:var(--mute);margin:0 0 12px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;padding:0;list-style:none;font-size:15px}
-.facts b{color:var(--mute);font-weight:500;margin-right:6px}
-.spots{display:grid;gap:12px}
-.spot{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
-.spot h3{font-size:20px}
-.spot p{margin:4px 0 10px;color:var(--mute);font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:8px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);background:light-dark(#eef2fa,#1f2a44)}
-.links a.yt{background:#e5352b;color:#fff}
-.links a:hover{filter:brightness(1.07)}
-.allv{margin-top:14px}
-.keycard{background:var(--sun);color:#3a2a00;border-radius:14px;padding:16px;margin-top:6px}
-.keycard h3{font-size:24px}
-section.pass{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
-@media(max-width:900px){section.pass{grid-template-columns:minmax(0,1fr)}}
-.pass .panel h2{font-size:30px;margin:0 0 4px}
-.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:14px}
-.st{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);padding:6px;line-height:1.2;background:none;font-family:inherit;cursor:pointer}
-.st.on{border:3px double var(--rc);color:var(--rc);rotate:-8deg;font-family:Jua,sans-serif;font-size:15px;background:light-dark(#fff,#141d31)}
-.st small{display:block;font-family:"Noto Sans KR";font-size:11px}
-.log{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.log li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
-.log span{color:var(--mute);white-space:nowrap}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.linkbtn{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:32px}
+.panel{background:var(--card);border-radius:18px;padding:clamp(16px,2.2vw,24px);box-shadow:0 18px 0 -6px rgba(0,0,0,.2)}
+.panel h2{font-size:30px}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+.mute{color:var(--mute);margin:0;font-size:15px}
+.album{display:grid;gap:10px;margin-top:14px;max-height:min(70vh,720px);overflow:auto;padding-right:4px}
+.alb{border:2px solid var(--line);border-left:6px solid var(--rc);border-radius:12px;padding:8px 12px}
+.alb h3{font-size:19px;display:flex;justify-content:space-between;gap:8px}
+.alb h3 span{font:500 13px "Noto Sans KR";color:var(--mute)}
+.alb ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.alb li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.alb li.off{color:var(--mute)}
+.alb a{font-size:13px;font-weight:700;color:var(--red);text-decoration:none;white-space:nowrap}
 .ghost{background:none;border:2px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:0 14px;font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
-dialog{border:0;border-radius:18px;padding:22px;max-width:min(560px,92vw);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(5,15,40,.6)}
-dialog h3{font-size:26px;margin-bottom:8px}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:12px 0}
-.pick button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:none;color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer;border-left:6px solid var(--rc)}
-.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#14213d;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+dialog{border:0;border-radius:22px;padding:0;width:min(680px,94vw);max-height:92vh;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(5,15,40,.65)}
+.dh{background:var(--rc,var(--bg));color:#fff;padding:22px 24px 18px;position:relative}
+.dh .tag{font-size:14px;opacity:.9}
+.dh h2{font-size:clamp(44px,8vw,64px);margin:4px 0 0}
+.dh .en{opacity:.85}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.18);color:#fff;font:22px/1 sans-serif;cursor:pointer}
+.db{padding:18px 24px 24px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;padding:0;list-style:none;font-size:16px}
+.facts b{color:var(--mute);font-weight:500;margin-right:6px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.buy b{font:24px Jua,sans-serif}
+.spots{display:grid;gap:10px}
+.spot{border:2px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+.spot.got{border-color:var(--red)}
+.spot h3{font-size:21px;padding-right:60px}
+.spot p{margin:4px 0 10px;color:var(--mute);font-size:15px}
+.spot .seal{position:absolute;right:12px;top:10px;width:52px;height:52px;border-radius:50%;border:3px double var(--red);color:var(--red);display:grid;place-items:center;font:15px Jua,sans-serif;rotate:-12deg}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);background:var(--soft)}
+.links a.yt{background:var(--red);color:#fff}
+.links span{opacity:.5}
+.choices{display:grid;gap:10px}
+.choice{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);padding:10px 14px;font:inherit;cursor:pointer}
+.choice b{font:20px Jua,sans-serif;display:block}
+.choice em{font:22px Jua,sans-serif;font-style:normal;color:#b98a00;white-space:nowrap}
+.choice:hover{border-color:var(--sun)}
+.adbox{aspect-ratio:16/9;border-radius:14px;background:repeating-linear-gradient(45deg,var(--soft) 0 14px,transparent 14px 28px);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px}
+.adbox b{font:48px Jua,sans-serif}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.qopts button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:none;color:var(--ink);font:500 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.qopts button.ok{border-color:var(--ame);background:color-mix(in srgb,var(--ame) 18%,transparent)}
+.qopts button.no{border-color:var(--red)}
+.big{font:clamp(40px,8vw,64px) Jua,sans-serif;color:#b98a00;text-align:center;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#14213d;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 footer{color:#cfdcff;font-size:13px;text-align:center;padding:10px 16px 30px}
-@media(max-width:520px){.cell.sp .cd{display:none}.cell.sp{padding-top:2px}}
+@media(max-width:560px){.cell .nm{word-break:break-all;font-size:11px}.cell .stamp{width:40%;font-size:0}.cell .pr{display:none}.cell.sp .pr{display:none}.cell{padding-top:18%}.dh,.db{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){.die.spin{animation:none}.meter i{transition:none}}
 </style>
 </head>
 <body>
 <header class="band">
-  <div><h1>DICE TRIP</h1><p><b>방구석 세계일주</b> · 주사위를 굴려 도착한 나라의 여행 영상과 숏츠를 보며, 집에서 지구 한 바퀴.</p></div>
+  <h1>DICE TRIP</h1><p><b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지로 여행 영상을 보고, 도장을 모아요.</p>
 </header>
 <main class="band">
   <div class="wrap">
     <div class="board" id="board">
       <div class="center">
+        <div class="mile" id="mile" aria-live="polite">300<small>마일</small></div>
         <div class="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div></div>
         <button class="roll" id="roll">주사위 굴리기</button>
         <div class="msg" id="msg" aria-live="polite">서울에서 출발! 주사위를 굴려 보세요.</div>
-        <div class="meter" aria-hidden="true"><i id="bar"></i></div>
-        <div class="small" id="prog">여권 도장 0 / 22</div>
+        <div class="small" id="sub"></div>
+        <button class="linkbtn" id="reopen" hidden>도착 카드 다시 보기</button>
       </div>
     </div>
-    <article class="panel" id="panel" aria-live="polite"></article>
+    <aside class="panel">
+      <div class="row"><h2>나의 컬렉션</h2><button class="ghost" id="reset">새로 시작</button></div>
+      <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+      <p class="mute" id="colSum"></p>
+      <div class="album" id="album"></div>
+    </aside>
   </div>
 </main>
-<section class="pass band" style="padding-top:0">
-  <div class="panel">
-    <div class="row"><h2>나의 여권</h2><button class="ghost" id="reset">처음부터 다시</button></div>
-    <p class="en" id="passSum" style="margin:0"></p>
-    <div class="stamps" id="stamps"></div>
-  </div>
-  <div class="panel">
-    <h2>여행 기록</h2>
-    <p class="en" style="margin:0" id="stat"></p>
-    <ul class="log" id="log"></ul>
-  </div>
-</section>
-<footer>영상은 YouTube 검색 결과로, 지도는 Google 지도로 열립니다. 여행지 정보는 참고용 요약입니다.</footer>
-
-<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgP" style="margin:0;color:var(--mute)"></p><div id="dlgB"></div><div class="row" id="dlgA" style="justify-content:flex-end"></div></dialog>
-<div class="toast" id="toast"></div>
+<footer>영상은 YouTube에서 열립니다. 황금열쇠의 광고는 현재 자리만 잡아 둔 데모입니다. 여행지 정보는 참고용 요약입니다.</footer>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
+/* 지역 */
 const R={asia:['아시아','var(--asia)'],afr:['중동·아프리카','var(--afr)'],eur:['유럽','var(--eur)'],ame:['아메리카','var(--ame)'],oce:['오세아니아','var(--oce)']};
+/* 나라: [이름, 영문, 지역, 인사, 음식, 여행 티켓(마일), 여행지 3곳] — 팩에서 골라 보드에 배치 */
 const C={
-JP:['일본','Japan','asia','곤니치와','라멘·스시',[['교토 후시미 이나리 신사','붉은 도리이 수천 개가 산길을 따라 이어지는 신사','Fushimi Inari Kyoto'],['도쿄 시부야 교차로','한 번 신호에 수천 명이 건너는 세계적인 교차로','Shibuya Crossing Tokyo'],['홋카이도 비에이·후라노','여름엔 라벤더 밭, 겨울엔 설원이 펼쳐지는 언덕','Biei Furano Hokkaido']]],
-VN:['베트남','Vietnam','asia','신짜오','쌀국수·반미',[['하롱베이','석회암 섬 약 2,000개가 솟은 세계유산 바다','Ha Long Bay'],['호이안 구시가지','밤마다 등불이 켜지는 옛 무역항','Hoi An Ancient Town'],['사파 계단식 논','북부 산악 소수민족 마을과 계단식 논','Sapa rice terraces']]],
-TH:['태국','Thailand','asia','사와디캅','팟타이·똠얌꿍',[['방콕 왕궁·왓 프라깨우','에메랄드 불상을 모신 왕실 사원','Grand Palace Bangkok'],['치앙마이 도이수텝','산 위에서 시내를 내려다보는 황금 사원','Doi Suthep Chiang Mai'],['피피섬 마야베이','석회암 절벽에 둘러싸인 에메랄드빛 해변','Maya Bay Phi Phi']]],
-IN:['인도','India','asia','나마스테','커리·탄두리',[['아그라 타지마할','흰 대리석으로 지은 무굴 제국의 영묘','Taj Mahal Agra'],['바라나시 갠지스 강','매일 저녁 강가에서 열리는 아르티 의식','Varanasi Ganga Aarti'],['자이푸르 핑크시티','분홍빛 성곽 도시와 바람의 궁전','Jaipur Hawa Mahal']]],
-MN:['몽골','Mongolia','asia','센베노','허르헉·보즈',[['고비 사막','거대한 모래언덕 홍고린엘스와 낙타 트레킹','Gobi Desert Mongolia'],['홉스골 호수','몽골의 푸른 진주로 불리는 맑은 호수','Khuvsgul Lake'],['테를지 국립공원','울란바토르 근교 초원에서 게르 숙박','Terelj National Park']]],
-TR:['튀르키예','Türkiye','afr','메르하바','케밥·바클라바',[['카파도키아','기암괴석 위로 열기구 수백 개가 뜨는 새벽','Cappadocia hot air balloon'],['이스탄불 아야 소피아','동서양이 만나는 도시의 상징','Hagia Sophia Istanbul'],['파묵칼레','하얀 석회층 계단에 온천수가 흐르는 곳','Pamukkale']]],
-EG:['이집트','Egypt','afr','앗살라무 알라이쿰','코샤리',[['기자 피라미드','고대 7대 불가사의 중 유일하게 남은 유적','Giza Pyramids'],['룩소르 카르나크 신전','거대한 기둥 숲이 이어지는 고대 신전','Karnak Temple Luxor'],['아부심벨 신전','람세스 2세의 거대 석상이 지키는 신전','Abu Simbel']]],
-MA:['모로코','Morocco','afr','살람','타진·쿠스쿠스',[['마라케시 제마 엘프나 광장','밤이면 노점과 공연으로 가득 차는 광장','Jemaa el-Fnaa Marrakech'],['셰프샤우엔','골목 전체가 푸른색으로 칠해진 산골 마을','Chefchaouen'],['메르주가 사하라 사막','낙타를 타고 모래언덕 너머 일출 보기','Merzouga Sahara']]],
-TZ:['탄자니아','Tanzania','afr','잠보','우갈리',[['세렝게티 국립공원','수백만 마리 누 떼의 대이동','Serengeti migration'],['킬리만자로','아프리카 최고봉, 해발 5,895m','Kilimanjaro'],['잔지바르 스톤타운','향신료 무역의 섬과 인도양 해변','Zanzibar Stone Town']]],
-GR:['그리스','Greece','eur','야수','수블라키·무사카',[['산토리니 이아 마을','하얀 집과 파란 돔 너머의 석양','Oia Santorini'],['아테네 아크로폴리스','파르테논 신전이 서 있는 언덕','Acropolis Athens'],['메테오라','기암 절벽 꼭대기에 지어진 수도원','Meteora monasteries']]],
-IT:['이탈리아','Italy','eur','차오','피자·젤라토',[['로마 콜로세움','약 2,000년 전 검투사들의 원형 경기장','Colosseum Rome'],['베네치아','운하와 곤돌라의 물 위 도시','Venice canals'],['아말피 해안','절벽을 따라 알록달록한 마을이 이어지는 해안','Amalfi Coast']]],
-FR:['프랑스','France','eur','봉주르','크루아상·라타투이',[['파리 에펠탑','밤마다 매시 정각 반짝이는 파리의 상징','Eiffel Tower Paris'],['몽생미셸','밀물 때 섬이 되는 수도원','Mont Saint-Michel'],['프로방스 발랑솔','6~7월 보랏빛 라벤더 밭','Valensole lavender Provence']]],
-ES:['스페인','Spain','eur','올라','파에야·추로스',[['사그라다 파밀리아','1882년 착공해 아직 짓고 있는 가우디의 성당','Sagrada Familia Barcelona'],['그라나다 알람브라 궁전','이슬람 건축의 정수','Alhambra Granada'],['세비야 스페인 광장','반원형 광장과 플라멩코','Plaza de Espana Seville']]],
-CH:['스위스','Switzerland','eur','그뤼에치','퐁뒤·뢰스티',[['융프라우요흐','해발 3,454m, 유럽에서 가장 높은 기차역','Jungfraujoch'],['체르마트 마터호른','피라미드 모양 명봉과 차 없는 마을','Zermatt Matterhorn'],['루체른 카펠교','호수 위 지붕 덮인 목조 다리','Lucerne Chapel Bridge']]],
-IS:['아이슬란드','Iceland','eur','할로','양고기 수프·스키르',[['골든 서클','게이시르 간헐천과 굴포스 폭포','Golden Circle Iceland'],['요쿨살론 빙하 호수','빙산이 떠다니는 호수와 다이아몬드 비치','Jokulsarlon glacier lagoon'],['오로라','9~4월 밤하늘의 북극광','Iceland northern lights']]],
-NO:['노르웨이','Norway','eur','하이','연어·브루노스트',[['프레이케스톨렌','피오르 위 604m 절벽 바위','Preikestolen'],['로포텐 제도','바다 위 빨간 어부 오두막','Lofoten Islands'],['게이랑에르 피오르','세계유산으로 지정된 피오르','Geirangerfjord']]],
-US:['미국','USA','ame','헬로','햄버거·바비큐',[['그랜드 캐니언','콜로라도강이 깎아낸 대협곡','Grand Canyon'],['뉴욕 타임스 스퀘어','전광판으로 가득한 세계의 교차로','Times Square New York'],['요세미티 국립공원','하프돔과 거대한 화강암 절벽','Yosemite']]],
-CA:['캐나다','Canada','ame','헬로·봉주르','푸틴·메이플시럽',[['밴프 레이크 루이스','로키산맥 아래 에메랄드빛 호수','Lake Louise Banff'],['나이아가라 폭포','말발굽 모양의 거대한 폭포','Niagara Falls'],['올드 퀘벡','성곽이 남아 있는 프랑스풍 구시가지','Old Quebec City']]],
-MX:['멕시코','Mexico','ame','올라','타코·과카몰레',[['치첸이트사','마야 문명의 피라미드 엘 카스티요','Chichen Itza'],['칸쿤과 세노테','카리브해 해변과 지하 샘','Cancun cenote'],['과나후아토','알록달록한 언덕 위 옛 은광 도시','Guanajuato']]],
-PE:['페루','Peru','ame','올라','세비체·로모 살타도',[['마추픽추','해발 약 2,430m 잉카의 공중 도시','Machu Picchu'],['쿠스코','잉카 제국의 옛 수도','Cusco'],['비니쿤카 무지개산','해발 5,000m가 넘는 줄무늬 산','Vinicunca Rainbow Mountain']]],
-BR:['브라질','Brazil','ame','올라','슈하스코·페이조아다',[['리우 예수상','코르코바두 언덕 위 구원의 그리스도상','Christ the Redeemer Rio'],['이구아수 폭포','270여 개 폭포가 모인 악마의 목구멍','Iguazu Falls'],['렌소이스 마라냥지스','우기 뒤 모래언덕 사이에 생기는 푸른 호수','Lencois Maranhenses']]],
-AU:['호주','Australia','oce','굿다이','미트파이·팀탐',[['시드니 오페라하우스','하버브리지와 함께 보는 조개 모양 건축','Sydney Opera House'],['울루루','사막 한가운데 솟은 거대한 붉은 바위','Uluru'],['그레이트 배리어 리프','세계 최대의 산호초 지대','Great Barrier Reef']]]
+JP:['일본','Japan','asia','곤니치와','라멘·스시',50,[['교토 후시미 이나리 신사','붉은 도리이 수천 개가 산길을 따라 이어지는 신사','Fushimi Inari Kyoto'],['도쿄 시부야 교차로','한 번 신호에 수천 명이 건너는 세계적인 교차로','Shibuya Crossing Tokyo'],['홋카이도 비에이·후라노','여름엔 라벤더 밭, 겨울엔 설원이 펼쳐지는 언덕','Biei Furano Hokkaido']]],
+VN:['베트남','Vietnam','asia','신짜오','쌀국수·반미',40,[['하롱베이','석회암 섬 약 2,000개가 솟은 세계유산 바다','Ha Long Bay'],['호이안 구시가지','밤마다 등불이 켜지는 옛 무역항','Hoi An Ancient Town'],['사파 계단식 논','북부 산악 소수민족 마을과 계단식 논','Sapa rice terraces']]],
+TH:['태국','Thailand','asia','사와디캅','팟타이·똠얌꿍',40,[['방콕 왕궁·왓 프라깨우','에메랄드 불상을 모신 왕실 사원','Grand Palace Bangkok'],['치앙마이 도이수텝','산 위에서 시내를 내려다보는 황금 사원','Doi Suthep Chiang Mai'],['피피섬 마야베이','석회암 절벽에 둘러싸인 에메랄드빛 해변','Maya Bay Phi Phi']]],
+IN:['인도','India','asia','나마스테','커리·탄두리',60,[['아그라 타지마할','흰 대리석으로 지은 무굴 제국의 영묘','Taj Mahal Agra'],['바라나시 갠지스 강','매일 저녁 강가에서 열리는 아르티 의식','Varanasi Ganga Aarti'],['자이푸르 핑크시티','분홍빛 성곽 도시와 바람의 궁전','Jaipur Hawa Mahal']]],
+MN:['몽골','Mongolia','asia','센베노','허르헉·보즈',60,[['고비 사막','거대한 모래언덕 홍고린엘스와 낙타 트레킹','Gobi Desert Mongolia'],['홉스골 호수','몽골의 푸른 진주로 불리는 맑은 호수','Khuvsgul Lake'],['테를지 국립공원','울란바토르 근교 초원에서 게르 숙박','Terelj National Park']]],
+TR:['튀르키예','Türkiye','afr','메르하바','케밥·바클라바',70,[['카파도키아','기암괴석 위로 열기구 수백 개가 뜨는 새벽','Cappadocia hot air balloon'],['이스탄불 아야 소피아','동서양이 만나는 도시의 상징','Hagia Sophia Istanbul'],['파묵칼레','하얀 석회층 계단에 온천수가 흐르는 곳','Pamukkale']]],
+EG:['이집트','Egypt','afr','앗살라무 알라이쿰','코샤리',80,[['기자 피라미드','고대 7대 불가사의 중 유일하게 남은 유적','Giza Pyramids'],['룩소르 카르나크 신전','거대한 기둥 숲이 이어지는 고대 신전','Karnak Temple Luxor'],['아부심벨 신전','람세스 2세의 거대 석상이 지키는 신전','Abu Simbel']]],
+MA:['모로코','Morocco','afr','살람','타진·쿠스쿠스',80,[['마라케시 제마 엘프나 광장','밤이면 노점과 공연으로 가득 차는 광장','Jemaa el-Fnaa Marrakech'],['셰프샤우엔','골목 전체가 푸른색으로 칠해진 산골 마을','Chefchaouen'],['메르주가 사하라 사막','낙타를 타고 모래언덕 너머 일출 보기','Merzouga Sahara']]],
+TZ:['탄자니아','Tanzania','afr','잠보','우갈리',110,[['세렝게티 국립공원','수백만 마리 누 떼의 대이동','Serengeti migration'],['킬리만자로','아프리카 최고봉, 해발 5,895m','Kilimanjaro'],['잔지바르 스톤타운','향신료 무역의 섬과 인도양 해변','Zanzibar Stone Town']]],
+GR:['그리스','Greece','eur','야수','수블라키·무사카',90,[['산토리니 이아 마을','하얀 집과 파란 돔 너머의 석양','Oia Santorini'],['아테네 아크로폴리스','파르테논 신전이 서 있는 언덕','Acropolis Athens'],['메테오라','기암 절벽 꼭대기에 지어진 수도원','Meteora monasteries']]],
+IT:['이탈리아','Italy','eur','차오','피자·젤라토',90,[['로마 콜로세움','약 2,000년 전 검투사들의 원형 경기장','Colosseum Rome'],['베네치아','운하와 곤돌라의 물 위 도시','Venice canals'],['아말피 해안','절벽을 따라 알록달록한 마을이 이어지는 해안','Amalfi Coast']]],
+FR:['프랑스','France','eur','봉주르','크루아상·라타투이',100,[['파리 에펠탑','밤마다 매시 정각 반짝이는 파리의 상징','Eiffel Tower Paris'],['몽생미셸','밀물 때 섬이 되는 수도원','Mont Saint-Michel'],['프로방스 발랑솔','6~7월 보랏빛 라벤더 밭','Valensole lavender Provence']]],
+ES:['스페인','Spain','eur','올라','파에야·추로스',90,[['사그라다 파밀리아','1882년 착공해 아직 짓고 있는 가우디의 성당','Sagrada Familia Barcelona'],['그라나다 알람브라 궁전','이슬람 건축의 정수','Alhambra Granada'],['세비야 스페인 광장','반원형 광장과 플라멩코','Plaza de Espana Seville']]],
+CH:['스위스','Switzerland','eur','그뤼에치','퐁뒤·뢰스티',130,[['융프라우요흐','해발 3,454m, 유럽에서 가장 높은 기차역','Jungfraujoch'],['체르마트 마터호른','피라미드 모양 명봉과 차 없는 마을','Zermatt Matterhorn'],['루체른 카펠교','호수 위 지붕 덮인 목조 다리','Lucerne Chapel Bridge']]],
+IS:['아이슬란드','Iceland','eur','할로','양고기 수프·스키르',130,[['골든 서클','게이시르 간헐천과 굴포스 폭포','Golden Circle Iceland'],['요쿨살론 빙하 호수','빙산이 떠다니는 호수와 다이아몬드 비치','Jokulsarlon glacier lagoon'],['오로라','9~4월 밤하늘의 북극광','Iceland northern lights']]],
+NO:['노르웨이','Norway','eur','하이','연어·브루노스트',130,[['프레이케스톨렌','피오르 위 604m 절벽 바위','Preikestolen'],['로포텐 제도','바다 위 빨간 어부 오두막','Lofoten Islands'],['게이랑에르 피오르','세계유산으로 지정된 피오르','Geirangerfjord']]],
+US:['미국','USA','ame','헬로','햄버거·바비큐',110,[['그랜드 캐니언','콜로라도강이 깎아낸 대협곡','Grand Canyon'],['뉴욕 타임스 스퀘어','전광판으로 가득한 세계의 교차로','Times Square New York'],['요세미티 국립공원','하프돔과 거대한 화강암 절벽','Yosemite']]],
+CA:['캐나다','Canada','ame','헬로·봉주르','푸틴·메이플시럽',110,[['밴프 레이크 루이스','로키산맥 아래 에메랄드빛 호수','Lake Louise Banff'],['나이아가라 폭포','말발굽 모양의 거대한 폭포','Niagara Falls'],['올드 퀘벡','성곽이 남아 있는 프랑스풍 구시가지','Old Quebec City']]],
+MX:['멕시코','Mexico','ame','올라','타코·과카몰레',90,[['치첸이트사','마야 문명의 피라미드 엘 카스티요','Chichen Itza'],['칸쿤과 세노테','카리브해 해변과 지하 샘','Cancun cenote'],['과나후아토','알록달록한 언덕 위 옛 은광 도시','Guanajuato']]],
+PE:['페루','Peru','ame','올라','세비체·로모 살타도',110,[['마추픽추','해발 약 2,430m 잉카의 공중 도시','Machu Picchu'],['쿠스코','잉카 제국의 옛 수도','Cusco'],['비니쿤카 무지개산','해발 5,000m가 넘는 줄무늬 산','Vinicunca Rainbow Mountain']]],
+BR:['브라질','Brazil','ame','봉지아','슈하스코·페이조아다',120,[['리우 예수상','코르코바두 언덕 위 구원의 그리스도상','Christ the Redeemer Rio'],['이구아수 폭포','270여 개 폭포가 모인 악마의 목구멍','Iguazu Falls'],['렌소이스 마라냥지스','우기 뒤 모래언덕 사이에 생기는 푸른 호수','Lencois Maranhenses']]],
+AU:['호주','Australia','oce','굿다이','미트파이·팀탐',120,[['시드니 오페라하우스','하버브리지와 함께 보는 조개 모양 건축','Sydney Opera House'],['울루루','사막 한가운데 솟은 거대한 붉은 바위','Uluru'],['그레이트 배리어 리프','세계 최대의 산호초 지대','Great Barrier Reef']]]
 };
-const SP={start:['출발','서울'],island:['무인도','한 턴 쉬기'],space:['우주여행','원하는 나라로'],flight:['랜덤 항공권','어디로 갈까'],key:['황금열쇠','행운 카드']};
-const T=['start','JP','VN','key','TH','IN','MN','island','TR','EG','MA','TZ','GR','IT','space','FR','ES','key','CH','IS','NO','flight','US','CA','MX','PE','BR','AU'];
-const N=T.length, IDS=Object.keys(C);
-const KEYS=[['한 번 더!','보너스 주사위를 한 번 더 굴릴 수 있어요.','again'],['순풍','앞으로 3칸 이동합니다.','f3'],['역풍','뒤로 2칸 이동합니다.','b2'],['깜짝 항공권','아직 못 가본 나라로 바로 날아갑니다.','fly'],['귀국 편','서울로 돌아가 한 바퀴 완주를 인정받아요.','home']];
+/* 보드 팩: 나중에 나라 조합을 고르는 기능은 이 목록을 바꿔 끼우는 방식 */
+const PACKS={classic:{name:'클래식 22개국',tiles:['start','JP','VN','key','TH','IN','MN','island','TR','EG','MA','TZ','GR','IT','space','FR','ES','key','CH','IS','NO','flight','US','CA','MX','PE','BR','AU']}};
+const RULE={start:300,lap:200,ad:100,quizOk:60,quizNo:10,wheel:[20,40,60,80,120,150],adSec:5};
+const SP={start:['출발','서울 +'+RULE.lap],island:['무인도','한 번 쉬기'],space:['우주여행','원하는 나라로'],flight:['랜덤 항공권','어디로 갈까'],key:['황금열쇠','마일리지 받기']};
+const T=PACKS.classic.tiles,N=T.length,IDS=T.filter(t=>C[t]),TOTAL=IDS.length*3;
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,30):ms));
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-let S={pos:0,visited:{},laps:0,rolls:0,log:[],rest:false,pick:false,extra:false};
-try{const v=JSON.parse(localStorage.getItem('dicetrip-v1'));if(v&&typeof v.pos==='number')S={...S,...v}}catch(e){}
-const save=()=>{try{localStorage.setItem('dicetrip-v1',JSON.stringify(S))}catch(e){}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fresh=()=>({pos:0,mile:RULE.start,laps:0,rolls:0,col:{},ticket:null,rest:false,pick:false,spent:0,earned:0});
+let S=fresh();
+try{const v=JSON.parse(localStorage.getItem('dicetrip-v2'));if(v&&typeof v.mile==='number')S={...S,...v}}catch(e){}
+const save=()=>{try{localStorage.setItem('dicetrip-v2',JSON.stringify(S))}catch(e){}};
 let busy=false;
+const rc=id=>R[C[id][2]][1];
+const got=id=>[0,1,2].filter(k=>S.col[id+'-'+k]).length;
 
-function rc(id){return R[C[id][2]][1]}
 function pos(i){if(i<=7)return[8,8-i];if(i<=14)return[8-(i-7),1];if(i<=21)return[1,1+(i-14)];return[1+(i-21),8]}
 function drawBoard(){
   const b=$('board');b.querySelectorAll('.cell').forEach(e=>e.remove());
-  T.forEach((t,i)=>{const [r,c]=pos(i);const el=document.createElement('div');el.id='c'+i;el.style.gridArea=r+'/'+c;
-    if(C[t]){el.className='cell';el.style.setProperty('--rc',rc(t));el.innerHTML='<span class="nm">'+C[t][0]+'</span><span class="cd">'+t+'</span>'+(S.visited[t]?'<span class="stamp"></span>':'');el.title=C[t][0]+' · '+C[t][1]}
-    else{el.className='cell sp'+(t==='key'?' key':'');el.innerHTML='<span class="nm">'+SP[t][0]+'</span><span class="cd">'+SP[t][1]+'</span>'}
+  T.forEach((t,i)=>{const [r,c]=pos(i);const el=document.createElement('button');el.id='c'+i;el.dataset.i=i;el.style.gridArea=r+'/'+c;
+    if(C[t]){const g=got(t);el.className='cell';el.style.setProperty('--rc',rc(t));el.setAttribute('aria-label',C[t][0]+', 티켓 '+C[t][5]+'마일, 컬렉션 '+g+'/3');
+      el.innerHTML='<span class="nm">'+C[t][0]+'</span><span class="pr">'+C[t][5]+'마일</span>'+(g?'<span class="stamp">'+g+'/3</span>':'')}
+    else{el.className='cell sp'+(t==='key'?' key':'');el.innerHTML='<span class="nm">'+SP[t][0]+'</span><span class="pr">'+SP[t][1]+'</span>'}
     b.appendChild(el)});
   placeToken();
 }
-const tok=document.createElement('div');tok.className='token';tok.setAttribute('aria-hidden','true');
+const tok=document.createElement('div');tok.className='token';
 function placeToken(){document.querySelectorAll('.cell.here').forEach(e=>e.classList.remove('here'));const c=$('c'+S.pos);c.appendChild(tok);c.classList.add('here')}
-const PIPS={0:[],1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,25],[72,25],[28,50],[72,50],[28,75],[72,75]]};
+const PIPS={0:[],1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]]};
 function face(el,n){el.innerHTML='<svg viewBox="0 0 100 100" role="img" aria-label="'+n+'">'+PIPS[n].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(n===1?'#e5483b':'#14213d')+'"/>').join('')+'</svg>'}
 const say=t=>{$('msg').textContent=t};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
-const d6=()=>Math.floor(Math.random()*6);
+const d=()=>Math.floor(Math.random()*6);
+function addMile(n,why){S.mile+=n;if(n>0)S.earned+=n;else S.spent-=n;hud();if(why)toast(why+' '+(n>0?'+':'')+n+' 마일')}
+function hud(){
+  $('mile').innerHTML=S.mile+'<small>마일</small>';
+  const n=Object.keys(S.col).length,cs=IDS.filter(got).length;
+  $('sub').textContent='한 바퀴 '+S.laps+'회 · 컬렉션 '+n+'/'+TOTAL;
+  $('reopen').hidden=!C[T[S.pos]];
+  const b=$('roll');b.disabled=busy;b.textContent=busy?'이동 중…':S.pick?'나라 고르기':S.rest?'무인도에서 쉬기':'주사위 굴리기';
+  $('bar').style.width=(n/TOTAL*100)+'%';
+  $('colSum').textContent='여행지 '+n+'/'+TOTAL+'곳 ('+Math.round(n/TOTAL*100)+'%) · 도장 '+cs+'/'+IDS.length+'개국 · 쓴 마일 '+S.spent;
+  const has=IDS.filter(got);
+  $('album').innerHTML=has.length?has.map(id=>'<div class="alb" style="--rc:'+rc(id)+'"><h3>'+C[id][0]+'<span>'+got(id)+'/3</span></h3><ul>'+C[id][6].map(([nm,,q],k)=>S.col[id+'-'+k]?'<li>'+nm+' <a href="'+yt(q+' travel 4K')+'" target="_blank" rel="noopener">다시 보기</a></li>':'<li class="off">미수집 여행지</li>').join('')+'</ul></div>').join(''):'<p class="mute">아직 모은 여행지가 없어요. 나라에 도착해 티켓을 사고 영상을 보면 여기에 쌓여요.</p>';
+}
 
 async function roll(){
   if(busy)return;
   if(S.pick){openPick();return}
-  if(S.rest){S.rest=false;save();say('무인도에서 하루 푹 쉬었어요. 이제 다시 굴릴 수 있어요!');setBtn();return}
-  busy=true;setBtn();
-  const a=d6(),b=d6();
+  if(S.rest){S.rest=false;save();say('무인도에서 푹 쉬었어요. 다시 출발!');hud();return}
+  busy=true;S.ticket=null;hud();if($('dlg').open)$('dlg').close();
+  const a=d(),b=d();
   $('d1').classList.add('spin');$('d2').classList.add('spin');
-  for(let k=0;k<8;k++){face($('d1'),d6());face($('d2'),d6());await sleep(70)}
+  for(let k=0;k<8;k++){face($('d1'),d());face($('d2'),d());await sleep(70)}
   $('d1').classList.remove('spin');$('d2').classList.remove('spin');face($('d1'),a);face($('d2'),b);
   S.rolls++;
-  if(a+b===0){say('0 + 0 = 0 — 제자리! 지금 나라를 한 번 더 둘러보세요.');toast('제자리에 머물러요')}
-  else{say(a+' + '+b+' = '+(a+b)+'칸 이동');await move(a+b)}
-  busy=false;
-  if(S.extra&&!S.rest&&!S.pick){S.extra=false;toast('황금열쇠 보너스! 한 번 더 굴려요');say($('msg').textContent+' 보너스로 한 번 더!')}
-  save();setBtn();
+  if(a+b===0){say('0 + 0 — 제자리!');busy=false;save();hud();if(C[T[S.pos]])openCountry(T[S.pos]);return}
+  say(a+' + '+b+' = '+(a+b)+'칸 이동');
+  await move(a+b);
+  busy=false;save();hud();
 }
 async function move(n){
   const dir=n>0?1:-1;
-  for(let k=0;k<Math.abs(n);k++){S.pos=(S.pos+dir+N)%N;if(dir>0&&S.pos===0){S.laps++;toast('지구 한 바퀴 완주! 총 '+S.laps+'바퀴')}placeToken();await sleep(170)}
+  for(let k=0;k<Math.abs(n);k++){S.pos=(S.pos+dir+N)%N;if(dir>0&&S.pos===0){S.laps++;addMile(RULE.lap,'한 바퀴 보너스')}placeToken();await sleep(170)}
   await land();
 }
 async function land(){
   const t=T[S.pos];
-  if(C[t])return arrive(t);
-  if(t==='start'){say('서울 도착! 한 바퀴 완주를 축하해요.');return}
-  if(t==='island'){S.rest=true;say('무인도에 표류! 다음 한 번은 쉬어 갑니다.');return}
-  if(t==='space'){S.pick=true;say('우주여행! 가고 싶은 나라를 골라 보세요.');save();openPick();return}
+  if(C[t]){say(C[t][0]+' 도착!');openCountry(t);return}
+  if(t==='start'){say('서울 도착! 한 바퀴 완주');return}
+  if(t==='island'){S.rest=true;say('무인도에 표류! 다음 한 번은 쉬어요.');return}
+  if(t==='space'){S.pick=true;say('우주여행! 가고 싶은 나라를 골라요.');save();openPick();return}
   if(t==='flight'){say('랜덤 항공권 당첨!');await sleep(500);return fly()}
-  if(t==='key')return goldenKey();
+  if(t==='key'){say('황금열쇠! 마일리지를 받는 방법을 골라요.');openKey()}
 }
-async function fly(){
-  const left=IDS.filter(id=>!S.visited[id]);const pool=left.length?left:IDS;
-  const id=pool[Math.floor(Math.random()*pool.length)];
-  S.pos=T.indexOf(id);placeToken();arrive(id);toast(C[id][0]+'(으)로 날아왔어요');
+function fly(){
+  const left=IDS.filter(id=>got(id)<3),id=pick(left.length?left:IDS);
+  S.pos=T.indexOf(id);placeToken();say(C[id][0]+'(으)로 날아왔어요!');save();hud();openCountry(id);
 }
-async function goldenKey(){
-  const k=KEYS[Math.floor(Math.random()*KEYS.length)];
-  $('panel').innerHTML='<span class="tag" style="--rc:#c99c00">황금열쇠</span><div class="keycard"><h3>'+k[0]+'</h3><p style="margin:6px 0 0">'+k[1]+'</p></div>';
-  say('황금열쇠: '+k[0]);await sleep(1100);
-  if(k[2]==='again'){S.extra=true;return}
-  if(k[2]==='f3')return move(3);
-  if(k[2]==='b2')return move(-2);
-  if(k[2]==='fly')return fly();
-  if(k[2]==='home'){S.pos=0;S.laps++;placeToken();toast('서울 귀국! 총 '+S.laps+'바퀴');say('귀국 편으로 서울 도착.')}
+function show(html,rcv){const g=$('dlg');g.style.setProperty('--rc',rcv||'var(--bg)');g.innerHTML=html;if(!g.open)g.showModal()}
+
+/* 나라 카드: 도착한 나라만 티켓 구매 가능, 모은 여행지는 언제든 무료로 다시 보기 */
+function openCountry(id){
+  const [ko,en,r,hi,food,price,spots]=C[id],here=T[S.pos]===id,tk=S.ticket===id;
+  let buy;
+  if(tk)buy='<div><b>여행 티켓 사용 중</b><div class="mute">이번 방문 동안 세 곳 모두 볼 수 있어요.</div></div>';
+  else if(!here)buy='<div><b>'+price+' 마일</b><div class="mute">이 칸에 도착하면 티켓을 살 수 있어요.</div></div>';
+  else if(got(id)===3)buy='<div><b>컬렉션 완성!</b><div class="mute">세 곳 모두 모았어요. 언제든 무료로 다시 볼 수 있어요.</div></div>';
+  else buy='<div><b>여행 티켓 '+price+' 마일</b><div class="mute">보유 '+S.mile+' 마일'+(S.mile<price?' · '+(price-S.mile)+' 마일 부족':'')+'</div></div><button class="roll" data-buy="'+id+'"'+(S.mile<price?' disabled':'')+'>티켓 사고 여행하기</button>';
+  show('<div class="dh"><span class="tag">'+R[r][0]+'</span><h2>'+ko+'</h2><span class="en">'+en+'</span><button class="x" data-close aria-label="닫기">×</button></div>'+
+  '<div class="db"><ul class="facts"><li><b>인사</b>'+hi+'</li><li><b>대표 음식</b>'+food+'</li><li><b>컬렉션</b>'+got(id)+'/3</li></ul><div class="buy">'+buy+'</div><div class="spots">'+
+  spots.map(([n,dsc,q],k)=>{const has=S.col[id+'-'+k],open=has||tk;
+    return '<div class="spot'+(has?' got':'')+'"><h3>'+n+'</h3><p>'+dsc+'</p>'+(has?'<span class="seal">도장</span>':'')+'<div class="links">'+
+    (open?'<a class="yt" data-watch="'+id+'-'+k+'" href="'+yt(q+' travel 4K')+'" target="_blank" rel="noopener">여행 영상</a><a data-watch="'+id+'-'+k+'" href="'+yt(q+' #shorts')+'" target="_blank" rel="noopener">숏츠</a>':'<span>여행 영상</span><span>숏츠</span>')+
+    '<a href="'+gm(q)+'" target="_blank" rel="noopener">지도</a></div></div>'}).join('')+
+  '</div>'+(here&&!tk&&got(id)<3?'<p class="mute" style="margin-top:12px">티켓 없이 닫으면 구경만 하고 지나가요.</p>':'')+'</div>',rc(id));
 }
-function arrive(id){
-  const first=!S.visited[id];S.visited[id]=(S.visited[id]||0)+1;
-  S.log.unshift([id,S.rolls]);S.log=S.log.slice(0,12);
-  renderCountry(id);renderPass();drawBoard();save();
-  say(C[id][0]+' 도착! '+(first?'새 여권 도장을 받았어요.':S.visited[id]+'번째 방문이에요.')+(innerWidth<900?' 아래 카드에서 영상을 보세요.':''));
-  if(first)toast(C[id][0]+' 도장 쾅!');
+function collect(key){
+  if(S.col[key])return;S.col[key]=Date.now();const [id,k]=key.split('-');
+  toast('컬렉션 추가: '+C[id][6][k][0]+(got(id)===3?' · '+C[id][0]+' 완성!':''));save();drawBoard();hud();
+  setTimeout(()=>{if($('dlg').open)openCountry(id)},300);
 }
-function renderCountry(id){
-  const [ko,en,r,hi,food,spots]=C[id];
-  $('panel').style.setProperty('--rc',rc(id));
-  $('panel').innerHTML='<span class="tag">'+R[r][0]+'</span><h2>'+ko+'</h2><p class="en">'+en+' · 방문 '+S.visited[id]+'회</p>'+
-  '<ul class="facts"><li><b>인사</b>'+hi+'</li><li><b>대표 음식</b>'+food+'</li></ul>'+
-  '<div class="spots">'+spots.map(([n,d,q])=>'<div class="spot"><h3>'+n+'</h3><p>'+d+'</p><div class="links"><a class="yt" href="'+yt(q+' travel 4K')+'" target="_blank" rel="noopener">여행 영상</a><a href="'+yt(q+' #shorts')+'" target="_blank" rel="noopener">숏츠</a><a href="'+gm(q)+'" target="_blank" rel="noopener">지도</a></div></div>').join('')+'</div>'+
-  '<div class="links allv"><a href="'+yt(en+' travel guide 4K')+'" target="_blank" rel="noopener">'+ko+' 전체 여행 영상</a><a href="'+yt(en+' street food')+'" target="_blank" rel="noopener">길거리 음식 영상</a></div>';
+
+/* 황금열쇠: 마일리지 얻는 방법 선택 */
+function openKey(){
+  show('<div class="dh" style="--rc:#c99c00"><span class="tag">황금열쇠</span><h2>마일리지 찬스</h2><span class="en">하나를 골라 마일리지를 받으세요</span></div><div class="db"><div class="choices">'+
+  '<button class="choice" data-k="ad"><span><b>광고 보기</b><span class="mute">'+RULE.adSec+'초 광고를 끝까지 보면</span></span><em>+'+RULE.ad+'</em></button>'+
+  '<button class="choice" data-k="quiz"><span><b>여행 퀴즈</b><span class="mute">맞히면 +'+RULE.quizOk+', 틀려도 +'+RULE.quizNo+'</span></span><em>+'+RULE.quizOk+'</em></button>'+
+  '<button class="choice" data-k="wheel"><span><b>행운 룰렛</b><span class="mute">'+RULE.wheel[0]+'~'+RULE.wheel[RULE.wheel.length-1]+' 마일 중 하나</span></span><em>?</em></button></div></div>','#c99c00');
 }
-function renderWelcome(){
-  $('panel').innerHTML='<span class="tag" style="--rc:var(--bg)">여행 안내</span><h2>어디로 가게 될까요?</h2><p class="en">0~5 눈의 주사위 두 개, 합(0~10)만큼 이동하고, 도착한 나라의 추천 여행지 3곳을 영상으로 둘러봐요.</p>'+
-  '<ul class="facts" style="display:grid;gap:8px"><li><b>0이 나오면</b>합이 0이면 제자리, 지금 나라를 더 둘러보기</li><li><b>황금열쇠</b>순풍, 역풍, 깜짝 항공권 등 행운 카드</li><li><b>무인도</b>다음 한 번은 쉬기</li><li><b>우주여행</b>원하는 나라를 직접 선택</li><li><b>랜덤 항공권</b>아직 못 간 나라로 순간이동</li></ul>'+
-  '<p class="en" style="margin:0">22개국 여권 도장을 모두 모아 보세요.</p>';
+let adTimer=null;
+function runAd(){
+  let s=RULE.adSec;
+  show('<div class="dh" style="--rc:#c99c00"><span class="tag">황금열쇠 · 광고</span><h2>잠시 광고</h2></div><div class="db"><div class="adbox"><div><b id="adN">'+s+'</b><div class="mute">광고 자리 (출시 때 실제 광고 연결)</div></div></div></div>','#c99c00');
+  clearInterval(adTimer);adTimer=setInterval(()=>{s--;const e=$('adN');if(e)e.textContent=s;if(s<=0){clearInterval(adTimer);adTimer=null;addMile(RULE.ad,'광고 보상');save();$('dlg').close();say('광고 보상 +'+RULE.ad+' 마일!')}},1000);
 }
-function renderPass(){
-  const n=IDS.filter(id=>S.visited[id]).length;
-  $('bar').style.width=(n/IDS.length*100)+'%';
-  $('prog').textContent='여권 도장 '+n+' / '+IDS.length+' · '+S.laps+'바퀴';
-  $('passSum').textContent=n?(n+'개국 방문, 완주율 '+Math.round(n/IDS.length*100)+'%. 도장을 누르면 그 나라 정보를 다시 볼 수 있어요.'):'아직 찍힌 도장이 없어요.';
-  $('stamps').innerHTML=IDS.map(id=>'<button class="st'+(S.visited[id]?' on':'')+'" style="--rc:'+rc(id)+'" data-id="'+id+'"'+(S.visited[id]?'':' disabled')+'>'+C[id][0]+(S.visited[id]?'<small>×'+S.visited[id]+'</small>':'')+'</button>').join('');
-  $('stat').textContent='주사위 '+S.rolls+'회 · 완주 '+S.laps+'바퀴 · 방문 '+S.log.length+'건(최근 12건)';
-  $('log').innerHTML=S.log.length?S.log.map(([id,r])=>'<li>'+C[id][0]+' <span>'+r+'번째 굴림</span></li>').join(''):'<li>첫 여행을 기다리는 중</li>';
+function runQuiz(){
+  const ans=pick(IDS),type=Math.random()<.5?4:3,label=type===3?'인사말':'대표 음식',val=C[ans][type];
+  const others=IDS.filter(id=>id!==ans&&C[id][type]!==val).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[ans,...others].sort(()=>Math.random()-.5);
+  show('<div class="dh" style="--rc:#c99c00"><span class="tag">황금열쇠 · 여행 퀴즈</span><h2>어느 나라일까요?</h2></div><div class="db"><p style="font-size:19px;margin:0">'+label+' <b>"'+val+'"</b> 은(는) 어느 나라의 '+label+'일까요?</p><div class="qopts">'+opts.map(id=>'<button data-qa="'+id+'" data-ans="'+ans+'">'+C[id][0]+'</button>').join('')+'</div></div>','#c99c00');
 }
-function setBtn(){const b=$('roll');b.disabled=busy;b.textContent=busy?'이동 중…':S.pick?'나라 고르기':S.rest?'무인도에서 쉬기':'주사위 굴리기'}
-function dialog(title,text,body,actions){$('dlgT').textContent=title;$('dlgP').textContent=text;$('dlgB').innerHTML=body;$('dlgA').innerHTML=actions;$('dlg').showModal()}
-function openPick(){dialog('우주여행 — 어디로 갈까요?','가고 싶은 나라를 고르면 바로 도착합니다.','<div class="pick">'+IDS.map(id=>'<button data-go="'+id+'" style="--rc:'+rc(id)+'">'+C[id][0]+(S.visited[id]?' ✓':'')+'</button>').join('')+'</div>','<button class="ghost" data-x>나중에</button>')}
+function runWheel(){
+  const v=pick(RULE.wheel);
+  show('<div class="dh" style="--rc:#c99c00"><span class="tag">황금열쇠 · 행운 룰렛</span><h2>룰렛 결과</h2></div><div class="db"><div class="big">+'+v+' 마일</div><div class="row" style="justify-content:center"><button class="roll" data-close>받기</button></div></div>','#c99c00');
+  addMile(v,'행운 룰렛');save();say('행운 룰렛 +'+v+' 마일!');
+}
+function openPick(){
+  show('<div class="dh"><span class="tag">우주여행</span><h2>어디로 갈까요?</h2><button class="x" data-close aria-label="닫기">×</button></div><div class="db"><div class="choices" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">'+
+  IDS.map(id=>'<button class="choice" data-go="'+id+'" style="border-left:6px solid '+rc(id)+';min-height:52px"><span><b style="font-size:18px">'+C[id][0]+'</b><span class="mute">'+C[id][5]+'마일 · '+got(id)+'/3</span></span></button>').join('')+'</div></div>');
+}
+function confirmReset(){show('<div class="dh"><h2>새로 시작할까요?</h2></div><div class="db"><p class="mute">마일리지와 컬렉션이 모두 초기화되고 '+RULE.start+' 마일로 다시 시작해요.</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="ghost" data-close>취소</button><button class="roll" data-reset>새로 시작</button></div></div>')}
+
 $('dlg').addEventListener('click',e=>{
-  const go=e.target.closest('[data-go]');
-  if(go){const id=go.dataset.go;S.pick=false;S.pos=T.indexOf(id);$('dlg').close();placeToken();arrive(id);setBtn();return}
-  if(e.target.closest('[data-x]'))$('dlg').close();
-  if(e.target.closest('[data-reset]')){S={pos:0,visited:{},laps:0,rolls:0,log:[],rest:false,pick:false,extra:false};save();$('dlg').close();drawBoard();renderPass();renderWelcome();face($('d1'),1);face($('d2'),1);say('새 여권 발급! 서울에서 다시 출발해요.');setBtn()}
+  const t=e.target;
+  const w=t.closest('[data-watch]');if(w){collect(w.dataset.watch);return}
+  const by=t.closest('[data-buy]');if(by){const id=by.dataset.buy;if(S.mile>=C[id][5]&&T[S.pos]===id){addMile(-C[id][5],C[id][0]+' 여행 티켓');S.ticket=id;save();openCountry(id)}return}
+  const k=t.closest('[data-k]');if(k){({ad:runAd,quiz:runQuiz,wheel:runWheel})[k.dataset.k]();return}
+  const q=t.closest('[data-qa]');if(q){if($('dlg').querySelector('.ok'))return;const ok=q.dataset.qa===q.dataset.ans;
+    $('dlg').querySelectorAll('[data-qa]').forEach(b=>{if(b.dataset.qa===b.dataset.ans)b.classList.add('ok')});if(!ok)q.classList.add('no');
+    addMile(ok?RULE.quizOk:RULE.quizNo,ok?'정답!':'아쉬워요');save();say(ok?'퀴즈 정답! +'+RULE.quizOk+' 마일':'정답은 '+C[q.dataset.ans][0]+'. +'+RULE.quizNo+' 마일');
+    $('dlg').querySelector('.db').insertAdjacentHTML('beforeend','<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="roll" data-close>계속</button></div>');return}
+  const go=t.closest('[data-go]');if(go){const id=go.dataset.go;S.pick=false;S.pos=T.indexOf(id);placeToken();save();hud();say(C[id][0]+' 도착!');openCountry(id);return}
+  if(t.closest('[data-reset]')){S=fresh();save();$('dlg').close();drawBoard();hud();face($('d1'),1);face($('d2'),1);say('새 여행 시작! '+RULE.start+' 마일이 지급됐어요.');return}
+  if(t.closest('[data-close]'))$('dlg').close();
 });
+$('dlg').addEventListener('close',()=>{if(adTimer){clearInterval(adTimer);adTimer=null;say('광고를 끝까지 보지 않아 보상이 없어요.')}});
+$('board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&C[T[c.dataset.i]])openCountry(T[c.dataset.i])});
 $('roll').addEventListener('click',roll);
-$('reset').addEventListener('click',()=>dialog('처음부터 다시 할까요?','모든 여권 도장과 여행 기록이 지워집니다.','','<button class="ghost" data-x>취소</button><button class="roll" data-reset style="font-size:17px">새로 시작</button>'));
-$('stamps').addEventListener('click',e=>{const s=e.target.closest('[data-id]');if(s&&S.visited[s.dataset.id]){renderCountry(s.dataset.id);$('panel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
-face($('d1'),1);face($('d2'),1);drawBoard();renderPass();
-const last=S.log[0];if(last&&C[T[S.pos]])renderCountry(T[S.pos]);else renderWelcome();
-setBtn();
-window.__game={S:()=>S,T,C,pos,move,land,arrive,roll};
+$('reopen').addEventListener('click',()=>{const t=T[S.pos];if(C[t])openCountry(t)});
+$('reset').addEventListener('click',confirmReset);
+face($('d1'),1);face($('d2'),1);drawBoard();hud();
+window.__game={S:()=>S,T,C,RULE,pos};
 }
 </script>
 </body>
