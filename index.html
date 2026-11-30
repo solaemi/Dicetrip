@@ -41,7 +41,8 @@ header p{margin:4px 0 0;color:#dbe6ff}
 .cell{position:relative;background:var(--cell);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16% 2px 3px;border:0;color:inherit;font:inherit;cursor:pointer}
 .cell::before{content:"";position:absolute;inset:0 0 auto;height:16%;background:var(--rc,#cfd7e6)}
 .cell .nm{font-family:Jua,sans-serif;font-size:clamp(12px,2.2vw,20px);line-height:1.05;word-break:keep-all}
-.cell.ct{justify-content:space-between;gap:2px;padding:3px 4px}
+.cell.ct{justify-content:space-between;gap:2px;padding:3px 4px;background:var(--rc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cell.ct .pr{color:rgba(255,255,255,.92)}
 .cell.ct::before{display:none}
 .cell.ct .fl{flex:1;width:100%;min-height:0;background:var(--fl) center/cover no-repeat;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.15)}
 .cell.ct .nm{font-size:clamp(11px,1.75vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.15}
@@ -109,6 +110,11 @@ dialog::backdrop{background:rgba(5,15,40,.65)}
 .db{padding:18px 24px 24px}
 .facts{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;padding:0;list-style:none;font-size:16px}
 .facts b{color:var(--mute);font-weight:500;margin-right:6px}
+.fly{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.fly .rt{grid-column:1/-1;font-weight:700;font-size:16px}
+.fly .rt span{color:var(--mute);font-weight:500}
+.fly b{font:clamp(26px,5vw,34px)/1 Jua,sans-serif;color:var(--red);white-space:nowrap}
+.fly small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:14px}
 .buy b{font:24px Jua,sans-serif}
 .spots{display:grid;gap:10px}
@@ -268,6 +274,17 @@ const GEO={KR:['410',37.57,126.98],JP:['392',35.68,139.69],VN:['704',21.03,105.8
 TR:['792',41.01,28.98],EG:['818',30.04,31.24],MA:['504',33.57,-7.59],TZ:['834',-6.79,39.21],GR:['300',37.98,23.73],IT:['380',41.9,12.5],FR:['250',48.86,2.35],
 ES:['724',40.42,-3.7],CH:['756',47.37,8.54],IS:['352',64.15,-21.94],NO:['578',59.91,10.75],US:['840',40.71,-74.01],CA:['124',43.65,-79.38],MX:['484',19.43,-99.13],
 PE:['604',-12.05,-77.04],BR:['076',-23.55,-46.63],AU:['036',-33.87,151.21]};
+/* 수도 / 비행 도착 도시(관문 도시) [ko, en] */
+const CAP={JP:['도쿄','Tokyo'],VN:['하노이','Hanoi'],TH:['방콕','Bangkok'],IN:['뉴델리','New Delhi'],MN:['울란바토르','Ulaanbaatar'],TR:['앙카라','Ankara'],EG:['카이로','Cairo'],MA:['라바트','Rabat'],TZ:['도도마','Dodoma'],GR:['아테네','Athens'],IT:['로마','Rome'],FR:['파리','Paris'],ES:['마드리드','Madrid'],CH:['베른','Bern'],IS:['레이캬비크','Reykjavík'],NO:['오슬로','Oslo'],US:['워싱턴 D.C.','Washington, D.C.'],CA:['오타와','Ottawa'],MX:['멕시코시티','Mexico City'],PE:['리마','Lima'],BR:['브라질리아','Brasília'],AU:['캔버라','Canberra']};
+const CITY={JP:['도쿄','Tokyo'],VN:['하노이','Hanoi'],TH:['방콕','Bangkok'],IN:['뉴델리','New Delhi'],MN:['울란바토르','Ulaanbaatar'],TR:['이스탄불','Istanbul'],EG:['카이로','Cairo'],MA:['카사블랑카','Casablanca'],TZ:['다르에스살람','Dar es Salaam'],GR:['아테네','Athens'],IT:['로마','Rome'],FR:['파리','Paris'],ES:['마드리드','Madrid'],CH:['취리히','Zurich'],IS:['레이캬비크','Reykjavík'],NO:['오슬로','Oslo'],US:['뉴욕','New York'],CA:['토론토','Toronto'],MX:['멕시코시티','Mexico City'],PE:['리마','Lima'],BR:['상파울루','São Paulo'],AU:['시드니','Sydney']};
+/* 출발 나라: [세계지도 id, 위도, 경도, 나라 ko, 도시 ko, 나라 en, 도시 en] */
+const HOMES={KR:['410',37.57,126.98,'대한민국','서울','South Korea','Seoul'],JP:['392',35.68,139.69,'일본','도쿄','Japan','Tokyo'],CN:['156',39.9,116.41,'중국','베이징','China','Beijing'],TW:['158',25.03,121.57,'대만','타이베이','Taiwan','Taipei'],
+VN:['704',21.03,105.85,'베트남','하노이','Vietnam','Hanoi'],TH:['764',13.75,100.5,'태국','방콕','Thailand','Bangkok'],PH:['608',14.6,120.98,'필리핀','마닐라','Philippines','Manila'],SG:['702',1.35,103.82,'싱가포르','싱가포르','Singapore','Singapore'],
+ID:['360',-6.21,106.85,'인도네시아','자카르타','Indonesia','Jakarta'],MY:['458',3.14,101.69,'말레이시아','쿠알라룸푸르','Malaysia','Kuala Lumpur'],IN:['356',28.61,77.21,'인도','뉴델리','India','New Delhi'],AE:['784',25.2,55.27,'아랍에미리트','두바이','UAE','Dubai'],
+TR:['792',41.01,28.98,'튀르키예','이스탄불','Türkiye','Istanbul'],GB:['826',51.51,-.13,'영국','런던','United Kingdom','London'],FR:['250',48.86,2.35,'프랑스','파리','France','Paris'],DE:['276',52.52,13.4,'독일','베를린','Germany','Berlin'],
+NL:['528',52.37,4.9,'네덜란드','암스테르담','Netherlands','Amsterdam'],ES:['724',40.42,-3.7,'스페인','마드리드','Spain','Madrid'],IT:['380',41.9,12.5,'이탈리아','로마','Italy','Rome'],US:['840',40.71,-74.01,'미국','뉴욕','USA','New York'],
+CA:['124',43.65,-79.38,'캐나다','토론토','Canada','Toronto'],MX:['484',19.43,-99.13,'멕시코','멕시코시티','Mexico','Mexico City'],BR:['076',-23.55,-46.63,'브라질','상파울루','Brazil','São Paulo'],AU:['036',-33.87,151.21,'호주','시드니','Australia','Sydney'],
+NZ:['554',-36.85,174.76,'뉴질랜드','오클랜드','New Zealand','Auckland']};
 const HEX={asia:'#e5483b',afr:'#f08a24',eur:'#7b55d6',ame:'#14a39a',oce:'#e0a800'};
 /* 보드 팩: 나라 조합 선택 기능은 이 목록을 바꿔 끼우는 방식 */
 const PACKS={classic:{ko:'클래식 22개국',en:'Classic 22',tiles:['start','JP','VN','key','TH','IN','MN','island','TR','EG','MA','TZ','GR','IT','space','FR','ES','key','CH','IS','NO','flight','US','CA','MX','PE','BR','AU']}};
@@ -286,39 +303,39 @@ const TOKN={ko:{pin:'핀',plane:'비행기',balloon:'열기구',ship:'배',van:'
 /* ---------- 문구 (한국어 / English) ---------- */
 const TX={
 ko:{tag:'<b>방구석 세계일주</b> · 주사위로 떠나고, 마일리지로 여행 영상을 보고, 도장을 모아요.',mi:'마일',roll:'주사위 굴리기',moving:'이동 중…',pickBtn:'나라 고르기',restBtn:'무인도에서 쉬기',
- who:'{n}님의 여행',hello:'{n}님, 서울에서 출발! 주사위를 굴려 보세요.',sub:'한 바퀴 {l}회',reopen:'도착 카드 다시 보기',colTitle:'나의 컬렉션',newGame:'새로 시작',
+ who:'{n}님의 여행',hello:'{n}님, {c}에서 출발! 주사위를 굴려 보세요.',sub:'한 바퀴 {l}회',reopen:'도착 카드 다시 보기',colTitle:'나의 컬렉션',newGame:'새로 시작',
  colSum:'여행지 {c}/{t}곳 ({p}%) · 도장 {s}/{n}개국 · 쓴 마일 {m}',colEmpty:'아직 모은 여행지가 없어요. 나라에 도착해 티켓을 사고 영상을 보면 여기에 쌓여요.',rewatch:'다시 보기',notyet:'미수집 여행지',
- foot:'비행시간은 직선거리로 계산한 추정치입니다. 영상은 YouTube에서 열립니다. 황금열쇠의 광고는 현재 자리만 잡아 둔 데모입니다. 여행지 정보는 참고용 요약입니다.',
- lap:'한 바퀴 보너스',restDone:'무인도에서 푹 쉬었어요. 다시 출발!',zero:'0 + 0 — 제자리!',moveN:'{a} + {b} = {s}칸 이동',arrive:'{c} 도착!',home:'서울 도착! 한 바퀴 완주',
+ foot:'거리와 비행시간은 출발 나라의 대표 도시에서 직선거리로 계산한 추정치입니다. 영상은 YouTube에서 열립니다. 황금열쇠의 광고는 현재 자리만 잡아 둔 데모입니다. 여행지 정보는 참고용 요약입니다.',
+ lap:'한 바퀴 보너스',restDone:'무인도에서 푹 쉬었어요. 다시 출발!',zero:'0 + 0 — 제자리!',moveN:'{a} + {b} = {s}칸 이동',arrive:'{c} 도착!',home:'{c} 도착! 한 바퀴 완주',
  island:'무인도에 표류! 다음 한 번은 쉬어요.',space:'우주여행! 가고 싶은 나라를 골라요.',flight:'랜덤 항공권 당첨!',keyLand:'황금열쇠! 마일리지를 받는 방법을 골라요.',flew:'{c}(으)로 날아왔어요!',
  using:'여행 티켓 사용 중',usingD:'이번 방문 동안 세 곳 모두 볼 수 있어요.',toBuy:'이 칸에 도착하면 티켓을 살 수 있어요.',full:'컬렉션 완성!',fullD:'세 곳 모두 모았어요. 언제든 무료로 다시 볼 수 있어요.',
  ticket:'여행 티켓 {p} 마일',have:'보유 {m} 마일',short:'{n} 마일 부족',buy:'티켓 사고 여행하기',video:'여행 영상',shorts:'숏츠',map:'지도',pass:'티켓 없이 닫으면 구경만 하고 지나가요.',
- hi:'인사',food:'대표 음식',col:'컬렉션',seal:'도장',added:'컬렉션 추가: {s}',done:' · {c} 완성!',tkToast:'{c} 여행 티켓',
+ hi:'인사말',cap:'수도',food:'대표 음식',col:'컬렉션',seal:'도장',added:'컬렉션 추가: {s}',done:' · {c} 완성!',tkToast:'{c} 여행 티켓',
  keyTag:'황금열쇠',keyT:'마일리지 찬스',keyD:'하나를 골라 마일리지를 받으세요',adT:'광고 보기',adD:'{s}초 광고를 끝까지 보면',quizT:'여행 퀴즈',quizD:'맞히면 +{a}, 틀려도 +{b}',wheelT:'행운 룰렛',wheelD:'{a}~{b} 마일 중 하나',
  adTag:'황금열쇠 · 광고',adH:'잠시 광고',adSlot:'광고 자리 (출시 때 실제 광고 연결)',adR:'광고 보상',adSay:'광고 보상 +{n} 마일!',adNo:'광고를 끝까지 보지 않아 보상이 없어요.',
  qTag:'황금열쇠 · 여행 퀴즈',qH:'어느 나라일까요?',qHi:'"{v}"는 어느 나라 인사말일까요?',qFood:'"{v}"는 어느 나라 대표 음식일까요?',right:'정답!',wrong:'아쉬워요',qOk:'퀴즈 정답! +{n} 마일',qNo:'정답은 {c}. +{n} 마일',cont:'계속',
  wTag:'황금열쇠 · 행운 룰렛',wH:'룰렛 결과',take:'받기',wSay:'행운 룰렛 +{n} 마일!',spTag:'우주여행',where:'어디로 갈까요?',
  resetH:'새로 시작할까요?',resetD:'마일리지와 컬렉션이 모두 초기화되고 {m} 마일로 다시 시작해요. 내 말은 그대로예요.',cancel:'취소',fresh:'새 여행 시작! {m} 마일이 지급됐어요.',close:'닫기',
  setupTag:'여행자 등록',setupH:'누가 떠나나요?',setupD:'이름과 말을 고르면 출발해요. 사진을 말로 쓸 수도 있어요.',nameL:'이름',namePh:'예: 솔',tokL:'내 말',photoAdd:'사진 넣기',go:'여행 시작',save:'저장',traveler:'여행자',photoErr:'사진을 불러오지 못했어요.',
- fromSeoul:'서울에서',home2:'서울',km:'{n} km',hm:'약 {h}시간 {m}분',h0:'약 {h}시간',m0:'약 {m}분',globe:'천천히 돌아가는 지구본',
- sp:{start:['출발','서울 +{l}'],island:['무인도','한 번 쉬기'],space:['우주여행','원하는 나라로'],flight:['랜덤 항공권','어디로 갈까'],key:['황금열쇠','마일리지 받기']}},
+ fromC:'{c}에서 {d}까지',domestic:'우리나라 여행이에요. 기차나 국내선으로 떠나 볼까요?',est:'직선거리로 계산한 비행시간 추정치예요. 실제 노선·경유는 다를 수 있어요.',homeL:'출발 나라',homeD:'거리와 비행시간을 이 나라에서 출발하는 기준으로 계산해요.',km:'{n} km',hm:'약 {h}시간 {m}분',h0:'약 {h}시간',m0:'약 {m}분',globe:'천천히 돌아가는 지구본',
+ sp:{start:['출발','{c} +{l}'],island:['무인도','한 번 쉬기'],space:['우주여행','원하는 나라로'],flight:['랜덤 항공권','어디로 갈까'],key:['황금열쇠','마일리지 받기']}},
 en:{tag:'<b>Armchair world tour</b> · Roll the dice, spend miles on travel videos, collect stamps.',mi:'miles',roll:'Roll the dice',moving:'Moving…',pickBtn:'Pick a country',restBtn:'Rest on the island',
- who:'{n}\'s trip',hello:'{n}, you\'re leaving Seoul! Roll the dice.',sub:'Laps {l}',reopen:'Open arrival card',colTitle:'My collection',newGame:'New game',
+ who:'{n}\'s trip',hello:'{n}, you\'re leaving {c}! Roll the dice.',sub:'Laps {l}',reopen:'Open arrival card',colTitle:'My collection',newGame:'New game',
  colSum:'Places {c}/{t} ({p}%) · Stamps {s}/{n} countries · Miles spent {m}',colEmpty:'No places yet. Land on a country, buy a ticket and watch a video to start your collection.',rewatch:'Watch again',notyet:'Not collected yet',
- foot:'Flight times are estimates from straight-line distance. Videos open on YouTube. The golden key ad is a placeholder demo for now. Place notes are short summaries for reference.',
- lap:'Lap bonus',restDone:'Well rested on the island. Off you go!',zero:'0 + 0 — stay put!',moveN:'{a} + {b} = move {s}',arrive:'Arrived in {c}!',home:'Back in Seoul! Lap complete',
+ foot:'Distances and flight times are straight-line estimates from your home city. Videos open on YouTube. The golden key ad is a placeholder demo for now. Place notes are short summaries for reference.',
+ lap:'Lap bonus',restDone:'Well rested on the island. Off you go!',zero:'0 + 0 — stay put!',moveN:'{a} + {b} = move {s}',arrive:'Arrived in {c}!',home:'Back in {c}! Lap complete',
  island:'Stranded on a desert island! Skip your next roll.',space:'Space trip! Pick any country.',flight:'Random flight ticket!',keyLand:'Golden key! Choose how to earn miles.',flew:'You flew to {c}!',
  using:'Ticket active',usingD:'Watch all three places during this visit.',toBuy:'Land on this tile to buy a ticket.',full:'Collection complete!',fullD:'All three places collected. Watch them again for free anytime.',
  ticket:'Ticket {p} miles',have:'You have {m} miles',short:'{n} miles short',buy:'Buy ticket & travel',video:'Travel video',shorts:'Shorts',map:'Map',pass:'Close without a ticket to just pass through.',
- hi:'Hello',food:'Famous food',col:'Collection',seal:'Stamp',added:'Collected: {s}',done:' · {c} complete!',tkToast:'{c} ticket',
+ hi:'Greeting',cap:'Capital',food:'Famous food',col:'Collection',seal:'Stamp',added:'Collected: {s}',done:' · {c} complete!',tkToast:'{c} ticket',
  keyTag:'Golden key',keyT:'Mileage chance',keyD:'Pick one way to earn miles',adT:'Watch an ad',adD:'Watch a {s}-second ad to the end',quizT:'Travel quiz',quizD:'+{a} if right, +{b} if wrong',wheelT:'Lucky wheel',wheelD:'Anything from {a} to {b} miles',
  adTag:'Golden key · Ad',adH:'Short ad break',adSlot:'Ad slot (real ads connect at launch)',adR:'Ad reward',adSay:'Ad reward +{n} miles!',adNo:'You closed the ad early, so no reward.',
  qTag:'Golden key · Travel quiz',qH:'Which country?',qHi:'Where do people say "{v}"?',qFood:'Which country is famous for "{v}"?',right:'Correct!',wrong:'So close',qOk:'Quiz correct! +{n} miles',qNo:'It was {c}. +{n} miles',cont:'Continue',
  wTag:'Golden key · Lucky wheel',wH:'Wheel result',take:'Collect',wSay:'Lucky wheel +{n} miles!',spTag:'Space trip',where:'Where to?',
  resetH:'Start over?',resetD:'Miles and collection reset, and you start again with {m} miles. Your token stays.',cancel:'Cancel',fresh:'New trip! You received {m} miles.',close:'Close',
  setupTag:'Traveler setup',setupH:'Who\'s traveling?',setupD:'Enter a name and pick a token to begin. You can use a photo as your token.',nameL:'Name',namePh:'e.g. Sol',tokL:'My token',photoAdd:'Add photo',go:'Start the trip',save:'Save',traveler:'Traveler',photoErr:'Could not load that photo.',
- fromSeoul:'From Seoul',home2:'Seoul',km:'{n} km',hm:'about {h}h {m}m',h0:'about {h}h',m0:'about {m} min',globe:'A slowly spinning globe',
- sp:{start:['Start','Seoul +{l}'],island:['Desert island','Skip a turn'],space:['Space trip','Pick any country'],flight:['Random flight','Where to?'],key:['Golden key','Earn miles']}}
+ fromC:'{c} to {d}',domestic:'This is your home country. Maybe a train or a domestic flight?',est:'Flight time estimated from straight-line distance. Real routes and layovers vary.',homeL:'Home country',homeD:'Distances and flight times are calculated from this country.',km:'{n} km',hm:'about {h}h {m}m',h0:'about {h}h',m0:'about {m} min',globe:'A slowly spinning globe',
+ sp:{start:['Start','{c} +{l}'],island:['Desert island','Skip a turn'],space:['Space trip','Pick any country'],flight:['Random flight','Where to?'],key:['Golden key','Earn miles']}}
 };
 
 /* ---------- 상태 ---------- */
@@ -328,7 +345,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,30):ms));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const fresh=()=>({loc:'KR',pos:0,mile:RULE.start,laps:0,rolls:0,col:{},ticket:null,rest:false,pick:false,spent:0,earned:0});
+const fresh=()=>({loc:'HOME',pos:0,mile:RULE.start,laps:0,rolls:0,col:{},ticket:null,rest:false,pick:false,spent:0,earned:0});
 let S=fresh(),P=null,lang=(navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en';
 try{const v=JSON.parse(localStorage.getItem('dicetrip-v2'));if(v&&typeof v.mile==='number')S={...S,...v}}catch(e){}
 try{P=JSON.parse(localStorage.getItem('dicetrip-player'))||null;const l=localStorage.getItem('dicetrip-lang');if(l==='ko'||l==='en')lang=l}catch(e){}
@@ -336,6 +353,11 @@ const save=()=>{try{localStorage.setItem('dicetrip-v2',JSON.stringify(S))}catch(
 const saveP=()=>{try{localStorage.setItem('dicetrip-player',JSON.stringify(P))}catch(e){}};
 const t=(k,o={})=>{let s=TX[lang][k];for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
 const L=id=>C[id][lang];
+const guessHome=()=>{const r=((navigator.language||'').split('-')[1]||'').toUpperCase();return HOMES[r]?r:(lang==='ko'?'KR':'US')};
+const HOME=()=>P&&HOMES[P.home]?P.home:guessHome();
+const homeCity=()=>{const h=HOMES[HOME()];return lang==='ko'?h[4]:h[6]};
+const homeName=k=>{const h=HOMES[k];return lang==='ko'?h[3]:h[5]};
+const li=lang2=>lang2==='ko'?0:1;
 const nm=id=>L(id)[0];
 const rc=id=>R[C[id].r].c;
 const got=id=>[0,1,2].filter(k=>S.col[id+'-'+k]).length;
@@ -350,9 +372,9 @@ function pos(i){if(i<=7)return[8,8-i];if(i<=14)return[8-(i-7),1];if(i<=21)return
 function drawBoard(){
   const b=$('board');b.querySelectorAll('.cell').forEach(e=>e.remove());
   T.forEach((tt,i)=>{const [r,c]=pos(i);const el=document.createElement('button');el.id='c'+i;el.dataset.i=i;el.style.gridArea=r+'/'+c;
-    if(C[tt]){const g=got(tt);el.className='cell ct';el.style.setProperty('--fl','url(flags/'+tt.toLowerCase()+'.svg)');el.setAttribute('aria-label',nm(tt)+', '+C[tt].p+' '+t('mi')+', '+g+'/3');
+    if(C[tt]){const g=got(tt);el.className='cell ct';el.style.setProperty('--rc',rc(tt));el.style.setProperty('--fl','url(flags/'+tt.toLowerCase()+'.svg)');el.setAttribute('aria-label',nm(tt)+', '+C[tt].p+' '+t('mi')+', '+g+'/3');
       el.innerHTML='<span class="nm">'+nm(tt)+'</span><span class="fl"></span><span class="pr">'+C[tt].p+' '+t('mi')+'</span>'+(g?'<span class="stamp">'+g+'/3</span>':'')}
-    else{const sp=TX[lang].sp[tt];el.className='cell sp'+(tt==='key'?' key':'');el.innerHTML='<span class="nm">'+sp[0]+'</span><span class="pr">'+sp[1].replace('{l}',RULE.lap)+'</span>'}
+    else{const sp=TX[lang].sp[tt];el.className='cell sp'+(tt==='key'?' key':'');el.innerHTML='<span class="nm">'+sp[0]+'</span><span class="pr">'+sp[1].replace('{l}',RULE.lap).replace('{c}',esc(homeCity()))+'</span>'}
     b.appendChild(el)});
   placeToken();
 }
@@ -426,7 +448,7 @@ async function move(n){
 async function land(){
   const tt=T[S.pos];
   if(C[tt]){await flight(tt);say(t('arrive',{c:nm(tt)}));openCountry(tt);return}
-  if(tt==='start'){say(t('home'));return}
+  if(tt==='start'){say(t('home',{c:homeCity()}));return}
   if(tt==='island'){S.rest=true;say(t('island'));return}
   if(tt==='space'){S.pick=true;say(t('space'));save();openPick();return}
   if(tt==='flight'){say(t('flight'));await sleep(500);return fly()}
@@ -444,7 +466,7 @@ function openCountry(id){
   else if(got(id)===3)buy='<div><b>'+t('full')+'</b><div class="mute">'+t('fullD')+'</div></div>';
   else buy='<div><b>'+t('ticket',{p:price})+'</b><div class="mute">'+t('have',{m:S.mile})+(S.mile<price?' · '+t('short',{n:price-S.mile}):'')+'</div></div><button class="roll" data-buy="'+id+'"'+(S.mile<price?' disabled':'')+'>'+t('buy')+'</button>';
   show('c:'+id,head(R[C[id].r][lang],name,other,true)+
-  '<div class="db"><ul class="facts"><li><b>'+t('hi')+'</b>'+hi+'</li><li><b>'+t('food')+'</b>'+food+'</li><li><b>'+t('col')+'</b>'+got(id)+'/3</li><li><b>'+t('fromSeoul')+'</b>'+trip('KR',id)+'</li></ul><div class="buy">'+buy+'</div><div class="spots">'+
+  '<div class="db"><ul class="facts"><li><b>'+t('hi')+'</b>'+hi+'</li><li><b>'+t('cap')+'</b>'+CAP[id][li(lang)]+'</li><li><b>'+t('food')+'</b>'+food+'</li><li><b>'+t('col')+'</b>'+got(id)+'/3</li></ul>'+flyBox(id)+'<div class="buy">'+buy+'</div><div class="spots">'+
   spots.map(([n,dsc],k)=>{const has=S.col[id+'-'+k],open=has||tk;
     return '<div class="spot'+(has?' got':'')+'"><h3>'+n+'</h3><p>'+dsc+'</p>'+(has?'<span class="seal">'+t('seal')+'</span>':'')+'<div class="links">'+
     (open?'<a class="yt" data-watch="'+id+'-'+k+'" href="'+yt(id,k)+'" target="_blank" rel="noopener">'+t('video')+'</a><a data-watch="'+id+'-'+k+'" href="'+yt(id,k,1)+'" target="_blank" rel="noopener">'+t('shorts')+'</a>':'<span>'+t('video')+'</span><span>'+t('shorts')+'</span>')+
@@ -488,11 +510,12 @@ function confirmReset(){show('reset',head('',t('resetH'))+'<div class="db"><p cl
 /* ---------- 여행자 등록 (말 선택 · 사진 · 이름) ---------- */
 let draft=null;
 function openSetup(keep){
-  if(!keep||!draft)draft={name:P?P.name:'',tok:P?P.tok:'pin',photo:P?P.photo:''};
+  if(!keep||!draft)draft={name:P?P.name:'',tok:P?P.tok:'pin',photo:P?P.photo:'',home:P&&P.home?P.home:guessHome()};
   const tiles=Object.keys(TOK).map(k=>'<button class="tk" data-tok="'+k+'" aria-pressed="'+(draft.tok===k)+'" aria-label="'+TOKN[lang][k]+'" title="'+TOKN[lang][k]+'">'+TOK[k]+'</button>').join('')+
     '<button class="tk ph" data-tok="photo" aria-pressed="'+(draft.tok==='photo')+'" aria-label="'+TOKN[lang].photo+'">'+(draft.photo?'<img alt="" src="'+draft.photo+'">':'<span>'+t('photoAdd')+'</span>')+'</button>';
-  show('setup',head(t('setupTag'),t('setupH'),t('setupD'),!!P)+'<div class="db"><div class="seg dseg" role="group" aria-label="Language"><button data-lang="ko" aria-pressed="'+(lang==='ko')+'">한국어</button><button data-lang="en" aria-pressed="'+(lang==='en')+'">English</button></div>'+
+  show('setup',head(t('setupTag'),t('setupH'),t('setupD'),!!(P&&P.home))+'<div class="db"><div class="seg dseg" role="group" aria-label="Language"><button data-lang="ko" aria-pressed="'+(lang==='ko')+'">한국어</button><button data-lang="en" aria-pressed="'+(lang==='en')+'">English</button></div>'+
   '<label class="lb" for="pname">'+t('nameL')+'</label><input class="inp" id="pname" maxlength="12" autocomplete="off" placeholder="'+t('namePh')+'" value="'+esc(draft.name)+'">'+
+  '<label class="lb" for="phome">'+t('homeL')+'</label><select class="inp" id="phome">'+Object.keys(HOMES).sort((a,b)=>homeName(a).localeCompare(homeName(b),lang)).map(k=>'<option value="'+k+'"'+(draft.home===k?' selected':'')+'>'+esc(homeName(k))+' · '+esc(lang==='ko'?HOMES[k][4]:HOMES[k][6])+'</option>').join('')+'</select><p class="mute" style="font-size:13px;margin-top:4px">'+t('homeD')+'</p>'+
   '<label class="lb">'+t('tokL')+'</label><div class="toks">'+tiles+'</div>'+
   '<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="roll" data-start>'+(P?t('save'):t('go'))+'</button></div></div>');
 }
@@ -505,10 +528,17 @@ function loadPhoto(file){
 }
 
 /* ---------- 거리 · 비행시간 ---------- */
-function km(a,b){const R2=6371,[,la1,lo1]=GEO[a],[,la2,lo2]=GEO[b],r=Math.PI/180,dl=(la2-la1)*r,dn=(lo2-lo1)*r,h=Math.sin(dl/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dn/2)**2;return 2*R2*Math.asin(Math.sqrt(h))}
+const pt=id=>id==='HOME'?HOMES[HOME()].slice(1,3):GEO[id].slice(1,3);
+function km(a,b){const R2=6371,[la1,lo1]=pt(a),[la2,lo2]=pt(b),r=Math.PI/180,dl=(la2-la1)*r,dn=(lo2-lo1)*r,h=Math.sin(dl/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dn/2)**2;return 2*R2*Math.asin(Math.sqrt(h))}
 function dur(k){let m=Math.round((k/800*60+30)/10)*10;const h=Math.floor(m/60);m%=60;return h?(m?t('hm',{h,m}):t('h0',{h})):t('m0',{m})}
-const place=id=>id==='KR'?t('home2'):nm(id);
-const trip=(a,b)=>{const k=Math.round(km(a,b));return t('km',{n:k.toLocaleString(lang==='ko'?'ko-KR':'en-US')})+' · '+dur(k)};
+const place=id=>id==='HOME'?homeCity():CITY[id][li(lang)];
+const fmtKm=k=>t('km',{n:Math.round(k).toLocaleString(lang==='ko'?'ko-KR':'en-US')});
+function flyBox(id){
+  if(HOME()===id)return '<div class="fly"><div class="rt">'+esc(t('domestic'))+'</div></div>';
+  const k=km('HOME',id);
+  return '<div class="fly"><div class="rt">'+esc(t('fromC',{c:homeCity(),d:place(id)}))+' <span>('+esc(homeName(HOME()))+' → '+esc(nm(id))+')</span></div><b>'+fmtKm(k)+'</b><b>'+dur(k)+'</b><small>'+esc(t('est'))+'</small></div>';
+}
+const trip=(a,b)=>{const k=km(a,b);return fmtKm(k)+' · '+dur(k)};
 
 /* ---------- 지구본 (d3 정사영, 캔버스) ---------- */
 const G={rot:[-127,-30,0],feats:null,target:null,arc:null,plane:null,spin:!reduce,ok:!!(window.d3&&window.topojson)};
@@ -517,6 +547,7 @@ function sizeGlobe(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixel
 const globeRO=new ResizeObserver(sizeGlobe);globeRO.observe(cv);
 if(G.ok)fetch('lib/countries-110m.json').then(r=>r.json()).then(j=>{G.feats=topojson.feature(j,j.objects.countries).features;drawGlobe()}).catch(()=>{});
 const NUM={};for(const k in GEO)NUM[GEO[k][0]]=k;
+const homeView=()=>{const h=HOMES[HOME()];G.rot=[-h[2],-h[1]*.8,0];drawGlobe()};
 function drawGlobe(){
   if(!G.ok)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   const R0=Math.min(W,H)*0.42,pr=d3.geoOrthographic().translate([W/2,H/2]).scale(R0).rotate(G.rot).clipAngle(90),pa=d3.geoPath(pr,cx);
@@ -525,8 +556,8 @@ function drawGlobe(){
   g=cx.createRadialGradient(W/2-R0*.35,H/2-R0*.4,R0*.1,W/2,H/2,R0);g.addColorStop(0,'#5aa2ff');g.addColorStop(1,'#1b4fb8');cx.fillStyle=g;cx.beginPath();pa({type:'Sphere'});cx.fill();
   cx.beginPath();pa(d3.geoGraticule10());cx.strokeStyle='rgba(255,255,255,.13)';cx.lineWidth=.7;cx.stroke();
   if(G.feats)for(const f of G.feats){const id=NUM[f.id];cx.beginPath();pa(f);
-    cx.fillStyle=f.id===G.target?'#ffd23f':id==='KR'?'#ffb3a8':(id&&C[id]&&got(id))?HEX[C[id].r]:'#f4ecd6';cx.fill();cx.strokeStyle='rgba(40,60,100,.35)';cx.lineWidth=.5;cx.stroke()}
-  const hp=[GEO.KR[2],GEO.KR[1]];if(d3.geoDistance(hp,[-G.rot[0],-G.rot[1]])<1.5){const h=pr(hp);cx.fillStyle='#e5352b';cx.beginPath();cx.arc(h[0],h[1],4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke()}
+    cx.fillStyle=f.id===G.target?'#ffd23f':f.id===HOMES[HOME()][0]?'#ffb3a8':(id&&C[id]&&got(id))?HEX[C[id].r]:'#f4ecd6';cx.fill();cx.strokeStyle='rgba(40,60,100,.35)';cx.lineWidth=.5;cx.stroke()}
+  const hp=[HOMES[HOME()][2],HOMES[HOME()][1]];if(d3.geoDistance(hp,[-G.rot[0],-G.rot[1]])<1.5){const h=pr(hp);cx.fillStyle='#e5352b';cx.beginPath();cx.arc(h[0],h[1],4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke()}
   if(G.arc){cx.beginPath();pa({type:'LineString',coordinates:[G.arc.a,G.arc.b]});cx.setLineDash([6,5]);cx.strokeStyle='#fff';cx.lineWidth=2.4;cx.stroke();cx.setLineDash([])}
   if(G.plane){const p=pr(G.plane.p),q=pr(G.plane.n);if(p&&q){const ang=Math.atan2(q[1]-p[1],q[0]-p[0])||-Math.PI/2;cx.save();cx.translate(p[0],p[1]);cx.rotate(ang);const s=Math.max(14,R0*.09);cx.scale(s/20,s/20);
     cx.fillStyle='#fff';cx.strokeStyle='#14213d';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(18,0);cx.lineTo(6,-2);cx.lineTo(-2,-14);cx.lineTo(-6,-14);cx.lineTo(-1,-2);cx.lineTo(-11,-2);cx.lineTo(-15,-7);cx.lineTo(-18,-7);cx.lineTo(-15,0);cx.lineTo(-18,7);cx.lineTo(-15,7);cx.lineTo(-11,2);cx.lineTo(-1,2);cx.lineTo(-6,14);cx.lineTo(-2,14);cx.lineTo(6,2);cx.closePath();cx.fill();cx.stroke();cx.restore()}}
@@ -538,11 +569,11 @@ const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
 async function turnTo(lon,lat,ms){const r0=G.rot.slice(),dl=((-lon-r0[0])%360+540)%360-180,t0=performance.now();
   for(;;){const k=Math.min(1,(performance.now()-t0)/ms),e=ease(k);G.rot=[r0[0]+dl*e,r0[1]+(-lat*.8-r0[1])*e,0];drawGlobe();if(k>=1)break;await frame()}}
 async function flight(to){
-  const from=S.loc&&GEO[S.loc]?S.loc:'KR',b=$('banner');
-  b.innerHTML=esc(place(from))+' → <b>'+esc(nm(to))+'</b> · '+esc(trip(from,to));b.classList.add('on');
-  if(!G.ok||reduce||from===to){G.target=GEO[to][0];if(G.ok){G.rot=[-GEO[to][2],-GEO[to][1]*.8,0];drawGlobe()}await sleep(900);b.classList.remove('on');S.loc=to;return}
+  const from=S.loc&&GEO[S.loc]?S.loc:'HOME',b=$('banner');
+  b.innerHTML=esc(place(from))+' → <b>'+esc(place(to))+'</b> ('+esc(nm(to))+') · '+esc(trip(from,to));b.classList.add('on');
+  if(!G.ok||reduce||from===to||(from==='HOME'&&HOME()===to)){G.target=GEO[to][0];if(G.ok){G.rot=[-GEO[to][2],-GEO[to][1]*.8,0];drawGlobe()}await sleep(900);b.classList.remove('on');S.loc=to;return}
   G.spin=false;G.target=null;clearTimeout(flight.h1);clearTimeout(flight.h2);
-  const A=[GEO[from][2],GEO[from][1]],B=[GEO[to][2],GEO[to][1]];
+  const A=pt(from).reverse(),B=pt(to).reverse();
   await turnTo(A[0],A[1],600);
   const ip=d3.geoInterpolate(A,B),ms=1600+Math.min(1800,km(from,to)/12000*1800),t0=performance.now();
   for(;;){const k=Math.min(1,(performance.now()-t0)/ms),e=ease(k),p=ip(e);G.arc={a:A,b:p};G.plane={p,n:ip(Math.min(1,e+.02))};G.rot=[-p[0],-p[1]*.8,0];drawGlobe();if(k>=1)break;await frame()}
@@ -563,13 +594,13 @@ $('dlg').addEventListener('click',e=>{
     addMile(ok?RULE.quizOk:RULE.quizNo,ok?t('right'):t('wrong'));save();say(ok?t('qOk',{n:RULE.quizOk}):t('qNo',{c:nm(q.dataset.ans),n:RULE.quizNo}));
     $('dlg').querySelector('.db').insertAdjacentHTML('beforeend','<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="roll" data-close>'+t('cont')+'</button></div>');return}
   const go=x.closest('[data-go]');if(go){const id=go.dataset.go;S.pick=false;S.pos=T.indexOf(id);placeToken();$('dlg').close();busy=true;hud();flight(id).then(()=>{busy=false;save();hud();say(t('arrive',{c:nm(id)}));openCountry(id)});return}
-  const lg=x.closest('[data-lang]');if(lg){if(draft&&$('pname'))draft.name=$('pname').value;setLang(lg.dataset.lang);return}
-  const tk=x.closest('[data-tok]');if(tk){draft.name=$('pname').value;if(tk.dataset.tok==='photo'&&(!draft.photo||draft.tok==='photo')){$('file').click();return}draft.tok=tk.dataset.tok;openSetup(true);return}
-  if(x.closest('[data-start]')){P={name:$('pname').value.trim().slice(0,12),tok:draft.tok,photo:draft.tok==='photo'?draft.photo:''};saveP();draft=null;$('dlg').close();staticText();placeToken();hud();say(t('hello',{n:P.name||t('traveler')}));return}
+  const lg=x.closest('[data-lang]');if(lg){if(draft&&$('pname')){draft.name=$('pname').value;draft.home=$('phome').value}setLang(lg.dataset.lang);return}
+  const tk=x.closest('[data-tok]');if(tk){draft.name=$('pname').value;draft.home=$('phome').value;if(tk.dataset.tok==='photo'&&(!draft.photo||draft.tok==='photo')){$('file').click();return}draft.tok=tk.dataset.tok;openSetup(true);return}
+  if(x.closest('[data-start]')){const hc=P&&P.home!==$('phome').value;P={name:$('pname').value.trim().slice(0,12),tok:draft.tok,photo:draft.tok==='photo'?draft.photo:'',home:$('phome').value};saveP();draft=null;$('dlg').close();staticText();drawBoard();hud();if(hc||!S.loc||S.loc==='HOME')homeView();say(t('hello',{n:P.name||t('traveler'),c:homeCity()}));return}
   if(x.closest('[data-reset]')){S=fresh();save();$('dlg').close();drawBoard();hud();if(D3)D3.pose(1,1);else{setDie('d1',1,1);setDie('d2',1,1)}say(t('fresh',{m:RULE.start}));return}
   if(x.closest('[data-close]'))$('dlg').close();
 });
-$('dlg').addEventListener('cancel',e=>{if($('dlg').dataset.view==='setup'&&!P)e.preventDefault()});
+$('dlg').addEventListener('cancel',e=>{if($('dlg').dataset.view==='setup'&&!(P&&P.home))e.preventDefault()});
 $('dlg').addEventListener('close',()=>{if(adTimer){clearInterval(adTimer);adTimer=null;say(t('adNo'))}});
 $('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadPhoto(f);e.target.value=''});
 $('board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&C[T[c.dataset.i]])openCountry(T[c.dataset.i])});
@@ -578,8 +609,8 @@ $('me').addEventListener('click',()=>openSetup());
 $('roll').addEventListener('click',roll);
 $('reset').addEventListener('click',confirmReset);
 
-buildDie('d1');buildDie('d2');let D3=null;try{if(window.Dice3D)D3=Dice3D.mount($('dice3'))}catch(e){D3=null}if(!D3){$('dice3').hidden=true;$('cssdice').hidden=false}staticText();drawBoard();hud();cv.setAttribute('aria-label',t('globe'));if(S.loc&&GEO[S.loc]&&S.loc!=='KR'){G.rot=[-GEO[S.loc][2],-GEO[S.loc][1]*.8,0];G.target=GEO[S.loc][0]}
-if(P)say(t('hello',{n:P.name||t('traveler')}));else openSetup();
+buildDie('d1');buildDie('d2');let D3=null;try{if(window.Dice3D)D3=Dice3D.mount($('dice3'))}catch(e){D3=null}if(!D3){$('dice3').hidden=true;$('cssdice').hidden=false}staticText();drawBoard();hud();cv.setAttribute('aria-label',t('globe'));if(S.loc&&GEO[S.loc]){G.rot=[-GEO[S.loc][2],-GEO[S.loc][1]*.8,0];G.target=GEO[S.loc][0]}else homeView()
+if(P&&P.home)say(t('hello',{n:P.name||t('traveler'),c:homeCity()}));else openSetup();
 window.__game={S:()=>S,P:()=>P,T,C,RULE,TX,dieState};
 }
 </script>
